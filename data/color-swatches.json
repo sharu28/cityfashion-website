@@ -853,6 +853,40 @@
       "swatch": "/swatches/style-3519-printed-collar-coord-set/maroon-net-daisy.webp"
     }
   },
+  "style-3518-border-print-coord-set": {
+    "Navy Ikat": {
+      "hex": "#191a31",
+      "swatch": "/swatches/style-3518-border-print-coord-set/navy-ikat.webp"
+    },
+    "Wine Ikat": {
+      "hex": "#3a2226",
+      "swatch": "/swatches/style-3518-border-print-coord-set/wine-ikat.webp"
+    },
+    "Teal Ikat": {
+      "hex": "#0d354e",
+      "swatch": "/swatches/style-3518-border-print-coord-set/teal-ikat.webp"
+    },
+    "Black Ikat": {
+      "hex": "#1e1d22",
+      "swatch": "/swatches/style-3518-border-print-coord-set/black-ikat.webp"
+    },
+    "Red Chevron": {
+      "hex": "#700b19",
+      "swatch": "/swatches/style-3518-border-print-coord-set/red-chevron.webp"
+    },
+    "Mustard Chevron": {
+      "hex": "#ccac72",
+      "swatch": "/swatches/style-3518-border-print-coord-set/mustard-chevron.webp"
+    },
+    "Plum Chevron": {
+      "hex": "#371b27",
+      "swatch": "/swatches/style-3518-border-print-coord-set/plum-chevron.webp"
+    },
+    "Navy Chevron": {
+      "hex": "#11142a",
+      "swatch": "/swatches/style-3518-border-print-coord-set/navy-chevron.webp"
+    }
+  },
   "style-4000-golden-frock": {
     "Navy Gold": {
       "hex": "#292e4c",
