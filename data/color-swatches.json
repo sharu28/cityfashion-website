@@ -887,6 +887,58 @@
       "swatch": "/swatches/style-3518-border-print-coord-set/navy-chevron.webp"
     }
   },
+  "style-3511-sleeveless-printed-coord-set": {
+    "Navy Mandala": {
+      "hex": "#31344b",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/navy-mandala.webp"
+    },
+    "Maroon Mandala": {
+      "hex": "#65272c",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/maroon-mandala.webp"
+    },
+    "Wine Mandala": {
+      "hex": "#b08c8f",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/wine-mandala.webp"
+    },
+    "Black Mandala": {
+      "hex": "#292829",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/black-mandala.webp"
+    },
+    "Red Leaf": {
+      "hex": "#b22e2f",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/red-leaf.webp"
+    },
+    "Mustard Leaf": {
+      "hex": "#8e9150",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/mustard-leaf.webp"
+    },
+    "Teal Leaf": {
+      "hex": "#06686a",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/teal-leaf.webp"
+    },
+    "Pink Leaf": {
+      "hex": "#d2094a",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/pink-leaf.webp"
+    }
+  },
+  "style-3513-embroidered-neck-coord-set": {
+    "Mustard Floral": {
+      "hex": "#a9530a",
+      "swatch": "/swatches/style-3513-embroidered-neck-coord-set/mustard-floral.webp"
+    },
+    "Pink Floral": {
+      "hex": "#94072f",
+      "swatch": "/swatches/style-3513-embroidered-neck-coord-set/pink-floral.webp"
+    },
+    "Teal Blue Floral": {
+      "hex": "#90908b",
+      "swatch": "/swatches/style-3513-embroidered-neck-coord-set/teal-blue-floral.webp"
+    },
+    "Red Floral": {
+      "hex": "#b3060e",
+      "swatch": "/swatches/style-3513-embroidered-neck-coord-set/red-floral.webp"
+    }
+  },
   "style-4000-golden-frock": {
     "Navy Gold": {
       "hex": "#292e4c",

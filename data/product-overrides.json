@@ -2122,5 +2122,78 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3511": {
+    "slug": "style-3511-sleeveless-printed-coord-set",
+    "title": "Style 3511 Sleeveless Printed Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,200",
+    "unitPriceLkr": 3200,
+    "moq": "6 pcs",
+    "description": "Sleeveless long kurta with a round neck and matching pants. Soft printed rayon. 2 prints, 8 colours.",
+    "imageOrder": [
+      "01-d3511-navy-mandala.webp",
+      "02-d3511-maroon-mandala.webp",
+      "03-d3511-wine-mandala.webp",
+      "04-d3511-black-mandala.webp",
+      "05-d3511-red-leaf.webp",
+      "06-d3511-mustard-leaf.webp",
+      "07-d3511-teal-leaf.webp",
+      "08-d3511-pink-leaf.webp",
+      "09-d3511-navy-mandala-neckline.webp",
+      "10-d3511-navy-mandala-print-sleeve.webp",
+      "11-d3511-navy-mandala-back.webp",
+      "12-d3511-red-leaf-neckline.webp",
+      "13-d3511-red-leaf-print-sleeve.webp",
+      "14-d3511-red-leaf-back.webp"
+    ],
+    "colors": [
+      "Navy Mandala",
+      "Maroon Mandala",
+      "Wine Mandala",
+      "Black Mandala",
+      "Red Leaf",
+      "Mustard Leaf",
+      "Teal Leaf",
+      "Pink Leaf"
+    ],
+    "notes": "Indian imports shipment 2 (bales 1-4). Tags read D#3510 IND Coord Set MRP 5100, barcode 324320 = Sheet4 D3511 (116 pcs). Photos: WhatsApp drop of 27 Nov 2026 (groups A and J). Pictures made with Codex in a park (look #7) with varied spots, angles and poses per colour. Back views are AI reconstructions. Wholesale Rs 3,200 / retail Rs 5,100 from Sheet4.",
+    "odooDesignKey": "D3511",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3513": {
+    "slug": "style-3513-embroidered-neck-coord-set",
+    "title": "Style 3513 Embroidered Neck Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,250",
+    "unitPriceLkr": 3250,
+    "moq": "6 pcs",
+    "description": "Sleeveless long kurta with an embroidered, mirror-work neckline and matching pants. Outline floral print. 1 print, 4 colours.",
+    "imageOrder": [
+      "01-d3513-mustard-floral.webp",
+      "02-d3513-pink-floral.webp",
+      "03-d3513-teal-blue-floral.webp",
+      "04-d3513-red-floral.webp",
+      "05-d3513-mustard-floral-neckline.webp",
+      "06-d3513-mustard-floral-print-sleeve.webp",
+      "07-d3513-mustard-floral-back.webp"
+    ],
+    "colors": [
+      "Mustard Floral",
+      "Pink Floral",
+      "Teal Blue Floral",
+      "Red Floral"
+    ],
+    "notes": "Indian imports shipment 2 (bales 1-4). Tags read D#3512 IND Coord Set MRP 5200, barcode 324330 = Sheet4 D3513 (64 pcs). Photos: WhatsApp drop of 27 Nov 2026 (group R). Pictures made with Codex on clean stone steps (look #5) with varied spots, angles and poses per colour. Back views are AI reconstructions. Wholesale Rs 3,250 / retail Rs 5,200 from Sheet4.",
+    "odooDesignKey": "D3513",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
