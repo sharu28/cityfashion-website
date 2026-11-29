@@ -1466,6 +1466,77 @@
     "sourceFolder": "3518"
   },
   {
+    "id": "3511",
+    "slug": "style-3511-sleeveless-printed-coord-set",
+    "title": "Style 3511 Sleeveless Printed Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,200",
+    "unitPriceLkr": 3200,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Sleeveless long kurta with a round neck and matching pants. Soft printed rayon. 2 prints, 8 colours.",
+    "colors": [
+      "Navy Mandala",
+      "Maroon Mandala",
+      "Wine Mandala",
+      "Black Mandala",
+      "Red Leaf",
+      "Mustard Leaf",
+      "Teal Leaf",
+      "Pink Leaf"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3511-sleeveless-printed-coord-set/01-d3511-navy-mandala.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/02-d3511-maroon-mandala.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/03-d3511-wine-mandala.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/04-d3511-black-mandala.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/05-d3511-red-leaf.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/06-d3511-mustard-leaf.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/07-d3511-teal-leaf.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/08-d3511-pink-leaf.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/09-d3511-navy-mandala-neckline.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/10-d3511-navy-mandala-print-sleeve.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/11-d3511-navy-mandala-back.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/12-d3511-red-leaf-neckline.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/13-d3511-red-leaf-print-sleeve.webp",
+      "/products/style-3511-sleeveless-printed-coord-set/14-d3511-red-leaf-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3511"
+  },
+  {
+    "id": "3513",
+    "slug": "style-3513-embroidered-neck-coord-set",
+    "title": "Style 3513 Embroidered Neck Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,250",
+    "unitPriceLkr": 3250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Sleeveless long kurta with an embroidered, mirror-work neckline and matching pants. Outline floral print. 1 print, 4 colours.",
+    "colors": [
+      "Mustard Floral",
+      "Pink Floral",
+      "Teal Blue Floral",
+      "Red Floral"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3513-embroidered-neck-coord-set/01-d3513-mustard-floral.webp",
+      "/products/style-3513-embroidered-neck-coord-set/02-d3513-pink-floral.webp",
+      "/products/style-3513-embroidered-neck-coord-set/03-d3513-teal-blue-floral.webp",
+      "/products/style-3513-embroidered-neck-coord-set/04-d3513-red-floral.webp",
+      "/products/style-3513-embroidered-neck-coord-set/05-d3513-mustard-floral-neckline.webp",
+      "/products/style-3513-embroidered-neck-coord-set/06-d3513-mustard-floral-print-sleeve.webp",
+      "/products/style-3513-embroidered-neck-coord-set/07-d3513-mustard-floral-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3513"
+  },
+  {
     "id": "4000",
     "slug": "style-4000-golden-frock",
     "title": "Style 4000 Golden Frock",
