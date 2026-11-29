@@ -1425,6 +1425,47 @@
     "sourceFolder": "3519"
   },
   {
+    "id": "3518",
+    "slug": "style-3518-border-print-coord-set",
+    "title": "Style 3518 Border Print Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,700",
+    "unitPriceLkr": 3700,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Long collared kurta with front buttons and matching pants. Bold border prints. Three-quarter sleeves. 2 prints, 8 colours.",
+    "colors": [
+      "Navy Ikat",
+      "Wine Ikat",
+      "Teal Ikat",
+      "Black Ikat",
+      "Red Chevron",
+      "Mustard Chevron",
+      "Plum Chevron",
+      "Navy Chevron"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3518-border-print-coord-set/01-d3518-navy-ikat.webp",
+      "/products/style-3518-border-print-coord-set/02-d3518-wine-ikat.webp",
+      "/products/style-3518-border-print-coord-set/03-d3518-teal-ikat.webp",
+      "/products/style-3518-border-print-coord-set/04-d3518-black-ikat.webp",
+      "/products/style-3518-border-print-coord-set/05-d3518-red-chevron.webp",
+      "/products/style-3518-border-print-coord-set/06-d3518-mustard-chevron.webp",
+      "/products/style-3518-border-print-coord-set/07-d3518-plum-chevron.webp",
+      "/products/style-3518-border-print-coord-set/08-d3518-navy-chevron.webp",
+      "/products/style-3518-border-print-coord-set/09-d3518-navy-ikat-neckline.webp",
+      "/products/style-3518-border-print-coord-set/10-d3518-navy-ikat-print-sleeve.webp",
+      "/products/style-3518-border-print-coord-set/11-d3518-navy-ikat-back.webp",
+      "/products/style-3518-border-print-coord-set/12-d3518-red-chevron-neckline.webp",
+      "/products/style-3518-border-print-coord-set/13-d3518-red-chevron-print-sleeve.webp",
+      "/products/style-3518-border-print-coord-set/14-d3518-red-chevron-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3518"
+  },
+  {
     "id": "4000",
     "slug": "style-4000-golden-frock",
     "title": "Style 4000 Golden Frock",
