@@ -1227,6 +1227,100 @@
     "sourceFolder": "3516"
   },
   {
+    "id": "3514",
+    "slug": "style-3514-gold-embroidered-long-frock",
+    "title": "Style 3514 Gold Embroidered Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,250",
+    "unitPriceLkr": 3250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Solid long frock with gold flower embroidery on the bodice and a wide embroidered hem border. Gathered skirt, three-quarter sleeves.",
+    "colors": [
+      "Beige Gold",
+      "Rani Pink",
+      "Magenta",
+      "Red",
+      "Mint",
+      "Coral"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3514-gold-embroidered-long-frock/01-d3514-beige-gold.webp",
+      "/products/style-3514-gold-embroidered-long-frock/02-d3514-rani-pink.webp",
+      "/products/style-3514-gold-embroidered-long-frock/03-d3514-magenta.webp",
+      "/products/style-3514-gold-embroidered-long-frock/04-d3514-red.webp",
+      "/products/style-3514-gold-embroidered-long-frock/05-d3514-mint.webp",
+      "/products/style-3514-gold-embroidered-long-frock/06-d3514-coral.webp",
+      "/products/style-3514-gold-embroidered-long-frock/07-d3514-beige-gold-neckline.webp",
+      "/products/style-3514-gold-embroidered-long-frock/08-d3514-beige-gold-print-sleeve.webp",
+      "/products/style-3514-gold-embroidered-long-frock/09-d3514-beige-gold-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3514"
+  },
+  {
+    "id": "3512",
+    "slug": "style-3512-embroidered-yoke-long-frock",
+    "title": "Style 3512 Embroidered Yoke Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,200",
+    "unitPriceLkr": 3200,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Solid long frock with a square embroidered yoke of thread medallions and sequin lines, a gathered skirt and three-quarter sleeves.",
+    "colors": [
+      "Coral Pink",
+      "Magenta",
+      "Mint",
+      "Leaf Green"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3512-embroidered-yoke-long-frock/01-d3512-coral-pink.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/02-d3512-magenta.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/03-d3512-mint.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/04-d3512-leaf-green.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/05-d3512-coral-pink-neckline.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/06-d3512-coral-pink-print-sleeve.webp",
+      "/products/style-3512-embroidered-yoke-long-frock/07-d3512-coral-pink-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3512"
+  },
+  {
+    "id": "3509",
+    "slug": "style-3509-painted-bloom-long-frock",
+    "title": "Style 3509 Painted Bloom Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,050",
+    "unitPriceLkr": 3050,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Cream long frock with large painted blooms and an embroidered vine panel down the front. Gathered waist, elbow sleeves.",
+    "colors": [
+      "Cream Bottle Green",
+      "Cream Red",
+      "Cream Multi",
+      "Cream Wine"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3509-painted-bloom-long-frock/01-d3509-cream-bottle-green.webp",
+      "/products/style-3509-painted-bloom-long-frock/02-d3509-cream-red.webp",
+      "/products/style-3509-painted-bloom-long-frock/03-d3509-cream-multi.webp",
+      "/products/style-3509-painted-bloom-long-frock/04-d3509-cream-wine.webp",
+      "/products/style-3509-painted-bloom-long-frock/05-d3509-cream-bottle-green-neckline.webp",
+      "/products/style-3509-painted-bloom-long-frock/06-d3509-cream-bottle-green-print-sleeve.webp",
+      "/products/style-3509-painted-bloom-long-frock/07-d3509-cream-bottle-green-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3509"
+  },
+  {
     "id": "3517",
     "slug": "style-3517-premium-long-frock",
     "title": "Style 3517 Premium Long Frock",
@@ -1505,6 +1599,36 @@
     ],
     "cloudinaryImages": [],
     "sourceFolder": "3511"
+  },
+  {
+    "id": "3506",
+    "slug": "style-3506-mirror-cross-coord-set",
+    "title": "Style 3506 Mirror Cross Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 2,950",
+    "unitPriceLkr": 2950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Sleeveless solid kurta with frilled shoulders, a mirror-work cross on the chest and a beaded neckline, with matching pants. 1 style, 4 colours.",
+    "colors": [
+      "Rani Pink",
+      "Mustard Lime",
+      "Red",
+      "Teal"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3506-mirror-cross-coord-set/01-d3506-rani-pink.webp",
+      "/products/style-3506-mirror-cross-coord-set/02-d3506-mustard-lime.webp",
+      "/products/style-3506-mirror-cross-coord-set/03-d3506-red.webp",
+      "/products/style-3506-mirror-cross-coord-set/04-d3506-teal.webp",
+      "/products/style-3506-mirror-cross-coord-set/05-d3506-rani-pink-neckline.webp",
+      "/products/style-3506-mirror-cross-coord-set/06-d3506-rani-pink-print-sleeve.webp",
+      "/products/style-3506-mirror-cross-coord-set/07-d3506-rani-pink-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3506"
   },
   {
     "id": "3513",
