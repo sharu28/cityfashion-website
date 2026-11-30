@@ -2195,5 +2195,133 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3506": {
+    "slug": "style-3506-mirror-cross-coord-set",
+    "title": "Style 3506 Mirror Cross Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 2,950",
+    "unitPriceLkr": 2950,
+    "moq": "6 pcs",
+    "description": "Sleeveless solid kurta with frilled shoulders, a mirror-work cross on the chest and a beaded neckline, with matching pants. 1 style, 4 colours.",
+    "imageOrder": [
+      "01-d3506-rani-pink.webp",
+      "02-d3506-mustard-lime.webp",
+      "03-d3506-red.webp",
+      "04-d3506-teal.webp",
+      "05-d3506-rani-pink-neckline.webp",
+      "06-d3506-rani-pink-print-sleeve.webp",
+      "07-d3506-rani-pink-back.webp"
+    ],
+    "colors": [
+      "Rani Pink",
+      "Mustard Lime",
+      "Red",
+      "Teal"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3506 IND Coord Set MRP 4700 = Sheet4 D3506 (8 pcs). Photos: WhatsApp drop 30 Nov 2026 (a27, a28 dummy; a30 folded). Look #17 week 49 (terrace railing with flowers). Prices from Sheet4.",
+    "odooDesignKey": "D3506",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3509": {
+    "slug": "style-3509-painted-bloom-long-frock",
+    "title": "Style 3509 Painted Bloom Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,050",
+    "unitPriceLkr": 3050,
+    "moq": "6 pcs",
+    "description": "Cream long frock with large painted blooms and an embroidered vine panel down the front. Gathered waist, elbow sleeves.",
+    "imageOrder": [
+      "01-d3509-cream-bottle-green.webp",
+      "02-d3509-cream-red.webp",
+      "03-d3509-cream-multi.webp",
+      "04-d3509-cream-wine.webp",
+      "05-d3509-cream-bottle-green-neckline.webp",
+      "06-d3509-cream-bottle-green-print-sleeve.webp",
+      "07-d3509-cream-bottle-green-back.webp"
+    ],
+    "colors": [
+      "Cream Bottle Green",
+      "Cream Red",
+      "Cream Multi",
+      "Cream Wine"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3508 IND Long Frocks MRP 4850, barcode 324300 = Sheet4 D3509 Long Frock (60 pcs); D3508 on the sheet is a coord set at the same price. Photos: WhatsApp drop 30 Nov 2026 (b60 dummy; b62 folded). Other D3508-tagged prints in the drop (b16-19, b48/b50, b66/b68, b69/b70) still need their dummy matched. Look #11 week 49 (blue shutters, white wall).",
+    "odooDesignKey": "D3509",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3512": {
+    "slug": "style-3512-embroidered-yoke-long-frock",
+    "title": "Style 3512 Embroidered Yoke Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,200",
+    "unitPriceLkr": 3200,
+    "moq": "6 pcs",
+    "description": "Solid long frock with a square embroidered yoke of thread medallions and sequin lines, a gathered skirt and three-quarter sleeves.",
+    "imageOrder": [
+      "01-d3512-coral-pink.webp",
+      "02-d3512-magenta.webp",
+      "03-d3512-mint.webp",
+      "04-d3512-leaf-green.webp",
+      "05-d3512-coral-pink-neckline.webp",
+      "06-d3512-coral-pink-print-sleeve.webp",
+      "07-d3512-coral-pink-back.webp"
+    ],
+    "colors": [
+      "Coral Pink",
+      "Magenta",
+      "Mint",
+      "Leaf Green"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3511 IND Long Frock MRP 5100, barcode 324320 = Sheet4 D3512 Long Frock (64 pcs). Photos: WhatsApp drop 30 Nov 2026 (b44, b47 dummy; b55 folded). Look #44 week 49 (garden stepping stones).",
+    "odooDesignKey": "D3512",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3514": {
+    "slug": "style-3514-gold-embroidered-long-frock",
+    "title": "Style 3514 Gold Embroidered Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,250",
+    "unitPriceLkr": 3250,
+    "moq": "6 pcs",
+    "description": "Solid long frock with gold flower embroidery on the bodice and a wide embroidered hem border. Gathered skirt, three-quarter sleeves.",
+    "imageOrder": [
+      "01-d3514-beige-gold.webp",
+      "02-d3514-rani-pink.webp",
+      "03-d3514-magenta.webp",
+      "04-d3514-red.webp",
+      "05-d3514-mint.webp",
+      "06-d3514-coral.webp",
+      "07-d3514-beige-gold-neckline.webp",
+      "08-d3514-beige-gold-print-sleeve.webp",
+      "09-d3514-beige-gold-back.webp"
+    ],
+    "colors": [
+      "Beige Gold",
+      "Rani Pink",
+      "Magenta",
+      "Red",
+      "Mint",
+      "Coral"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3518 IND Long Frocks MRP 5200, barcode 324330 = Sheet4 D3514 Long Frock (52 pcs). Folder D3514 already holds the D3516 (tag D3514) frock, so this design uses D3514-frock. Photos: WhatsApp drop 30 Nov 2026 (b46, b49 dummy; b51, b53 folded). Look #43 week 49 (brick arch).",
+    "odooDesignKey": "D3514",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
