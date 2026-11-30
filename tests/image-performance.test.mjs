@@ -49,3 +49,23 @@ test("only the actual lead image is preloaded", () => {
   assert.doesNotMatch(homePage, /preload=/);
   assert.match(homeHero, /preload=\{panel === 0 && index === 0\}/);
 });
+
+test("only the first row of a category page fetches its photos early", () => {
+  const productGrid = read("src/components/product-grid.tsx");
+  const categoryPage = read("src/app/category/[slug]/page.tsx");
+  const homePage = read("src/app/page.tsx");
+
+  // Two cards wide on a phone, four on a computer.
+  assert.match(productGrid, /index < 2 \? "high" : index < 4 \? "eager" : undefined/);
+  assert.match(categoryPage, /<ProductBrowser products=\{products\} topOfPage \/>/);
+  // On the homepage the hero photo comes first, so its grids wait.
+  assert.doesNotMatch(homePage, /topOfPage/);
+});
+
+test("photos nobody can see yet wait for the ones on screen", () => {
+  const strip = read("src/components/product-photo-strip.tsx");
+  const hero = read("src/components/hero-carousel.tsx");
+
+  assert.match(strip, /usePageLoaded\(\)/);
+  assert.match(hero, /usePageLoaded\(\)/);
+});

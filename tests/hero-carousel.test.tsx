@@ -3,11 +3,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { HERO_SLIDE_MS, HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 
+import { finishPageLoad, resetPageLoaded, setPageLoaded } from "./helpers/page-load";
+
 const slides: HeroSlide[] = [
   { slug: "style-1", title: "Style 1", image: "/p/1.webp", price: "Rs. 1,000" },
   { slug: "style-2", title: "Style 2", image: "/p/2.webp", price: "Rs. 2,000" },
   { slug: "style-3", title: "Style 3", image: "/p/3.webp", price: "Rs. 3,000" },
 ];
+
+const fiveSlides: HeroSlide[] = [1, 2, 3, 4, 5].map((number) => ({
+  slug: `style-${number}`,
+  title: `Style ${number}`,
+  image: `/p/${number}.webp`,
+  price: `Rs. ${number},000`,
+}));
 
 function shownStyle() {
   return screen.getByRole("link", { name: /^See Style \d/ });
@@ -18,6 +27,42 @@ describe("HeroCarousel", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
+    resetPageLoaded();
+  });
+
+  it("loads only the photos on show with the page, then the next ones", () => {
+    setPageLoaded(false);
+    const { container } = render(<HeroCarousel slides={fiveSlides} />);
+
+    // One photo in each of the three panels, not all five styles in every panel.
+    expect(container.querySelectorAll("img")).toHaveLength(3);
+
+    finishPageLoad();
+    expect(container.querySelectorAll("img")).toHaveLength(6);
+  });
+
+  it("waits for the page to load before moving on", () => {
+    setPageLoaded(false);
+    render(<HeroCarousel slides={slides} />);
+
+    act(() => vi.advanceTimersByTime(HERO_SLIDE_MS * 2));
+    expect(shownStyle()).toHaveAttribute("href", "/products/style-1");
+
+    finishPageLoad();
+    act(() => vi.advanceTimersByTime(HERO_SLIDE_MS));
+    expect(shownStyle()).toHaveAttribute("href", "/products/style-2");
+  });
+
+  it("keeps the last photo under the new one while it fades in", () => {
+    const { container } = render(<HeroCarousel slides={fiveSlides} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show style 4 of 5" }));
+
+    const firstPanel = container.querySelector("section > div > div") as HTMLElement;
+    const shown = Array.from(firstPanel.querySelectorAll("img")).map((img) => img.getAttribute("src"));
+    expect(shown.some((src) => src?.includes("1.webp"))).toBe(true);
+    expect(shown.some((src) => src?.includes("4.webp"))).toBe(true);
+    expect(shown.some((src) => src?.includes("3.webp"))).toBe(false);
   });
 
   it("shows the first style with a link to it", () => {

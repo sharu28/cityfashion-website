@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type CSSProperties } from "react";
 
 import { buildWhatsAppLink } from "@/lib/catalog";
+import { usePageLoaded } from "@/lib/use-page-loaded";
 
 /** How long each style shows before the hero moves to the next one. */
 export const HERO_SLIDE_MS = 5000;
@@ -28,17 +29,27 @@ function pad(value: number) {
 }
 
 export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
-  const [active, setActive] = useState(0);
+  // `previous` is the style shown just before, so its photo can stay under the new one while it fades in.
+  const [{ active, previous }, setView] = useState({ active: 0, previous: 0 });
   const [paused, setPaused] = useState(false);
+  const pageLoaded = usePageLoaded();
   const count = slides.length;
   const current = slides[active];
 
+  function show(index: number) {
+    setView((view) => (view.active === index ? view : { active: index, previous: view.active }));
+  }
+
   // Restarts after every change, so a tapped style gets its full time on screen.
+  // Waits for the page to load, so the next photo has time to arrive before it is shown.
   useEffect(() => {
-    if (paused || count < 2 || prefersReducedMotion()) return;
-    const timer = window.setTimeout(() => setActive((index) => (index + 1) % count), HERO_SLIDE_MS);
+    if (paused || count < 2 || !pageLoaded || prefersReducedMotion()) return;
+    const timer = window.setTimeout(
+      () => setView((view) => ({ active: (view.active + 1) % count, previous: view.active })),
+      HERO_SLIDE_MS,
+    );
     return () => window.clearTimeout(timer);
-  }, [paused, count, active]);
+  }, [paused, count, active, pageLoaded]);
 
   return (
     <section
@@ -53,11 +64,16 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       <div className="grid h-[min(82svh,700px)] grid-cols-1 sm:h-auto sm:aspect-[16/10] sm:grid-cols-3 lg:aspect-auto lg:h-[min(86vh,880px)]">
         {[0, 1, 2].map((panel) => {
           const shown = count > 0 ? (active + panel) % count : 0;
+          const before = count > 0 ? (previous + panel) % count : 0;
+          const next = count > 0 ? (shown + 1) % count : 0;
           const delay = panel * PANEL_STAGGER_MS;
           return (
             <div key={panel} className={`relative overflow-hidden ${panel > 0 ? "hidden sm:block" : ""}`}>
               {slides.map((slide, index) => {
                 const isShown = index === shown;
+                // The page opens with the photo on show only; every style's photo at once made the first one slow.
+                // The next photo follows once the page is in, ready for the change.
+                if (!isShown && index !== before && !(pageLoaded && index === next)) return null;
                 // The new photo fades in on top; the old one waits under it until the fade ends.
                 const timing: CSSProperties = {
                   transitionDuration: isShown ? `${FADE_MS}ms` : "0ms",
@@ -71,7 +87,8 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                     aria-hidden
                     fill
                     preload={panel === 0 && index === 0}
-                    {...(panel === 0 && index === 0 ? {} : { loading: "lazy" as const })}
+                    // The opening photo goes ahead of every other download on the page.
+                    {...(panel === 0 && index === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
                     sizes="(max-width: 640px) 100vw, 34vw"
                     style={timing}
                     className={`object-cover object-top transition-[opacity,transform] ease-out ${
@@ -142,7 +159,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                       type="button"
                       aria-label={`Show style ${index + 1} of ${count}`}
                       aria-current={index === active ? "true" : undefined}
-                      onClick={() => setActive(index)}
+                      onClick={() => show(index)}
                       className="flex h-9 items-center px-0.5"
                     >
                       <span aria-hidden className="relative block h-[2px] w-8 overflow-hidden bg-white/30 sm:w-10">

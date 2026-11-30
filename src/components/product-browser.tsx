@@ -7,13 +7,15 @@ import type { CatalogProductView } from "@/lib/catalog";
 
 type ProductBrowserProps = {
   products: CatalogProductView[];
+  /** The list is the first thing on the page (a category page), so its first row loads first. */
+  topOfPage?: boolean;
 };
 
 // Render a page of tiles at a time. Each tile carries several photos, so painting the whole
 // catalogue up front made the homepage ~740 KB of HTML and ~290 image tags.
 const PAGE_SIZE = 24;
 
-export function ProductBrowser({ products }: ProductBrowserProps) {
+export function ProductBrowser({ products, topOfPage = false }: ProductBrowserProps) {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
@@ -58,7 +60,7 @@ export function ProductBrowser({ products }: ProductBrowserProps) {
 
       {visibleProducts.length > 0 ? (
         <>
-          <ProductGrid products={visibleProducts.slice(0, limit)} />
+          <ProductGrid products={visibleProducts.slice(0, limit)} topOfPage={topOfPage} />
           {visibleProducts.length > limit ? (
             <div className="mt-8 flex justify-center px-4">
               <button

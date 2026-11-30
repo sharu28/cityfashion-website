@@ -10,18 +10,32 @@ type ProductTileProps = {
   product: CatalogProductView;
   /** Use the inverted colours inside the black deals band. */
   invert?: boolean;
+  /** For cards in the first row of a page: fetch the photo straight away. See ProductPhotoStrip. */
+  firstPhotoLoading?: "eager" | "high";
 };
 
 export const tileImageSizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw";
 
-export function ProductTile({ className = "", imageSizes = tileImageSizes, product, invert = false }: ProductTileProps) {
+export function ProductTile({
+  className = "",
+  imageSizes = tileImageSizes,
+  product,
+  invert = false,
+  firstPhotoLoading,
+}: ProductTileProps) {
   const href = `/products/${product.slug}`;
   const isDeal = product.merchandisingLane === "deal" || product.merchandisingLane === "new-and-deal";
   const soft = invert ? "text-white/65" : "text-[var(--text-soft)]";
 
   return (
     <article className={`min-w-0 ${className}`.trim()}>
-      <ProductPhotoStrip href={href} images={product.images} title={product.title} imageSizes={imageSizes}>
+      <ProductPhotoStrip
+        href={href}
+        images={product.images}
+        title={product.title}
+        imageSizes={imageSizes}
+        firstPhotoLoading={firstPhotoLoading}
+      >
         {isDeal ? (
           <span className="label pointer-events-none absolute left-2 top-2 bg-white px-1.5 py-1 text-[0.625rem] text-[var(--ink)]">
             Deal
