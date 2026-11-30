@@ -50,6 +50,8 @@ describe("OrderPage", () => {
             unitPriceLkr: 1500,
             quantity: 6,
             lineTotalLkr: 9000,
+            // Saved by the old page, when buyers could pick colours. It is no longer shown or sent.
+            colors: ["Blue Teal", "Rust Cream"],
           },
         ],
       }),
@@ -60,6 +62,9 @@ describe("OrderPage", () => {
     expect(await screen.findByText("CF-1002")).toBeVisible();
     expect(screen.getByText("074 221 6040")).toBeVisible();
     expect(screen.queryByText("Your order is empty")).toBeNull();
+    expect(screen.queryByText(/Blue Teal/)).toBeNull();
+    const sendLink = screen.getByRole("link", { name: "Send my order on WhatsApp" });
+    expect(new URL(sendLink.getAttribute("href")!).searchParams.get("text")).not.toMatch(/Blue Teal|colour/i);
   });
 
   it("does not show an old order when the link names a different one", async () => {
@@ -87,9 +92,12 @@ describe("OrderPage", () => {
     });
     vi.stubGlobal("fetch", fetchMock);
     const user = userEvent.setup();
+    // Colour picks left in the browser by the old product page. They must not show or be sent.
+    localStorage.setItem("city-fashion-order-colors-v1", JSON.stringify({ [productSlug]: ["Blue Teal", "Rust Cream"] }));
     renderOrderPage();
 
     await screen.findByText("Style 1390 Printed Long Frock");
+    expect(screen.queryByText(/colour/i)).toBeNull();
     await user.type(screen.getByLabelText("Name"), "Nimali");
     await user.type(screen.getByLabelText("WhatsApp number"), "0742216040");
     await user.click(screen.getByRole("button", { name: "Place order" }));
@@ -108,6 +116,8 @@ describe("OrderPage", () => {
     expect(message).toContain("I placed order CF-1001.");
     expect(message).toContain("- Style 1390 Printed Long Frock: 6 pcs (M 1, L 2, XL 2, 2XL 1) = Rs. 9,000");
     expect(message).toContain("Name: Nimali");
+    expect(message).not.toMatch(/colour|Blue Teal/i);
+    expect(screen.queryByText(/Blue Teal/)).toBeNull();
     expect(screen.getByRole("link", { name: "Message us on WhatsApp" })).toHaveAttribute(
       "href",
       expect.stringContaining("CF-1001"),

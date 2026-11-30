@@ -22,7 +22,7 @@ export function ProductGallery({ images: rawImages, colors, title }: ProductGall
   const thumbsRef = useRef<HTMLDivElement>(null);
   const onActiveChange = useCallback((index: number) => setActive(index), []);
 
-  // A colour tapped in the picker shows its photo here.
+  // A colour swatch tapped on the page shows its photo here.
   const photoRequest = pageState?.photoRequest;
   useEffect(() => {
     if (!photoRequest) return;

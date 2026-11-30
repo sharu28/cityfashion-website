@@ -29,7 +29,7 @@ export type OrderItemRow = {
   line_total_lkr: number;
   /** Pieces per size, or null when sizes are confirmed by staff. */
   sizes: SizeQuantity[] | null;
-  /** Colours the shop picked, or null when staff help them choose. */
+  /** Colours saved on older orders, from when buyers could pick them. Null on every new order. */
   colors: string[] | null;
   created_at: string;
 };

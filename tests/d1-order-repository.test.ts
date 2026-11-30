@@ -121,6 +121,16 @@ describe("D1 order repository", () => {
     ]);
   });
 
+  it("leaves the colours column empty, because buyers order pieces and not colours", async () => {
+    const order = await repository.create(input());
+    const { results } = await db
+      .prepare("SELECT colors FROM order_items WHERE order_id = ?")
+      .bind(order.id)
+      .all<{ colors: string | null }>();
+    expect(results.length).toBeGreaterThan(0);
+    expect(results.every((row) => row.colors === null)).toBe(true);
+  });
+
   it("refuses sizes that do not add up to the style total", async () => {
     await expect(
       repository.create(

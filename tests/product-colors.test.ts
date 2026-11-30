@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { OrderValidationError, validatePlaceOrderPayload } from "@/lib/order-domain";
+import { validatePlaceOrderPayload } from "@/lib/order-domain";
 import { submitOrder } from "@/lib/order-service";
 import { colorOptions, groupColorOptions, photoCaption } from "@/lib/product-colors";
 
@@ -42,28 +42,28 @@ describe("product colours", () => {
   });
 });
 
-describe("colours in an order", () => {
+// Colours are for looking only. A page loaded before that change may still send them with an order.
+describe("colours sent with an order", () => {
   const base = {
     customerName: "Nimali",
     whatsappNumber: "0742216040",
     idempotencyKey: "9b0c79fd-cf5c-4eef-b44f-6dbf8353e75e",
   };
 
-  it("keeps picked colours and drops repeats", () => {
+  it("drops them and keeps the order", () => {
     const order = validatePlaceOrderPayload({
       ...base,
-      items: [{ productSlug: "style-x", quantity: 6, colors: ["Green Lotus", "Green Lotus", "Red Tropical"] }],
+      items: [{ productSlug: "style-x", quantity: 6, colors: ["Green Lotus", "Red Tropical"] }],
     });
-    expect(order.items[0].colors).toEqual(["Green Lotus", "Red Tropical"]);
+    expect(order.items).toEqual([{ productSlug: "style-x", quantity: 6 }]);
   });
 
-  it("rejects colours that are not a list of names", () => {
-    expect(() =>
-      validatePlaceOrderPayload({ ...base, items: [{ productSlug: "style-x", quantity: 6, colors: "Green" }] }),
-    ).toThrow(OrderValidationError);
+  it("does not refuse an order over a bad colour list", () => {
+    const order = validatePlaceOrderPayload({ ...base, items: [{ productSlug: "style-x", quantity: 6, colors: "Green" }] });
+    expect(order.items).toEqual([{ productSlug: "style-x", quantity: 6 }]);
   });
 
-  it("rejects colours the style does not come in, and saves known ones", async () => {
+  it("does not save them or put them in the owner email", async () => {
     const catalog = [{ id: "x", slug: "style-x", title: "Style X", unitPriceLkr: 2300, colors }];
     const repository = {
       create: vi.fn().mockResolvedValue({
@@ -72,16 +72,16 @@ describe("colours in an order", () => {
         reference: "CF-1001",
         productTotalLkr: 13800,
         createdAt: "2026-11-25T10:00:00.000Z",
-        duplicate: true,
+        duplicate: false,
       }),
     };
-    const deps = { catalog, identityHash: "h", notifier: { sendNewOrder: vi.fn() }, repository };
+    const notifier = { sendNewOrder: vi.fn() };
+    const deps = { catalog, identityHash: "h", notifier, repository };
 
-    await expect(
-      submitOrder({ ...base, items: [{ productSlug: "style-x", quantity: 6, colors: ["Purple"] }] }, deps),
-    ).rejects.toThrow(OrderValidationError);
+    // "Purple" is not a colour of this style. It used to refuse the order; now colours are not read at all.
+    await submitOrder({ ...base, items: [{ productSlug: "style-x", quantity: 6, colors: ["Green Lotus", "Purple"] }] }, deps);
 
-    await submitOrder({ ...base, items: [{ productSlug: "style-x", quantity: 6, colors: ["Green Lotus"] }] }, deps);
-    expect(repository.create.mock.calls[0][0].items[0].colors).toEqual(["Green Lotus"]);
+    expect(repository.create.mock.calls[0][0].items[0]).not.toHaveProperty("colors");
+    expect(notifier.sendNewOrder.mock.calls[0][0].items[0]).not.toHaveProperty("colors");
   });
 });

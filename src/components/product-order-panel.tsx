@@ -70,7 +70,7 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
   if (!orderable) {
     return (
       <a
-        href={buildWhatsAppLink(product, line.colors)}
+        href={buildWhatsAppLink(product)}
         target="_blank"
         rel="noreferrer"
         className="flex min-h-12 items-center justify-center bg-[var(--whatsapp)] px-5 text-sm font-semibold text-white"
@@ -132,11 +132,8 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
         >
           {label}
         </button>
-        <p className="mt-2 text-xs text-[var(--text-soft)]">
-          {line.colors.length > 0 ? `Colours: ${line.colors.join(", ")}` : "Colours: staff help you choose"}
-        </p>
         {line.inOrder || others.length > 0 ? (
-          <p className="mt-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
+          <p className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
             <span>
               {line.inOrder ? `This style: ${line.quantity} pcs in your order` : `Also in your order: ${others.length} ${others.length === 1 ? "style" : "styles"} · ${formatLkr(othersTotal)}`}
             </span>
@@ -158,12 +155,7 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
           >
             {label}
           </button>
-          <p className="mt-1.5 flex items-center justify-between gap-3 text-[0.6875rem] text-[var(--text-soft)]">
-            <span className="truncate">
-              {line.colors.length > 0 ? `${line.colors.length} ${line.colors.length === 1 ? "colour" : "colours"} picked` : "No colour picked"}
-            </span>
-            {orderSummary}
-          </p>
+          {orderSummary ? <p className="mt-1.5 text-right text-[0.6875rem] text-[var(--text-soft)]">{orderSummary}</p> : null}
         </div>
       ) : null}
     </div>

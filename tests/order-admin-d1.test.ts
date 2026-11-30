@@ -80,6 +80,20 @@ describe("admin orders on D1", () => {
       ],
     });
     expect(order.items[0]).not.toHaveProperty("size_breakdown");
+    // New orders carry no colours: buyers order pieces only.
+    expect(order.items[0].colors).toBeNull();
+  });
+
+  it("still opens an older order that has colours saved on it", async () => {
+    const receipt = await placeOrder("First Shop", 0, "a");
+    await db
+      .prepare("UPDATE order_items SET colors = ? WHERE order_id = ?")
+      .bind(JSON.stringify(["Black Dotted Leaf", "Green Lotus"]), receipt.id)
+      .run();
+
+    const order = await getOrder(db, receipt.id);
+
+    expect(order.items[0]).toMatchObject({ quantity: 6, colors: ["Black Dotted Leaf", "Green Lotus"] });
   });
 
   it("saves an allowed change and computes the final total", async () => {

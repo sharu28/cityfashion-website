@@ -123,6 +123,15 @@ describe("useOrderLine", () => {
     expect(localStorage.getItem(sizesKey)).not.toContain("style-1390");
   });
 
+  it("clears colour picks saved by the old product page", async () => {
+    localStorage.setItem("city-fashion-order-colors-v1", JSON.stringify({ "style-1390": ["Black", "Maroon"] }));
+
+    await renderLine("style-1390", "M - 2XL");
+
+    expect(localStorage.getItem("city-fashion-order-colors-v1")).toBeNull();
+    expect(line).not.toHaveProperty("colors");
+  });
+
   it("unsized styles use a single quantity of at least 6", async () => {
     await renderLine("style-1710", "");
     expect(line.isSized).toBe(false);
