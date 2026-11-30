@@ -855,6 +855,62 @@
     "Magenta Daisy": {
       "hex": "#a71c65",
       "swatch": "/swatches/style-3520-premium-collar-coord-set/magenta-daisy.webp"
+    },
+    "Mustard Butterfly": {
+      "hex": "#ce8a07",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/mustard-butterfly.webp"
+    },
+    "Rust Butterfly": {
+      "hex": "#8b3526",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/rust-butterfly.webp"
+    },
+    "Red Butterfly": {
+      "hex": "#e8ae89",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-butterfly.webp"
+    },
+    "Wine Shadow Leaf": {
+      "hex": "#4d2436",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/wine-shadow-leaf.webp"
+    },
+    "Sage Shadow Leaf": {
+      "hex": "#4c554b",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/sage-shadow-leaf.webp"
+    },
+    "Navy Shadow Leaf": {
+      "hex": "#2d324e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/navy-shadow-leaf.webp"
+    },
+    "Red Dot Triangle": {
+      "hex": "#871d1c",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-dot-triangle.webp"
+    },
+    "Black Dot Triangle": {
+      "hex": "#17181b",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-dot-triangle.webp"
+    },
+    "Plum Dot Triangle": {
+      "hex": "#381b25",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-dot-triangle.webp"
+    },
+    "Teal Dot Triangle": {
+      "hex": "#192e39",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-dot-triangle.webp"
+    },
+    "Teal Rose Floral": {
+      "hex": "#cab5ad",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-rose-floral.webp"
+    },
+    "Pink Rose Floral": {
+      "hex": "#d31351",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/pink-rose-floral.webp"
+    },
+    "Plum Rose Floral": {
+      "hex": "#4e2b32",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-rose-floral.webp"
+    },
+    "Black Rose Floral": {
+      "hex": "#776553",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-rose-floral.webp"
     }
   },
   "style-3519-printed-collar-coord-set": {
@@ -913,6 +969,34 @@
     "Maroon Net Daisy": {
       "hex": "#701b2c",
       "swatch": "/swatches/style-3519-printed-collar-coord-set/maroon-net-daisy.webp"
+    },
+    "Red Feather": {
+      "hex": "#cbcbcc",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/red-feather.webp"
+    },
+    "Magenta Feather": {
+      "hex": "#b23b87",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/magenta-feather.webp"
+    },
+    "Teal Feather": {
+      "hex": "#025a6f",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/teal-feather.webp"
+    },
+    "Lime Feather": {
+      "hex": "#d3ab90",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/lime-feather.webp"
+    },
+    "Bottle Green Leaf": {
+      "hex": "#252f34",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/bottle-green-leaf.webp"
+    },
+    "Navy Leaf": {
+      "hex": "#1a284b",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/navy-leaf.webp"
+    },
+    "Blush Leaf": {
+      "hex": "#cab3af",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/blush-leaf.webp"
     }
   },
   "style-3518-border-print-coord-set": {
@@ -981,6 +1065,34 @@
     "Pink Leaf": {
       "hex": "#d2094a",
       "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/pink-leaf.webp"
+    },
+    "Black Block Motif": {
+      "hex": "#6a8a37",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/black-block-motif.webp"
+    },
+    "Maroon Block Motif": {
+      "hex": "#381c25",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/maroon-block-motif.webp"
+    },
+    "Navy Block Motif": {
+      "hex": "#24293c",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/navy-block-motif.webp"
+    },
+    "Red Block Motif": {
+      "hex": "#72944d",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/red-block-motif.webp"
+    },
+    "Navy Paisley Mirror": {
+      "hex": "#112d45",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/navy-paisley-mirror.webp"
+    },
+    "Magenta Paisley Mirror": {
+      "hex": "#541933",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/magenta-paisley-mirror.webp"
+    },
+    "Orange Paisley Mirror": {
+      "hex": "#cf9573",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/orange-paisley-mirror.webp"
     }
   },
   "style-3506-mirror-cross-coord-set": {
