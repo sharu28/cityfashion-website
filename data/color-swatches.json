@@ -911,6 +911,62 @@
     "Black Rose Floral": {
       "hex": "#776553",
       "swatch": "/swatches/style-3520-premium-collar-coord-set/black-rose-floral.webp"
+    },
+    "Red Oval": {
+      "hex": "#8f1116",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-oval.webp"
+    },
+    "Navy Oval": {
+      "hex": "#252944",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/navy-oval.webp"
+    },
+    "Plum Oval": {
+      "hex": "#642b35",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-oval.webp"
+    },
+    "Cobalt Oval": {
+      "hex": "#094676",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/cobalt-oval.webp"
+    },
+    "Taupe Painted Floral": {
+      "hex": "#98856e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/taupe-painted-floral.webp"
+    },
+    "Lime Painted Floral": {
+      "hex": "#c5b8b0",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/lime-painted-floral.webp"
+    },
+    "Teal Painted Floral": {
+      "hex": "#2c666d",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-painted-floral.webp"
+    },
+    "Pink Painted Floral": {
+      "hex": "#d34b75",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/pink-painted-floral.webp"
+    },
+    "Black Ikat": {
+      "hex": "#2e2c2e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-ikat.webp"
+    },
+    "White Ikat": {
+      "hex": "#d6cecc",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/white-ikat.webp"
+    },
+    "Olive Medallion": {
+      "hex": "#5a470e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/olive-medallion.webp"
+    },
+    "Maroon Medallion": {
+      "hex": "#471922",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/maroon-medallion.webp"
+    },
+    "Bottle Green Medallion": {
+      "hex": "#132d34",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/bottle-green-medallion.webp"
+    },
+    "Black Medallion": {
+      "hex": "#292627",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-medallion.webp"
     }
   },
   "style-3519-printed-collar-coord-set": {
