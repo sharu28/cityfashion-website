@@ -186,7 +186,18 @@ npm run dev
 
 ## Deployment Notes
 
-This project runs on a Cloudflare Worker (`cityfashion-website`) built with `@opennextjs/cloudflare`. Pushes to `main` on GitHub deploy through Cloudflare Workers Builds. `npm run deploy` deploys from this PC (needs `npx wrangler login`).
+This project runs on a Cloudflare Worker (`cityfashion-website`) built with `@opennextjs/cloudflare`.
+
+**Merging or pushing to `main` does not put the site live.** To go live, run `npm run deploy` from an up-to-date checkout of `main` on this PC (needs `npx wrangler login`).
+
+Cloudflare Workers Builds was meant to deploy on every push to `main`, but it does not: no Cloudflare deployment followed the merges of #29 and #30 (checked 30 Nov 2026), and both changes went live only through `npm run deploy`. It is not known whether Workers Builds is switched off or failing. If it is fixed, update this note.
+
+To check what is live:
+
+- `npx wrangler deployments list --name cityfashion-website` shows the newest deployment and its time
+- then open the changed page on `cityfashion.shop`
+
+The Vercel check on pull requests is left over from the old hosting. Vercel does not serve `cityfashion.shop`, so a green Vercel check does not mean a change is live.
 
 Important:
 
@@ -205,7 +216,10 @@ Typical publish flow:
 git add .
 git commit -m "Update City Fashion catalog"
 git push origin main
+npm run deploy
 ```
+
+Deploy from the same commit that is on `main`, so the live site and the repo match.
 
 ## Memory and experiment notes
 
