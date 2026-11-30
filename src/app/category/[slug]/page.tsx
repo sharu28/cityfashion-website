@@ -76,7 +76,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <CategoryTabs activeSlug={category.slug} className="mt-5" />
 
       <div className="mt-6">
-        <ProductBrowser products={products} />
+        <ProductBrowser products={products} topOfPage />
       </div>
 
       <p className="mt-10 border-t border-[var(--line)] px-4 pt-5 text-sm leading-6 text-[var(--text-soft)] sm:px-6 lg:px-10">
