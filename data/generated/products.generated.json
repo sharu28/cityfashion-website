@@ -1103,6 +1103,66 @@
     "sourceFolder": "3503"
   },
   {
+    "id": "3504",
+    "slug": "style-3504-sequin-yoke-printed-long-frock",
+    "title": "Style 3504 Sequin Yoke Printed Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,750",
+    "unitPriceLkr": 2750,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Printed long frock with a sequin and thread embroidered yoke, a pleated waist and a gathered skirt. Three-quarter bell sleeves.",
+    "colors": [
+      "Lilac",
+      "Brown",
+      "Mint",
+      "Navy"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3504-sequin-yoke-printed-long-frock/01-d3504-lilac.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/02-d3504-brown.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/03-d3504-mint.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/04-d3504-navy.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/05-d3504-lilac-neckline.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/06-d3504-lilac-print-sleeve.webp",
+      "/products/style-3504-sequin-yoke-printed-long-frock/07-d3504-lilac-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3504"
+  },
+  {
+    "id": "3505",
+    "slug": "style-3505-printed-yoke-long-frock",
+    "title": "Style 3505 Printed Yoke Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,800",
+    "unitPriceLkr": 2800,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Printed long frock with an embroidered, striped yoke and a gathered skirt. Three-quarter sleeves.",
+    "colors": [
+      "Green",
+      "Black",
+      "Rose Pink",
+      "Olive"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3505-printed-yoke-long-frock/01-d3505-green.webp",
+      "/products/style-3505-printed-yoke-long-frock/02-d3505-black.webp",
+      "/products/style-3505-printed-yoke-long-frock/03-d3505-rose-pink.webp",
+      "/products/style-3505-printed-yoke-long-frock/04-d3505-olive.webp",
+      "/products/style-3505-printed-yoke-long-frock/05-d3505-green-neckline.webp",
+      "/products/style-3505-printed-yoke-long-frock/06-d3505-green-print-sleeve.webp",
+      "/products/style-3505-printed-yoke-long-frock/07-d3505-green-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3505"
+  },
+  {
     "id": "3515",
     "slug": "style-3515-embroidered-yoke-long-frock",
     "title": "Style 3515 Embroidered Yoke Long Frock",

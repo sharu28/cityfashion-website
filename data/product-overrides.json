@@ -2443,5 +2443,67 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3504": {
+    "slug": "style-3504-sequin-yoke-printed-long-frock",
+    "title": "Style 3504 Sequin Yoke Printed Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,750",
+    "unitPriceLkr": 2750,
+    "moq": "6 pcs",
+    "description": "Printed long frock with a sequin and thread embroidered yoke, a pleated waist and a gathered skirt. Three-quarter bell sleeves.",
+    "imageOrder": [
+      "01-d3504-lilac.webp",
+      "02-d3504-brown.webp",
+      "03-d3504-mint.webp",
+      "04-d3504-navy.webp",
+      "05-d3504-lilac-neckline.webp",
+      "06-d3504-lilac-print-sleeve.webp",
+      "07-d3504-lilac-back.webp"
+    ],
+    "colors": [
+      "Lilac",
+      "Brown",
+      "Mint",
+      "Navy"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3504 IND Long Frocks MRP 4400, barcode 324250 = Sheet4 D3504 Long Frock (16 pcs). Photos: WhatsApp drop 2 Dec 2026 (a05, a06 dummy; a01, a04 folded). Look #12 week 49 (tree-lined road). The dummy shows the lilac colour; its print is assumed to be the same print as the brown, mint and navy folded pieces (white floral and dot print): owner to confirm.",
+    "odooDesignKey": "D3504",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3505": {
+    "slug": "style-3505-printed-yoke-long-frock",
+    "title": "Style 3505 Printed Yoke Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,800",
+    "unitPriceLkr": 2800,
+    "moq": "6 pcs",
+    "description": "Printed long frock with an embroidered, striped yoke and a gathered skirt. Three-quarter sleeves.",
+    "imageOrder": [
+      "01-d3505-green.webp",
+      "02-d3505-black.webp",
+      "03-d3505-rose-pink.webp",
+      "04-d3505-olive.webp",
+      "05-d3505-green-neckline.webp",
+      "06-d3505-green-print-sleeve.webp",
+      "07-d3505-green-back.webp"
+    ],
+    "colors": [
+      "Green",
+      "Black",
+      "Rose Pink",
+      "Olive"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3505 IND Long Frocks MRP 4450, barcode 324260 = Sheet4 D3505 Long Frock (12 pcs). Photos: WhatsApp drop 2 Dec 2026 (a09, a12 dummy; a07, a10 folded). Look #10 week 49 (iron gate). The dummy shows the green colour; its white marbled print is assumed to be the same print as the black, pink and olive folded pieces: owner to confirm.",
+    "odooDesignKey": "D3505",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
