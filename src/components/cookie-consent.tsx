@@ -21,8 +21,11 @@ function applyGoogleConsent(choice: ConsentChoice) {
   });
 }
 
+// "pending": no choice yet, so only a small cookie button shows. "open": the choice card shows.
+type BannerState = "hidden" | "pending" | "open";
+
 export function CookieConsent() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [state, setState] = useState<BannerState>("hidden");
 
   useEffect(() => {
     let preference: string | null = null;
@@ -34,10 +37,10 @@ export function CookieConsent() {
     }
 
     const showInitialChoice = window.setTimeout(() => {
-      setIsOpen(preference !== "accepted" && preference !== "declined");
+      setState(preference !== "accepted" && preference !== "declined" ? "pending" : "hidden");
     }, 0);
 
-    const openSettings = () => setIsOpen(true);
+    const openSettings = () => setState("open");
     window.addEventListener(openConsentEvent, openSettings);
 
     return () => {
@@ -55,11 +58,26 @@ export function CookieConsent() {
 
     applyGoogleConsent(choice);
     window.dispatchEvent(new CustomEvent<ConsentChoice>(consentChangedEvent, { detail: choice }));
-    setIsOpen(false);
+    setState("hidden");
   }
 
-  if (!isOpen) {
+  if (state === "hidden") {
     return null;
+  }
+
+  if (state === "pending") {
+    return (
+      // Just a cookie in the bottom-left corner, opposite the WhatsApp button, until the buyer taps it.
+      <button
+        type="button"
+        onClick={() => setState("open")}
+        aria-label="Cookie choices"
+        aria-expanded={false}
+        className="fixed bottom-[calc(1rem+var(--order-bar-h,0px))] left-3 z-[45] grid size-11 place-items-center rounded-full border border-[var(--line)] bg-white text-xl shadow-[0_4px_14px_rgba(0,0,0,0.12)] sm:bottom-[calc(1.25rem+var(--order-bar-h,0px))] sm:left-5"
+      >
+        <span aria-hidden="true">🍪</span>
+      </button>
+    );
   }
 
   return (
