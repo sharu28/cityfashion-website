@@ -527,6 +527,42 @@
       "swatch": "/swatches/style-3503-paisley-long-top/blue-paisley.webp"
     }
   },
+  "style-3504-sequin-yoke-printed-long-frock": {
+    "Lilac": {
+      "hex": "#896f96",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/lilac.webp"
+    },
+    "Brown": {
+      "hex": "#886956",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/brown.webp"
+    },
+    "Mint": {
+      "hex": "#94b5a7",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/mint.webp"
+    },
+    "Navy": {
+      "hex": "#2a3351",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/navy.webp"
+    }
+  },
+  "style-3505-printed-yoke-long-frock": {
+    "Green": {
+      "hex": "#31928a",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/green.webp"
+    },
+    "Black": {
+      "hex": "#6e6e73",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/black.webp"
+    },
+    "Rose Pink": {
+      "hex": "#d6d2d3",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/rose-pink.webp"
+    },
+    "Olive": {
+      "hex": "#b1aa91",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/olive.webp"
+    }
+  },
   "style-3515-embroidered-yoke-long-frock": {
     "Red Rose": {
       "hex": "#910e28",
