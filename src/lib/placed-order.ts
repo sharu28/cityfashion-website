@@ -10,7 +10,6 @@ export type PlacedOrderItem = {
   quantity: number;
   lineTotalLkr: number;
   sizes?: SizeQuantity[];
-  colors?: string[];
 };
 
 /** What the buyer saw when the order was placed, kept in the browser so a refresh does not lose it. */
@@ -76,13 +75,9 @@ export function formatItemSizes(sizes: SizeQuantity[] | undefined) {
 }
 
 export function buildPlacedOrderWhatsAppLink(order: PlacedOrder) {
-  const itemLines = order.items.flatMap((item) => {
+  const itemLines = order.items.map((item) => {
     const sizes = formatItemSizes(item.sizes);
-    const lines = [
-      `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}`,
-    ];
-    if (item.colors?.length) lines.push(`  Colours: ${item.colors.join(", ")}`);
-    return lines;
+    return `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}`;
   });
 
   const message = [

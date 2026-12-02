@@ -10,7 +10,7 @@ type ProductPageState = {
 
 const ProductPageContext = createContext<ProductPageState | null>(null);
 
-/** Lets the colour picker move the photo gallery on the same product page. */
+/** Lets the colour swatches move the photo gallery on the same product page. */
 export function ProductPageStateProvider({ children }: { children: React.ReactNode }) {
   const [photoRequest, setPhotoRequest] = useState<ProductPageState["photoRequest"]>(null);
   return (

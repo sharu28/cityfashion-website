@@ -80,9 +80,10 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
                 <p className="mt-1 text-sm font-black text-[var(--text-strong)]">
                   Sizes: {formatSizeBreakdown(item.sizes) || "confirm with customer"}
                 </p>
-                <p className="mt-1 text-sm font-black text-[var(--text-strong)]">
-                  Colours: {item.colors?.join(", ") || "confirm with customer"}
-                </p>
+                {/* Only older orders have this: buyers no longer choose colours on the website. */}
+                {item.colors?.length ? (
+                  <p className="mt-1 text-sm text-[var(--text-soft)]">Colours asked for: {item.colors.join(", ")}</p>
+                ) : null}
               </div>
               <p className="font-black text-[var(--text-strong)]">{formatLkr(item.line_total_lkr)}</p>
             </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ProductColorPicker } from "@/components/product-color-picker";
+import { ProductColorSwatches } from "@/components/product-color-swatches";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductGrid } from "@/components/product-grid";
 import { ProductOrderPanel } from "@/components/product-order-panel";
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
           {options.length > 0 ? (
             <div className="mt-5">
-              <ProductColorPicker product={product} options={options} />
+              <ProductColorSwatches options={options} />
             </div>
           ) : null}
 

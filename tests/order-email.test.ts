@@ -61,6 +61,9 @@ describe("order email", () => {
     expect(message.text).toContain("Sizes: M 2 · L 2 · XL 2");
     expect(message.text).toContain("Sizes: staff to confirm");
     expect(message.html).toContain("Sizes: M 2 · L 2 · XL 2");
+    // Buyers order pieces, not colours, so the email has no colour line.
+    expect(message.text).not.toMatch(/colour/i);
+    expect(message.html).not.toMatch(/colour/i);
     expect(message.html).toContain("Test &lt;Shop&gt;");
     expect(message.html).not.toContain("Test <Shop>");
   });

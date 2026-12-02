@@ -121,10 +121,6 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
         <ul className="space-y-4">
           {order.items.map((item) => {
             const sizes = formatItemSizes(item.sizes);
-            const details = [
-              sizes,
-              item.colors?.length ? item.colors.join(", ") : "",
-            ].filter(Boolean);
             return (
               <li key={item.productSlug} className="flex gap-4">
                 <div className="relative aspect-[3/4] w-14 shrink-0 overflow-hidden bg-[var(--fill)]">
@@ -153,9 +149,9 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
                       : `Style ${item.productId} · `}
                     {item.quantity} pcs × {formatLkr(item.unitPriceLkr)}
                   </p>
-                  {details.length ? (
+                  {sizes ? (
                     <p className="mt-0.5 text-xs text-[var(--text-soft)]">
-                      {details.join(" · ")}
+                      {sizes}
                     </p>
                   ) : null}
                 </div>
