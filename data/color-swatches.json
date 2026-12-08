@@ -75,6 +75,44 @@
       "swatch": "/swatches/style-1390-printed-long-frock/pink.webp"
     }
   },
+  "style-1400-embroidered-viscose-long-top": {
+    "Navy": {
+      "hex": "#272c6a",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/navy.webp"
+    },
+    "Magenta": {
+      "hex": "#b00c4d",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/magenta.webp"
+    },
+    "Peach": {
+      "hex": "#f5ad90",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/peach.webp"
+    },
+    "Slate Blue": {
+      "hex": "#465778",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/slate-blue.webp"
+    },
+    "Chocolate": {
+      "hex": "#381b27",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/chocolate.webp"
+    },
+    "Teal Blue": {
+      "hex": "#054a72",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/teal-blue.webp"
+    },
+    "Black": {
+      "hex": "#17161a",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/black.webp"
+    },
+    "Plum": {
+      "hex": "#551436",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/plum.webp"
+    },
+    "Coral Pink": {
+      "hex": "#fc738c",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/coral-pink.webp"
+    }
+  },
   "style-1490-printed-long-frock": {
     "Coral Circles": {
       "hex": "#55594d",
@@ -561,6 +599,56 @@
     "Olive": {
       "hex": "#b1aa91",
       "swatch": "/swatches/style-3505-printed-yoke-long-frock/olive.webp"
+    }
+  },
+  "style-3144-sequin-mirror-long-frock": {
+    "Mustard Orange": {
+      "hex": "#b16a10",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/mustard-orange.webp"
+    },
+    "Olive Green": {
+      "hex": "#736c10",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/olive-green.webp"
+    },
+    "Teal": {
+      "hex": "#095250",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/teal.webp"
+    }
+  },
+  "style-3129-mirror-floral-long-frock": {
+    "Olive Tropical": {
+      "hex": "#504c11",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/olive-tropical.webp"
+    },
+    "Magenta": {
+      "hex": "#ad0734",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/magenta.webp"
+    },
+    "Orange": {
+      "hex": "#927251",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/orange.webp"
+    },
+    "Chocolate": {
+      "hex": "#362827",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/chocolate.webp"
+    }
+  },
+  "style-3124-bandhani-mirror-long-frock": {
+    "Bottle Green": {
+      "hex": "#355046",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/bottle-green.webp"
+    },
+    "Maroon Red": {
+      "hex": "#912934",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/maroon-red.webp"
+    },
+    "Black": {
+      "hex": "#13110f",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/black.webp"
+    },
+    "Bottle Green Red Embroidery": {
+      "hex": "#2f4e32",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/bottle-green-red-embroidery.webp"
     }
   },
   "style-3515-embroidered-yoke-long-frock": {

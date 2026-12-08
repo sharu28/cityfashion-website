@@ -73,6 +73,47 @@
     "sourceFolder": "1390"
   },
   {
+    "id": "1400",
+    "slug": "style-1400-embroidered-viscose-long-top",
+    "title": "Style 1400 Embroidered Viscose Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,000",
+    "unitPriceLkr": 1000,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Clearance price. Plain viscose long top with swirl thread embroidery and buttons down the front. 9 colours.",
+    "colors": [
+      "Navy",
+      "Magenta",
+      "Peach",
+      "Slate Blue",
+      "Chocolate",
+      "Teal Blue",
+      "Black",
+      "Plum",
+      "Coral Pink"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-1400-embroidered-viscose-long-top/01-d1400-navy.webp",
+      "/products/style-1400-embroidered-viscose-long-top/02-d1400-magenta.webp",
+      "/products/style-1400-embroidered-viscose-long-top/03-d1400-peach.webp",
+      "/products/style-1400-embroidered-viscose-long-top/04-d1400-slate-blue.webp",
+      "/products/style-1400-embroidered-viscose-long-top/05-d1400-chocolate.webp",
+      "/products/style-1400-embroidered-viscose-long-top/06-d1400-teal-blue.webp",
+      "/products/style-1400-embroidered-viscose-long-top/07-d1400-black.webp",
+      "/products/style-1400-embroidered-viscose-long-top/08-d1400-plum.webp",
+      "/products/style-1400-embroidered-viscose-long-top/09-d1400-coral-pink.webp",
+      "/products/style-1400-embroidered-viscose-long-top/10-d1400-navy-neckline.webp",
+      "/products/style-1400-embroidered-viscose-long-top/11-d1400-navy-print-sleeve.webp",
+      "/products/style-1400-embroidered-viscose-long-top/12-d1400-navy-back.webp",
+      "/products/style-1400-embroidered-viscose-long-top/13-d1400-navy-side.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "1400"
+  },
+  {
     "id": "1490",
     "slug": "style-1490-printed-long-frock",
     "title": "Style 1490 Printed Long Frock",
@@ -1161,6 +1202,97 @@
     ],
     "cloudinaryImages": [],
     "sourceFolder": "3505"
+  },
+  {
+    "id": "3144",
+    "slug": "style-3144-sequin-mirror-long-frock",
+    "title": "Style 3144 Sequin Mirror Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Clearance price. Printed long frock covered in cream floral thread embroidery with mirrors and sequins on the front. 3 colours.",
+    "colors": [
+      "Mustard Orange",
+      "Olive Green",
+      "Teal"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-3144-sequin-mirror-long-frock/01-d3144-mustard-orange.webp",
+      "/products/style-3144-sequin-mirror-long-frock/02-d3144-olive-green.webp",
+      "/products/style-3144-sequin-mirror-long-frock/03-d3144-teal.webp",
+      "/products/style-3144-sequin-mirror-long-frock/04-d3144-mustard-orange-neckline.webp",
+      "/products/style-3144-sequin-mirror-long-frock/05-d3144-mustard-orange-print-sleeve.webp",
+      "/products/style-3144-sequin-mirror-long-frock/06-d3144-mustard-orange-back.webp",
+      "/products/style-3144-sequin-mirror-long-frock/07-d3144-mustard-orange-side.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3144"
+  },
+  {
+    "id": "3129",
+    "slug": "style-3129-mirror-floral-long-frock",
+    "title": "Style 3129 Mirror Floral Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,900",
+    "unitPriceLkr": 1900,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Clearance price. Bold printed long frock with mirror and thread embroidery on the yoke and a gathered skirt. Three-quarter sleeves. 4 colours.",
+    "colors": [
+      "Olive Tropical",
+      "Magenta",
+      "Orange",
+      "Chocolate"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-3129-mirror-floral-long-frock/01-d3129-olive-tropical.webp",
+      "/products/style-3129-mirror-floral-long-frock/02-d3129-magenta.webp",
+      "/products/style-3129-mirror-floral-long-frock/03-d3129-orange.webp",
+      "/products/style-3129-mirror-floral-long-frock/04-d3129-chocolate.webp",
+      "/products/style-3129-mirror-floral-long-frock/05-d3129-olive-tropical-neckline.webp",
+      "/products/style-3129-mirror-floral-long-frock/06-d3129-olive-tropical-print-sleeve.webp",
+      "/products/style-3129-mirror-floral-long-frock/07-d3129-olive-tropical-back.webp",
+      "/products/style-3129-mirror-floral-long-frock/08-d3129-olive-tropical-side.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3129"
+  },
+  {
+    "id": "3124",
+    "slug": "style-3124-bandhani-mirror-long-frock",
+    "title": "Style 3124 Bandhani Mirror Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Clearance price. Bandhani-dot long frock with mirror and thread work down the front and a gathered skirt. Three-quarter sleeves. 4 colour/print variations.",
+    "colors": [
+      "Bottle Green",
+      "Maroon Red",
+      "Black",
+      "Bottle Green Red Embroidery"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-3124-bandhani-mirror-long-frock/01-d3124-bottle-green.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/02-d3124-maroon-red.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/03-d3124-black.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/04-d3124-bottle-green-red-embroidery.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/05-d3124-bottle-green-neckline.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/06-d3124-bottle-green-print-sleeve.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/07-d3124-bottle-green-back.webp",
+      "/products/style-3124-bandhani-mirror-long-frock/08-d3124-bottle-green-side.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3124"
   },
   {
     "id": "3515",
