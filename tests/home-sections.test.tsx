@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import { OrderCartProvider } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
+import { retailerDeals } from "@/lib/catalog";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -28,9 +29,14 @@ describe("home page", { timeout: 15_000 }, () => {
     expect(screen.getByRole("link", { name: "Shop new styles" })).toHaveAttribute("href", "#new-arrivals");
   });
 
-  it("hides deals when none exist", () => {
+  it("shows the deals section only when deals exist", () => {
     renderHome();
 
-    expect(screen.queryByRole("heading", { name: "Deals for shops" })).not.toBeInTheDocument();
+    const heading = screen.queryByRole("heading", { name: "Deals for shops" });
+    if (retailerDeals.length > 0) {
+      expect(heading).toBeInTheDocument();
+    } else {
+      expect(heading).not.toBeInTheDocument();
+    }
   });
 });

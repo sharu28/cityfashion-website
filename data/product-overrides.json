@@ -2536,5 +2536,141 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3124": {
+    "slug": "style-3124-bandhani-mirror-long-frock",
+    "title": "Style 3124 Bandhani Mirror Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "description": "Clearance price. Bandhani-dot long frock with mirror and thread work down the front and a gathered skirt. Three-quarter sleeves. 4 colour/print variations.",
+    "imageOrder": [
+      "01-d3124-bottle-green.webp",
+      "02-d3124-maroon-red.webp",
+      "03-d3124-black.webp",
+      "04-d3124-bottle-green-red-embroidery.webp",
+      "05-d3124-bottle-green-neckline.webp",
+      "06-d3124-bottle-green-print-sleeve.webp",
+      "07-d3124-bottle-green-back.webp",
+      "08-d3124-bottle-green-side.webp"
+    ],
+    "colors": [
+      "Bottle Green",
+      "Maroon Red",
+      "Black",
+      "Bottle Green Red Embroidery"
+    ],
+    "notes": "Old stock clearance, 7 Dec 2026 WhatsApp drop (e01-e02 dummy; e05 folded). Tag D#3124 MRP 4400 = Odoo D 3124 Indian Mirror Printed Frock. Price = 30% off an estimated normal wholesale of Rs 2,800 (MRP x 0.63): owner to confirm. Look #46 week 49. 8 Dec source recheck: folded green with red leaf-vine embroidery differs from the diagonal-diamond green dummy; add c04 so all four visible variations are covered.",
+    "odooDesignKey": "D3124",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "3129": {
+    "slug": "style-3129-mirror-floral-long-frock",
+    "title": "Style 3129 Mirror Floral Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,900",
+    "unitPriceLkr": 1900,
+    "moq": "6 pcs",
+    "description": "Clearance price. Bold printed long frock with mirror and thread embroidery on the yoke and a gathered skirt. Three-quarter sleeves. 4 colours.",
+    "imageOrder": [
+      "01-d3129-olive-tropical.webp",
+      "02-d3129-magenta.webp",
+      "03-d3129-orange.webp",
+      "04-d3129-chocolate.webp",
+      "05-d3129-olive-tropical-neckline.webp",
+      "06-d3129-olive-tropical-print-sleeve.webp",
+      "07-d3129-olive-tropical-back.webp",
+      "08-d3129-olive-tropical-side.webp"
+    ],
+    "colors": [
+      "Olive Tropical",
+      "Magenta",
+      "Orange",
+      "Chocolate"
+    ],
+    "notes": "Old stock clearance, 7 Dec 2026 WhatsApp drop (a01, a03 dummy; a04 folded). Tag D#3129 MRP 4350 = Odoo D 3129 Indian Mirror Floral Frock. The green tropical dummy has a vertical embroidered placket while the pink/orange/brown folded pieces have horizontal embroidery rows: treated as two prints of one design (owner left it to judgment). Price = 30% off an estimated normal wholesale of Rs 2,750: owner to confirm. Look #33 week 49. 8 Dec source orientation correction: abstract folded photo is sideways. Its floral/mirror rows run vertically down the worn garment, not horizontally across the chest.",
+    "odooDesignKey": "D3129",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "3144": {
+    "slug": "style-3144-sequin-mirror-long-frock",
+    "title": "Style 3144 Sequin Mirror Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "description": "Clearance price. Printed long frock covered in cream floral thread embroidery with mirrors and sequins on the front. 3 colours.",
+    "imageOrder": [
+      "01-d3144-mustard-orange.webp",
+      "02-d3144-olive-green.webp",
+      "03-d3144-teal.webp",
+      "04-d3144-mustard-orange-neckline.webp",
+      "05-d3144-mustard-orange-print-sleeve.webp",
+      "06-d3144-mustard-orange-back.webp",
+      "07-d3144-mustard-orange-side.webp"
+    ],
+    "colors": [
+      "Mustard Orange",
+      "Olive Green",
+      "Teal"
+    ],
+    "notes": "Old stock clearance, 7 Dec 2026 WhatsApp drop (c03-c05 folded; no dummy). Tag D#3144 MRP 4350 = Odoo D 3144 Indian Mirror Floral Frock. The yellow paisley dummy (c01-c02) is a different design per owner, not used. Silhouette assumed (no dummy). Price = 30% off an estimated normal wholesale of Rs 2,800: owner to confirm. Look #40 week 49.",
+    "odooDesignKey": "D3144",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "1400": {
+    "slug": "style-1400-embroidered-viscose-long-top",
+    "title": "Style 1400 Embroidered Viscose Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,000",
+    "unitPriceLkr": 1000,
+    "moq": "6 pcs",
+    "description": "Clearance price. Plain viscose long top with swirl thread embroidery and buttons down the front. 9 colours.",
+    "imageOrder": [
+      "01-d1400-navy.webp",
+      "02-d1400-magenta.webp",
+      "03-d1400-peach.webp",
+      "04-d1400-slate-blue.webp",
+      "05-d1400-chocolate.webp",
+      "06-d1400-teal-blue.webp",
+      "07-d1400-black.webp",
+      "08-d1400-plum.webp",
+      "09-d1400-coral-pink.webp",
+      "10-d1400-navy-neckline.webp",
+      "11-d1400-navy-print-sleeve.webp",
+      "12-d1400-navy-back.webp",
+      "13-d1400-navy-side.webp"
+    ],
+    "colors": [
+      "Navy",
+      "Magenta",
+      "Peach",
+      "Slate Blue",
+      "Chocolate",
+      "Teal Blue",
+      "Black",
+      "Plum",
+      "Coral Pink"
+    ],
+    "notes": "Old stock clearance, 7 Dec 2026 WhatsApp drop (d01-d02 dummy; d05-d06 folded). Tag D#1400 Viscose Emb Frock MRP 2200 = Odoo D 1400 WZ EMB TOP. Price = 30% off an estimated normal wholesale of Rs 1,400: owner to confirm (may be below cost). Look #47 week 49.",
+    "odooDesignKey": "D1400",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
   }
 }
