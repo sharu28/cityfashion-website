@@ -13,6 +13,7 @@ const chipBase =
 export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) {
   const tabs = [
     { slug: "all", name: "All", href: "/#all-styles" },
+    { slug: "clearance", name: "Clearance", href: "/clearance" },
     ...populatedCategories.map((category) => ({
       slug: category.slug,
       name: category.name,
