@@ -2672,5 +2672,34 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "yes",
     "priceSource": "override"
+  },
+  "3507": {
+    "slug": "style-3507-geometric-print-long-frock",
+    "title": "Style 3507 Geometric Print Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,000",
+    "unitPriceLkr": 3000,
+    "moq": "6 pcs",
+    "description": "Long frock in a textured geometric print of dotted triangles and circles, with an embroidered yoke, a pleated waist and three-quarter sleeves.",
+    "imageOrder": [
+      "01-d3507-plum.webp",
+      "02-d3507-olive.webp",
+      "03-d3507-grey.webp",
+      "04-d3507-plum-neckline.webp",
+      "05-d3507-plum-print-sleeve.webp",
+      "06-d3507-plum-back.webp"
+    ],
+    "colors": [
+      "Plum",
+      "Olive",
+      "Grey"
+    ],
+    "notes": "Indian imports shipment 2. Tag D#3507 IND Long Frocks MRP 4800 = Sheet4 D3507 Long Frock (68 pcs, WS 3000, RT 4800). Photos: WhatsApp drop 2 Dec 2026 (a16 magenta dummy; a11, a13, a14 folded olive and grey). Owner confirmed the magenta dummy and the tagged folded pieces are the same design; the folded pieces have chevron thread-leaf embroidery with green mirror diamonds, the dummy a vertical beaded yoke, so they are kept as two prints. Look #28 week 49 (forest path).",
+    "odooDesignKey": "D3507",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
