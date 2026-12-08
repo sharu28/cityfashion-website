@@ -691,6 +691,68 @@
       "swatch": "/swatches/style-3516-bell-sleeve-long-frock/mustard-floral.webp"
     }
   },
+  "style-3509-painted-bloom-long-frock": {
+    "Cream Bottle Green": {
+      "hex": "#d1cfc9",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-bottle-green.webp"
+    },
+    "Cream Red": {
+      "hex": "#e3d9d1",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-red.webp"
+    },
+    "Cream Multi": {
+      "hex": "#d3d2cf",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-multi.webp"
+    },
+    "Cream Wine": {
+      "hex": "#d9d0c6",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-wine.webp"
+    },
+    "Maroon Pod": {
+      "hex": "#67173a",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/maroon-pod.webp"
+    },
+    "Navy Pod": {
+      "hex": "#adb1ae",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/navy-pod.webp"
+    },
+    "Black Pod": {
+      "hex": "#242730",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/black-pod.webp"
+    },
+    "Red Pod": {
+      "hex": "#c9103b",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/red-pod.webp"
+    },
+    "Black Damask": {
+      "hex": "#d9dce5",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/black-damask.webp"
+    },
+    "Brown Damask": {
+      "hex": "#52291b",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/brown-damask.webp"
+    },
+    "Red Damask": {
+      "hex": "#731416",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/red-damask.webp"
+    },
+    "Green Damask": {
+      "hex": "#dce4ec",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/green-damask.webp"
+    },
+    "Mustard Ikat": {
+      "hex": "#af722f",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/mustard-ikat.webp"
+    },
+    "Rust Ikat": {
+      "hex": "#ad4c30",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/rust-ikat.webp"
+    },
+    "Navy Ikat": {
+      "hex": "#2c324e",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/navy-ikat.webp"
+    }
+  },
   "style-3514-gold-embroidered-long-frock": {
     "Beige Gold": {
       "hex": "#baa590",
@@ -733,24 +795,6 @@
     "Leaf Green": {
       "hex": "#517625",
       "swatch": "/swatches/style-3512-embroidered-yoke-long-frock/leaf-green.webp"
-    }
-  },
-  "style-3509-painted-bloom-long-frock": {
-    "Cream Bottle Green": {
-      "hex": "#d1cfc9",
-      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-bottle-green.webp"
-    },
-    "Cream Red": {
-      "hex": "#e3d9d1",
-      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-red.webp"
-    },
-    "Cream Multi": {
-      "hex": "#d3d2cf",
-      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-multi.webp"
-    },
-    "Cream Wine": {
-      "hex": "#d9d0c6",
-      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-wine.webp"
     }
   },
   "style-3517-premium-long-frock": {
