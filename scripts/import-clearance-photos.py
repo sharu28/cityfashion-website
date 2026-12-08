@@ -17,6 +17,7 @@ def main():
     destination = root / "public/products/clearance-tv"
     destination.mkdir(parents=True, exist_ok=True)
     catalog = json.loads((root / "data/generated/products.generated.json").read_text(encoding="utf-8"))
+    names = json.loads((root / "data/clearance-photo-names.json").read_text(encoding="utf-8"))
     by_code = {str(p["id"]): p for p in catalog}
     known = {}
     if args.known_matches:
@@ -59,6 +60,9 @@ def main():
             product = known.get(source.name)
             if product:
                 entry.update(productTitle=product["title"], productUrl=f"/products/{product['slug']}")
+            if ref not in names:
+                raise ValueError(f"Review the garment name for {ref} before publishing")
+            entry["displayName"] = names[ref]
             exported.append(entry)
             audit.append({"reference": ref, "source": str(source.resolve()), "pixel_sha256": digest, "export": entry["image"], "confirmedProductUrl": entry.get("productUrl")})
     exported.sort(key=lambda p: int(p["reference"].removeprefix("TV")))
