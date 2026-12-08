@@ -71,6 +71,14 @@ export default function Home() {
 
       <CategoryTabs className="mt-6" />
 
+      <section aria-label="Clearance collection" className="mx-4 mt-6 flex items-center justify-between gap-4 bg-[var(--fill)] px-5 py-5 sm:mx-6 lg:mx-10">
+        <div>
+          <h2 className="text-lg font-semibold">Clearance picks for your shop</h2>
+          <p className="mt-1 text-sm text-[var(--text-soft)]">Browse the photos and ask for today&apos;s offers.</p>
+        </div>
+        <Link href="/clearance" className="shrink-0 border-b border-[var(--ink)] pb-1 text-sm font-semibold">View clearance</Link>
+      </section>
+
       <section id="new-arrivals" aria-labelledby="new-arrivals-title" className="mt-10 scroll-mt-16">
         <SectionTitle id="new-arrivals-title" title="New arrivals" seeAllHref="#all-styles" />
         <ProductGrid
