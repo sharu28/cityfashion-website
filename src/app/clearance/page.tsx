@@ -1,10 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { Metadata } from "next";
 
+import { ClearanceGallery } from "@/components/clearance-gallery";
 import { CategoryTabs } from "@/components/category-tabs";
 import photos from "../../../data/clearance-photos.json";
-import { getAbsoluteUrl, whatsappUrl } from "@/lib/site";
+import { getAbsoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Clearance collection",
@@ -30,34 +29,7 @@ export default function ClearancePage() {
         <p className="mt-3 text-xs text-[var(--text-soft)]">Prices and order quantities are confirmed on WhatsApp.</p>
       </section>
 
-      <section aria-label="Clearance photos" className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-3 sm:grid-cols-3 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:px-10">
-        {photos.map((photo, index) => {
-          const message = `Hello City Fashion, please send the clearance offer, available colours and sizes for ${photo.displayName}: ${getAbsoluteUrl(photo.image)}`;
-          const enquiry = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
-          return (
-            <article key={photo.reference} id={photo.reference.toLowerCase()} className="min-w-0 scroll-mt-20">
-              <a href={photo.image} target="_blank" rel="noreferrer" aria-label={`Open ${photo.displayName}`} className="block bg-[var(--fill)]">
-                <Image
-                  src={photo.image}
-                  alt={photo.displayName}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  loading={index < 4 ? "eager" : "lazy"}
-                  className="aspect-[3/4] w-full object-contain"
-                />
-              </a>
-              <div className="px-1 pt-3">
-                <p className="text-sm font-medium">{photo.displayName}</p>
-                {photo.productUrl ? <Link href={photo.productUrl} className="mt-1 inline-block text-xs text-[var(--text-soft)] underline underline-offset-4">View style details</Link> : null}
-                <a href={enquiry} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 items-center justify-center border border-[var(--whatsapp)] px-2 text-center text-xs font-semibold text-[var(--whatsapp)] hover:bg-[var(--fill)]">
-                  Ask for clearance offer
-                </a>
-              </div>
-            </article>
-          );
-        })}
-      </section>
+      <ClearanceGallery />
     </main>
   );
 }
