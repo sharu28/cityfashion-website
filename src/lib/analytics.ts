@@ -1,3 +1,4 @@
+import { hasTrackingConsent, toGa4EcommerceEvent, trackMetaEvent } from "@/lib/ad-tracking";
 import { sourceCookieName } from "@/lib/attribution";
 import { type FunnelEventName, isFunnelEventName, toFunnelProductId } from "@/lib/funnel-events";
 
@@ -90,15 +91,36 @@ export function trackFunnelEvent(event: FunnelEventName, options: { productId?: 
   }
 }
 
+/** The order number goes to Google only after the visitor tapped "Allow". */
+function forGoogle(properties: AnalyticsProperties) {
+  if (!("transaction_id" in properties) || hasTrackingConsent()) return properties;
+  const { transaction_id: _orderNumber, ...rest } = properties;
+  return rest;
+}
+
+/**
+ * Sends one site event to every place that counts it:
+ * - Google Analytics, under its consent mode. Site events named differently from GA4's ecommerce
+ *   events are sent a second time under the standard name (add_to_cart, purchase).
+ * - Meta Pixel, only after cookie consent.
+ * - Our own funnel counts, always (no cookies, no personal data).
+ */
 export function trackAnalyticsEvent(name: string, properties: AnalyticsProperties = {}) {
   if (typeof window === "undefined") {
     return;
   }
 
   window.gtag?.("event", name, {
-    ...properties,
+    ...forGoogle(properties),
     transport_type: "beacon",
   });
+
+  const standard = toGa4EcommerceEvent(name, properties);
+  if (standard) {
+    window.gtag?.("event", standard.name, { ...forGoogle(standard.params), transport_type: "beacon" });
+  }
+
+  trackMetaEvent(name, properties);
 
   if (isFunnelEventName(name)) {
     trackFunnelEvent(name, { productId: properties.item_id });
@@ -134,6 +156,7 @@ export function trackAnalyticsEventBeforeNavigation(
   if (isFunnelEventName(name)) {
     trackFunnelEvent(name, { productId: properties.item_id });
   }
+  trackMetaEvent(name, properties);
 
   if (!window.gtag) {
     navigate();

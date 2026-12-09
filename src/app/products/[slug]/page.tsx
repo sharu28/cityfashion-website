@@ -89,6 +89,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         category={product.categoryMeta.name}
         merchandisingLane={product.merchandisingLane}
         productId={product.id}
+        unitPriceLkr={product.unitPriceLkr}
         productName={product.title}
       />
 

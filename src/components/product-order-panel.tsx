@@ -8,6 +8,7 @@ import { useOrderCart } from "@/components/order-cart-provider";
 import { useOrderLine } from "@/components/order-sizes-provider";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
+import { ecommerceProperties } from "@/lib/ad-tracking";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { buildWhatsAppLink, type CatalogProductView, formatLkr } from "@/lib/catalog";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
@@ -101,7 +102,13 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
     const wasInOrder = line.inOrder;
     const saved = line.isSized ? line.setSplit(split) : line.setQuantity(quantity);
     if (saved) {
-      if (!wasInOrder) trackAnalyticsEvent("add_to_order", { item_id: product.id, quantity: pieces });
+      if (!wasInOrder) {
+        trackAnalyticsEvent("add_to_order", {
+          item_id: product.id,
+          quantity: pieces,
+          ...ecommerceProperties([{ id: product.id, name: product.title, priceLkr: product.unitPriceLkr, quantity: pieces }]),
+        });
+      }
       setDraftSplit(null);
       setDraftQuantity(null);
     }

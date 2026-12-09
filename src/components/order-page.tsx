@@ -10,6 +10,7 @@ import { useOrderLine, useOrderSplits } from "@/components/order-sizes-provider"
 import { ProductGrid } from "@/components/product-grid";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
+import { ecommerceProperties } from "@/lib/ad-tracking";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { allProducts, type CatalogProductView, formatLkr, newArrivals } from "@/lib/catalog";
 import { freePieceLabel, freePiecesFor, offerEndLabel } from "@/lib/offer";
@@ -223,10 +224,23 @@ export function OrderPage() {
     };
   }
 
+  /** Styles, pieces and prices in the order, for the ad and analytics events. Never the buyer's details. */
+  function orderEcommerce(totalLkr?: number) {
+    return ecommerceProperties(
+      summary.lines.flatMap((line) => {
+        const product = productBySlug.get(line.productSlug);
+        return product
+          ? [{ id: product.id, name: product.title, priceLkr: product.unitPriceLkr, quantity: line.quantity }]
+          : [];
+      }),
+      totalLkr,
+    );
+  }
+
   function startCheckout() {
     if (hasStartedCheckout.current) return;
     hasStartedCheckout.current = true;
-    trackAnalyticsEvent("begin_checkout");
+    trackAnalyticsEvent("begin_checkout", orderEcommerce());
   }
 
   function goToForm() {
@@ -270,7 +284,11 @@ export function OrderPage() {
         setErrorMessage(result.message || recoveryMessage);
         return;
       }
-      trackAnalyticsEvent("order_placed");
+      // The public order number lets Meta and Google count each order once.
+      trackAnalyticsEvent("order_placed", {
+        transaction_id: String(result.publicNumber),
+        ...orderEcommerce(result.productTotalLkr),
+      });
 
       idempotency.current = null;
       const order = toPlacedOrder(result, payload.items);

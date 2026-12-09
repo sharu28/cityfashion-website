@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-const consentKey = "cityfashion_cookie_consent";
+import { consentStorageKey, startMetaPixel, stopMetaPixel, trackMetaPageView } from "@/lib/ad-tracking";
+
+const consentKey = consentStorageKey;
 const consentChangedEvent = "cityfashion:consent-changed";
 const openConsentEvent = "cityfashion:open-cookie-settings";
 
@@ -71,7 +74,7 @@ export function CookieConsent() {
       aria-live="polite"
     >
       <p className="text-xs leading-5 text-[var(--text-soft)]">
-        We use Google Analytics to see which styles buyers like.{" "}
+        We use Google Analytics and Meta Pixel to see which styles buyers like.{" "}
         <Link href="/privacy" className="text-[var(--ink)] underline underline-offset-2">
           Privacy
         </Link>
@@ -134,6 +137,48 @@ export function ConsentAwareCloudflareAnalytics() {
       data-cf-beacon={JSON.stringify({ token: cloudflareBeaconToken })}
     />
   );
+}
+
+/**
+ * Meta Pixel, with the same rule as the Cloudflare beacon above: nothing is loaded or sent until the
+ * visitor taps "Allow". It starts at once when they allow mid-visit, and stops when they change to
+ * "Only necessary". One PageView is sent per page, also when the page changes without a reload.
+ */
+export function ConsentAwareMetaPixel() {
+  const pathname = usePathname();
+  const [isEnabled, setIsEnabled] = useState(false);
+
+  useEffect(() => {
+    let preference: string | null = null;
+
+    try {
+      preference = window.localStorage.getItem(consentKey);
+    } catch {
+      preference = null;
+    }
+
+    const enableFromSavedChoice = window.setTimeout(() => setIsEnabled(preference === "accepted"), 0);
+    const updateFromChoice = (event: Event) => {
+      const accepted = (event as CustomEvent<ConsentChoice>).detail === "accepted";
+      if (!accepted) stopMetaPixel();
+      setIsEnabled(accepted);
+    };
+
+    window.addEventListener(consentChangedEvent, updateFromChoice);
+
+    return () => {
+      window.clearTimeout(enableFromSavedChoice);
+      window.removeEventListener(consentChangedEvent, updateFromChoice);
+    };
+  }, []);
+
+  useEffect(() => {
+    // The owner's dashboard is never measured.
+    if (!isEnabled || pathname.startsWith("/admin")) return;
+    if (startMetaPixel()) trackMetaPageView();
+  }, [isEnabled, pathname]);
+
+  return null;
 }
 
 export function CookieSettingsButton() {
