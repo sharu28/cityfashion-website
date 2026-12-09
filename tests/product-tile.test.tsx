@@ -54,7 +54,7 @@ describe("ProductTile", () => {
     await renderTile("1390");
 
     expect(screen.queryByText("Deal")).not.toBeInTheDocument();
-    expect(screen.queryByText(/^SAVE /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Save /)).not.toBeInTheDocument();
   });
 
   // The deal list changes, so this reads a deal from the catalog instead of naming a style.
@@ -64,7 +64,7 @@ describe("ProductTile", () => {
     await renderTile(deal.id);
 
     expect(screen.getByText("Deal").closest(".deal-label")).not.toBeNull();
-    expect(screen.getByText(`SAVE ${formatLkr(saving.saveLkr)}`)).toBeInTheDocument();
+    expect(screen.getByText(`Save ${formatLkr(saving.saveLkr)}`)).toBeInTheDocument();
     const now = screen.getByText(formatLkr(saving.nowLkr));
     expect(now).toHaveClass("text-[var(--deal)]");
     expect(now.previousElementSibling).toHaveTextContent("Now");
@@ -79,7 +79,7 @@ describe("ProductTile", () => {
     await renderTile(deal.id);
 
     expect(screen.getByText("Buy 6 get 6 free").closest(".deal-label")).not.toBeNull();
-    expect(screen.queryByText(/^SAVE /)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Save /)).not.toBeInTheDocument();
     expect(screen.getByText(deal.startingPrice)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add to order" })).toBeInTheDocument();
   });

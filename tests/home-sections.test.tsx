@@ -65,11 +65,12 @@ describe("home page", { timeout: 15_000 }, () => {
     const clearance = screen.getByRole("link", { name: "See all clearance" });
     expect(clearance).toHaveAttribute("href", "/clearance");
     expect(band).toContainElement(clearance);
-    const marquee = band!.querySelector(".marquee .sr-only")!;
+    const marquee = band!.querySelector("[data-deal-claims]")!;
+    expect(band!.querySelector(".marquee")).toBeNull();
     expect(marquee.textContent).not.toMatch(/this week|ends sunday/i);
-    if (retailerDeals.some((deal) => bundleDealFor(deal.id))) expect(marquee).toHaveTextContent(/^BUY 6 GET 6 FREE/);
+    if (retailerDeals.some((deal) => bundleDealFor(deal.id))) expect(marquee).toHaveTextContent(/^Buy 6 get 6 free/);
     if (maxDealPercentOff(retailerDeals) > 0) {
-      expect(marquee).toHaveTextContent(`UP TO ${maxDealPercentOff(retailerDeals)}% OFF OLD STOCK`);
+      expect(marquee).toHaveTextContent(`Up to ${maxDealPercentOff(retailerDeals)}% off old stock`);
     }
     // The band shows deals in the catalog's deal order: buy 6 get 6 first, then the biggest saving.
     const bandLinks = [...band!.querySelectorAll("a[href^='/products/']")].map((link) => link.getAttribute("href"));

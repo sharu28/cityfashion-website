@@ -1,6 +1,5 @@
 "use client";
 
-import { Marquee } from "@/components/marquee";
 import {
   type BundleDeal,
   bundleDealFor,
@@ -24,36 +23,27 @@ export function OfferCountdown({ className = "" }: { className?: string }) {
   );
 }
 
-/** The moving deal-colour edge on top of the deals band. Leads with the strongest claim that is true today. */
-export function DealsMarquee({ bundleDeal, maxPercentOff }: { bundleDeal: BundleDeal | null; maxPercentOff: number }) {
-  const { active } = useOfferClock();
+/** Under the deals heading: the strongest claims that are true today, as quiet rounded chips. */
+export function DealClaims({ bundleDeal, maxPercentOff }: { bundleDeal: BundleDeal | null; maxPercentOff: number }) {
+  const { active, timeLeft } = useOfferClock();
   const claims = [
-    bundleDeal ? bundleDealLabel(bundleDeal).toUpperCase() : null,
-    maxPercentOff > 0 ? `UP TO ${maxPercentOff}% OFF OLD STOCK` : null,
-    active ? freeDeliveryLine.toUpperCase() : null,
-  ].filter(Boolean);
+    bundleDeal ? bundleDealLabel(bundleDeal) : null,
+    maxPercentOff > 0 ? `Up to ${maxPercentOff}% off old stock` : null,
+    active ? freeDeliveryLine : null,
+  ].filter(Boolean) as string[];
+  if (claims.length === 0) return null;
 
   return (
-    <Marquee
-      text={(claims.length > 0 ? claims : ["DEALS FOR SHOPS"]).join(" · ")}
-      className="bg-[var(--deal)] py-2.5 text-[0.8125rem] font-bold tracking-[0.08em] text-white"
-    />
-  );
-}
-
-/** Under the deals heading: the dated offer and the time left. */
-export function DealsOfferLine() {
-  const { active } = useOfferClock();
-  if (!active) return null;
-
-  return (
-    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold">
-      <span>{freeDeliveryLine}</span>
-      <span className="deal-label px-2 py-1 text-xs">
-        <span aria-hidden className="deal-dot" />
-        <OfferCountdown className="min-w-[4.75rem]" />
-      </span>
-    </p>
+    <>
+      <ul data-deal-claims className="mt-4 flex flex-wrap gap-2 text-[0.8125rem] font-semibold">
+        {claims.map((claim) => (
+          <li key={claim} className="rounded-full bg-white px-3 py-1.5 text-[var(--deal)]">
+            {claim}
+          </li>
+        ))}
+      </ul>
+      {active && timeLeft ? <p className="mt-3 text-sm text-[var(--text-soft)]">{timeLeft}</p> : null}
+    </>
   );
 }
 
@@ -67,15 +57,10 @@ export function ProductOfferBox({ productId }: { productId: string }) {
   if (!active && !bundle) return null;
 
   return (
-    <div className="border-2 border-[var(--deal)] p-3 text-sm">
-      <p className="flex items-center justify-between gap-3">
-        <span className="label text-[var(--deal)]">{bundle ? "Old stock deal" : "Offer"}</span>
-        {active ? (
-          <span className="deal-label px-2 py-1 text-xs">
-            <span aria-hidden className="deal-dot" />
-            <OfferCountdown className="min-w-[4.75rem]" />
-          </span>
-        ) : null}
+    <div className="rounded-2xl bg-[var(--deal-soft)] p-4 text-sm">
+      <p className="flex items-baseline justify-between gap-3">
+        <span className="font-semibold text-[var(--deal)]">{bundle ? "Old stock deal" : "Offer"}</span>
+        {active ? <OfferCountdown className="min-w-0 text-right text-xs text-[var(--text-soft)]" /> : null}
       </p>
       <ul className="mt-2 space-y-1 font-semibold">
         {bundle ? (

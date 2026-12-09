@@ -114,8 +114,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="label flex flex-wrap items-center gap-2 text-[var(--text-soft)]">
             <span>Style {product.id}</span>
             {isDeal ? (
-              <span className="deal-label px-2 py-1 text-xs leading-none">
-                <span aria-hidden className="deal-dot" />
+              <span className="deal-label px-2.5 py-1.5 text-xs leading-none">
                 {bundle ? bundleDealLabel(bundle) : "Deal"}
               </span>
             ) : null}

@@ -42,12 +42,11 @@ export function ProductTile({
         firstPhotoLoading={firstPhotoLoading}
       >
         {isDeal ? (
-          <span className="deal-label pointer-events-none absolute left-0 top-2 max-w-full px-2 py-1.5 text-[0.6875rem] leading-none sm:text-xs">
-            <span aria-hidden className="deal-dot" />
+          <span className="deal-label pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] px-2.5 py-1.5 text-[0.6875rem] leading-none sm:text-xs">
             {/* A buy-6-get-6 label says it all, and is too long to sit beside "Deal" on a phone tile. */}
             <span>{bundle ? bundleDealLabel(bundle) : "Deal"}</span>
             {saving && !bundle ? (
-              <span className="border-l border-white/50 pl-1.5 normal-case">SAVE {formatLkr(saving.saveLkr)}</span>
+              <span className="border-l border-white/40 pl-1.5 normal-case">Save {formatLkr(saving.saveLkr)}</span>
             ) : null}
           </span>
         ) : null}
