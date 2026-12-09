@@ -13,7 +13,8 @@
   --whatsapp: #18834e;
   --danger: #a33a2a;
   /* Deals and the week offer only. The rest of the site stays black and white. */
-  --deal: #d81f26; /* white text on it: 5.1:1 */
+  --deal: #c8402a; /* warm terracotta. White text on it: 5.0:1 */
+  --deal-soft: #fdf1ea; /* pale warm tint behind deal sections */
   --deal-on-dark: #ff6b6b; /* text on the black deals band (#111): 6.8:1 */
 
   /* Kept so admin pages that still use the old names keep rendering. */
@@ -233,10 +234,11 @@ dialog.order-sheet[open] > .order-sheet-panel {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
+    border-radius: 9999px;
     background: var(--deal);
     color: #ffffff;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -248,7 +250,6 @@ dialog.order-sheet[open] > .order-sheet-panel {
   inset: 0;
   background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
   transform: translateX(-120%);
-  animation: deal-shine 900ms 700ms ease-out 1 both;
   pointer-events: none;
 }
 
@@ -278,7 +279,7 @@ dialog.order-sheet[open] > .order-sheet-panel {
   inset: 0;
   border-radius: 9999px;
   background: currentColor;
-  animation: deal-pulse 1.6s ease-out infinite;
+  opacity: 0;
 }
 
 @keyframes deal-pulse {

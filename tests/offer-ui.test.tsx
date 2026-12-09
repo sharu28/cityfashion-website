@@ -26,26 +26,14 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe("offer strip", () => {
-  it("shows the offer line once for screen readers, a countdown, and links to the deals", () => {
+  it("shows the offer line as plain still text and links to the deals", () => {
     vi.setSystemTime(new Date("2026-12-17T19:59:00+05:30"));
     render(<OfferStrip />);
 
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/#retailer-deals");
-    expect(link.querySelector(".sr-only")).toHaveTextContent(
-      "FREE DELIVERY · BUY 12 OF A STYLE, GET 1 FREE · ENDS SUN 20 DEC",
-    );
-    const tracks = link.querySelectorAll(".marquee-track");
-    expect(tracks).toHaveLength(2);
-    tracks.forEach((track) => expect(track).toHaveAttribute("aria-hidden", "true"));
-    expect(screen.getByText("3d 4h left")).toBeInTheDocument();
-  });
-
-  it("shows hours and minutes in the last day", () => {
-    vi.setSystemTime(new Date("2026-12-20T18:47:00+05:30"));
-    render(<OfferStrip />);
-
-    expect(screen.getByText("5h 12m left")).toBeInTheDocument();
+    expect(link).toHaveTextContent("Free delivery · Buy 12 of a style, get 1 free · ends Sun 20 Dec");
+    expect(link.querySelector(".marquee-track")).toBeNull();
   });
 
   it("renders nothing once the offer has ended", () => {

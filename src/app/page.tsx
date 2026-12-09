@@ -5,7 +5,7 @@ import { CategoryTabs } from "@/components/category-tabs";
 import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductBrowser } from "@/components/product-browser";
 import { ProductGrid } from "@/components/product-grid";
-import { DealsMarquee, DealsOfferLine } from "@/components/offer-bits";
+import { DealClaims } from "@/components/offer-bits";
 import { ProductTile } from "@/components/product-tile";
 import { SectionTitle } from "@/components/section-title";
 import {
@@ -90,35 +90,33 @@ export default function Home() {
         <section
           id="retailer-deals"
           aria-labelledby="retailer-deals-title"
-          className="mt-6 scroll-mt-14 bg-[var(--ink)] pb-8 text-white"
+          className="mt-6 scroll-mt-14 bg-[var(--deal-soft)] pb-9"
         >
-          <DealsMarquee bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
-
-          <div className="px-4 pt-7 sm:px-6 lg:px-10">
+          <div className="px-4 pt-8 sm:px-6 lg:px-10">
             <h2
               id="retailer-deals-title"
-              className="text-[2.5rem] font-bold leading-none tracking-[-0.03em] sm:text-6xl"
+              className="text-[2rem] font-bold leading-none tracking-[-0.03em] sm:text-5xl"
             >
               Deals for shops
             </h2>
-            <p className="mt-3 text-base leading-6 text-white/80">
+            <p className="mt-3 text-base leading-6 text-[var(--text-soft)]">
               {maxSavingLkr > 0 ? (
                 <>
                   Save up to{" "}
-                  <strong className="font-bold text-[var(--deal-on-dark)]">{formatLkr(maxSavingLkr)}</strong> a piece on these
+                  <strong className="font-bold text-[var(--deal)]">{formatLkr(maxSavingLkr)}</strong> a piece on these
                   styles.
                 </>
               ) : (
                 "Special wholesale prices on these styles."
               )}
             </p>
-            <DealsOfferLine />
+            <DealClaims bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
           </div>
 
           <ul className="reveal-stagger no-scrollbar mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:px-10">
             {retailerDeals.map((product) => (
               <li key={product.slug} className="w-[46vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
-                <ProductTile product={product} invert imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw" />
+                <ProductTile product={product} imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw" />
               </li>
             ))}
           </ul>
@@ -126,7 +124,7 @@ export default function Home() {
           <div className="mt-7 flex flex-wrap gap-3 px-4 sm:px-6 lg:px-10">
             <Link
               href="/clearance"
-              className="inline-flex min-h-12 flex-1 items-center justify-center bg-[var(--deal)] px-5 text-sm font-semibold text-white sm:flex-none"
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-[var(--deal)] px-6 text-sm font-semibold text-white sm:flex-none"
             >
               See all clearance
             </Link>
@@ -134,7 +132,7 @@ export default function Home() {
               href={buildWhatsAppLink()}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-12 flex-1 items-center justify-center border border-white/50 px-5 text-sm font-semibold text-white hover:bg-white/10 sm:flex-none"
+              className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-[var(--ink)]/25 bg-white px-6 text-sm font-semibold sm:flex-none"
             >
               Ask on WhatsApp
             </a>

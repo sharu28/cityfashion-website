@@ -66,31 +66,31 @@ export function CookieConsent() {
   }
 
   return (
-    // A small card in the bottom-left corner: clear of the header, the order bar and the WhatsApp button.
+    // One quiet line in the bottom-left corner: clear of the header, the order bar and the WhatsApp button.
     <div
-      className="fixed bottom-[calc(0.5rem+var(--order-bar-h,0px))] left-2 right-[4.75rem] z-[45] border border-[var(--line)] bg-white p-2.5 text-[var(--ink)] shadow-[0_8px_24px_rgba(0,0,0,0.08)] sm:bottom-[calc(1.25rem+var(--order-bar-h,0px))] sm:left-5 sm:right-auto sm:w-[22rem] sm:p-3"
+      className="fixed bottom-[calc(0.5rem+var(--order-bar-h,0px))] left-2 right-[4.75rem] z-[45] flex items-center gap-2 rounded-full border border-[var(--line)] bg-white/95 py-1.5 pl-4 pr-1.5 text-[var(--ink)] shadow-[0_4px_16px_rgba(0,0,0,0.06)] sm:bottom-[calc(1.25rem+var(--order-bar-h,0px))] sm:left-5 sm:right-auto"
       role="dialog"
       aria-label="Cookie choices"
       aria-live="polite"
     >
-      <p className="text-xs leading-5 text-[var(--text-soft)]">
-        We use Google Analytics and Meta Pixel to see which styles buyers like.{" "}
-        <Link href="/privacy" className="text-[var(--ink)] underline underline-offset-2">
+      <p className="min-w-0 flex-1 text-[0.6875rem] leading-4 text-[var(--text-soft)]">
+        We use cookies.{" "}
+        <Link href="/privacy" className="underline underline-offset-2">
           Privacy
         </Link>
       </p>
-      <div className="mt-2.5 flex gap-2">
+      <div className="flex shrink-0 items-center gap-1">
         <button
           type="button"
           onClick={() => saveChoice("accepted")}
-          className="min-h-10 flex-1 bg-[var(--ink)] px-3 text-xs font-semibold text-white"
+          className="min-h-9 rounded-full bg-[var(--ink)] px-4 text-xs font-semibold text-white"
         >
           Allow
         </button>
         <button
           type="button"
           onClick={() => saveChoice("declined")}
-          className="min-h-10 flex-1 border border-[var(--ink)] px-3 text-xs font-semibold"
+          className="min-h-9 px-2 text-[0.6875rem] text-[var(--text-soft)] underline underline-offset-2"
         >
           Only necessary
         </button>

@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { Marquee } from "@/components/marquee";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { FREE_PIECE_EVERY, offerEndLabel, offerEndsAt } from "@/lib/offer";
 import { useOfferClock } from "@/lib/use-offer-clock";
 
 const stripId = "offer-strip";
 // True on any day before the end, so it never says "this week".
-const stripText = `FREE DELIVERY · BUY ${FREE_PIECE_EVERY} OF A STYLE, GET 1 FREE · ENDS ${offerEndLabel.toUpperCase()}`;
+const stripText = `Free delivery · Buy ${FREE_PIECE_EVERY} of a style, get 1 free · ends ${offerEndLabel}`;
 
 /**
  * Pages are built ahead of time, so the strip is always in the HTML.
@@ -18,10 +17,10 @@ const stripText = `FREE DELIVERY · BUY ${FREE_PIECE_EVERY} OF A STYLE, GET 1 FR
  */
 const hideWhenOver = `(function(){var e=document.getElementById(${JSON.stringify(stripId)});if(e&&Date.now()>${Date.parse(offerEndsAt)})e.hidden=true})()`;
 
-/** The thin deal-colour bar above the header, on every page except the owner's dashboard. */
+/** The thin pale bar above the header, on every page except the owner's dashboard. */
 export function OfferStrip() {
   const pathname = usePathname();
-  const { active, timeLeft } = useOfferClock();
+  const { active } = useOfferClock();
 
   if (!active || pathname.startsWith("/admin")) return null;
 
@@ -32,13 +31,9 @@ export function OfferStrip() {
         href="/#retailer-deals"
         onClick={() => trackAnalyticsEvent("offer_click")}
         suppressHydrationWarning
-        className="flex min-h-9 items-stretch bg-[var(--deal)] text-[0.6875rem] font-bold tracking-[0.08em] text-white"
+        className="block bg-[var(--deal-soft)] px-3 py-2 text-center text-xs font-medium leading-snug text-[var(--deal)]"
       >
-        <Marquee text={stripText} repeat={2} className="min-w-0 flex-1 items-center py-1.5" />
-        {/* Fixed width, so the bar does not move when the time arrives. */}
-        <span className="flex w-[6.25rem] shrink-0 items-center justify-center bg-[var(--ink)] px-2 tabular-nums tracking-normal">
-          {timeLeft ?? ""}
-        </span>
+        {stripText}
       </Link>
       <script dangerouslySetInnerHTML={{ __html: hideWhenOver }} />
     </>
