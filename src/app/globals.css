@@ -12,6 +12,9 @@
   --panel: #ffffff;
   --whatsapp: #18834e;
   --danger: #a33a2a;
+  /* Deals and the week offer only. The rest of the site stays black and white. */
+  --deal: #d81f26; /* white text on it: 5.1:1 */
+  --deal-on-dark: #ff6b6b; /* text on the black deals band (#111): 6.8:1 */
 
   /* Kept so admin pages that still use the old names keep rendering. */
   --hero: #111111;
@@ -219,9 +222,210 @@ dialog.order-sheet[open] > .order-sheet-panel {
   }
 }
 
+/* ---- Deals and the week offer. Only transform and opacity move. ---- */
+
+/* Deal label: a dot that pulses, and one shine that crosses the label when it first shows. */
+/* In the components layer, so a Tailwind class on the label (for example `absolute` on a photo) still wins. */
+@layer components {
+  .deal-label {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    background: var(--deal);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
+.deal-label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: deal-shine 900ms 700ms ease-out 1 both;
+  pointer-events: none;
+}
+
+@keyframes deal-shine {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(120%);
+  }
+}
+
+.deal-dot {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.deal-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: deal-pulse 1.6s ease-out infinite;
+}
+
+@keyframes deal-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Moving line of text. Two copies sit side by side and both slide one full width, so the loop has no gap. */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  justify-content: space-around;
+  animation: marquee 26s linear infinite;
+}
+
+.marquee-item {
+  flex-shrink: 0;
+  padding-inline: 0.75rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Added to order: the "in order" chip gives a small bounce. */
+.add-bounce {
+  animation: add-bounce 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes add-bounce {
+  0% {
+    transform: scale(0.7);
+  }
+
+  60% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Cart bar: the piece count bumps when it changes. */
+.cart-bump {
+  display: inline-block;
+  animation: cart-bump 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes cart-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  45% {
+    transform: scale(1.35);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-rise {
+  from {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/*
+ * Tiles fade up one after another as their row scrolls into view.
+ * Only where the browser can tie an animation to scrolling; everywhere else the tiles just show.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-stagger {
+      view-timeline: --reveal block;
+    }
+
+    .reveal-stagger > * {
+      --reveal-i: 0;
+      animation: tile-rise linear both;
+      animation-timeline: --reveal;
+      animation-range: entry calc(var(--reveal-i) * 9%) entry calc(28% + var(--reveal-i) * 9%);
+    }
+
+    .reveal-stagger > :nth-child(2) {
+      --reveal-i: 1;
+    }
+
+    .reveal-stagger > :nth-child(3) {
+      --reveal-i: 2;
+    }
+
+    .reveal-stagger > :nth-child(n + 4) {
+      --reveal-i: 3;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  /* No moving text: show the line once and let it wrap. */
+  .marquee {
+    white-space: normal;
+  }
+
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-track + .marquee-track,
+  .marquee-item + .marquee-item {
+    display: none;
+  }
+
+  .deal-label::after,
+  .deal-dot::after {
+    animation: none;
+    opacity: 0;
   }
 
   *,

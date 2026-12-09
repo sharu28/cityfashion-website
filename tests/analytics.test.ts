@@ -1,0 +1,105 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+const beacon = vi.fn((_url: string, _body: string) => true);
+
+async function loadAnalytics() {
+  // A fresh copy each time: the traffic source is remembered for one page load.
+  vi.resetModules();
+  return import("@/lib/analytics");
+}
+
+function sent(index = 0) {
+  return JSON.parse(String(beacon.mock.calls[index][1])) as Record<string, unknown>;
+}
+
+function clearSourceCookie() {
+  document.cookie = "cf_source=; Max-Age=0; Path=/";
+}
+
+beforeEach(() => {
+  beacon.mockClear();
+  Object.defineProperty(navigator, "sendBeacon", { configurable: true, writable: true, value: beacon });
+  clearSourceCookie();
+  window.history.replaceState(null, "", "/");
+  delete window.gtag;
+});
+
+afterEach(() => {
+  clearSourceCookie();
+  window.history.replaceState(null, "", "/");
+});
+
+describe("funnel tracking in the browser", () => {
+  it("posts the event, path and a direct source, with no cookie consent needed", async () => {
+    const { trackFunnelEvent } = await loadAnalytics();
+    window.history.replaceState(null, "", "/order?placed=CF-1001");
+
+    trackFunnelEvent("page_view");
+
+    expect(beacon).toHaveBeenCalledOnce();
+    expect(beacon.mock.calls[0][0]).toBe("/api/events");
+    expect(sent()).toEqual({ event: "page_view", source: "direct", path: "/order" });
+  });
+
+  it("uses utm_source first", async () => {
+    document.cookie = "cf_source=meta; Path=/";
+    window.history.replaceState(null, "", "/?utm_source=WhatsApp%20Blast&utm_medium=chat");
+    const { trackFunnelEvent } = await loadAnalytics();
+
+    trackFunnelEvent("page_view");
+
+    expect(sent().source).toBe("whatsappblast");
+  });
+
+  it("falls back to the channel the attribution tracker saved", async () => {
+    document.cookie = "cf_source=meta; Path=/";
+    const { trackFunnelEvent } = await loadAnalytics();
+
+    trackFunnelEvent("page_view");
+
+    expect(sent().source).toBe("meta");
+  });
+
+  it("sends gtag and the funnel event together, with the style number", async () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    const { trackAnalyticsEvent } = await loadAnalytics();
+    window.history.replaceState(null, "", "/products/style-x");
+
+    trackAnalyticsEvent("add_to_order", { item_id: "3003 V-3", quantity: 6 });
+
+    expect(gtag).toHaveBeenCalledWith("event", "add_to_order", expect.objectContaining({ item_id: "3003 V-3" }));
+    expect(sent()).toEqual({ event: "add_to_order", productId: "3003-V-3", source: "direct", path: "/products/style-x" });
+  });
+
+  it("works when gtag is missing, and skips names that are not funnel events", async () => {
+    const { trackAnalyticsEvent } = await loadAnalytics();
+
+    trackAnalyticsEvent("view_item", { item_id: "1390" });
+    trackAnalyticsEvent("something_else", {});
+
+    expect(beacon).toHaveBeenCalledOnce();
+    expect(sent().event).toBe("view_item");
+  });
+
+  it("never sends from the owner dashboard", async () => {
+    const { trackFunnelEvent } = await loadAnalytics();
+    window.history.replaceState(null, "", "/admin/orders");
+
+    trackFunnelEvent("page_view");
+
+    expect(beacon).not.toHaveBeenCalled();
+  });
+
+  it("falls back to fetch with keepalive when the beacon is refused", async () => {
+    beacon.mockReturnValueOnce(false);
+    const fetchMock = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { trackFunnelEvent } = await loadAnalytics();
+
+    trackFunnelEvent("offer_click");
+
+    expect(fetchMock).toHaveBeenCalledWith("/api/events", expect.objectContaining({ method: "POST", keepalive: true }));
+    vi.unstubAllGlobals();
+  });
+});

@@ -5,9 +5,19 @@ import { CategoryTabs } from "@/components/category-tabs";
 import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductBrowser } from "@/components/product-browser";
 import { ProductGrid } from "@/components/product-grid";
+import { DealsMarquee, DealsOfferLine } from "@/components/offer-bits";
 import { ProductTile } from "@/components/product-tile";
 import { SectionTitle } from "@/components/section-title";
-import { allProducts, buildWhatsAppLink, featuredProducts, newArrivals, retailerDeals } from "@/lib/catalog";
+import {
+  allProducts,
+  buildWhatsAppLink,
+  featuredProducts,
+  formatLkr,
+  isDealProduct,
+  newStylesOnly,
+  retailerDeals,
+} from "@/lib/catalog";
+import { bundleDealFor, maxDealPercentOff, maxDealSaving } from "@/lib/offer";
 import { catalogShareDescription, catalogShareTitle, shareMetadata } from "@/lib/share-metadata";
 import { company, formattedWhatsAppNumber, getAbsoluteUrl, phoneNumber, siteDescription, whatsappUrl } from "@/lib/site";
 
@@ -48,11 +58,13 @@ const orderingSteps = [
 ];
 
 export default function Home() {
-  // newArrivals is already ordered with the spotlight launches first (see catalog.ts).
-  const arrivals = (newArrivals.length > 0 ? newArrivals : featuredProducts).slice(0, 8);
+  // New styles only, spotlight launches first (see catalog.ts). Deals are never shown here:
+  // they have their own band, so no style appears twice.
+  const freshStyles = newStylesOnly.length > 0 ? newStylesOnly : featuredProducts.filter((product) => !isDealProduct(product));
+  const arrivals = freshStyles.slice(0, 8);
   // The newest styles with a photo take turns in the hero.
-  const heroSlides: HeroSlide[] = [...arrivals, ...featuredProducts]
-    .filter((product, index, list) => product.coverImage && list.findIndex((p) => p.slug === product.slug) === index)
+  const heroSlides: HeroSlide[] = freshStyles
+    .filter((product) => product.coverImage)
     .slice(0, 5)
     .map((product) => ({
       slug: product.slug,
@@ -60,6 +72,9 @@ export default function Home() {
       image: product.coverImage as string,
       price: product.startingPrice,
     }));
+  const maxSavingLkr = maxDealSaving(retailerDeals);
+  // The band leads with its strongest true claims. Each one shows only while a deal style really has it.
+  const bandBundleDeal = retailerDeals.map((product) => bundleDealFor(product.id)).find(Boolean) ?? null;
 
   return (
     <main>
@@ -71,13 +86,61 @@ export default function Home() {
 
       <CategoryTabs className="mt-6" />
 
-      <section aria-label="Clearance collection" className="mx-4 mt-6 flex items-center justify-between gap-4 bg-[var(--fill)] px-5 py-5 sm:mx-6 lg:mx-10">
-        <div>
-          <h2 className="text-lg font-semibold">Clearance picks for your shop</h2>
-          <p className="mt-1 text-sm text-[var(--text-soft)]">Browse the photos and ask for today&apos;s offers.</p>
-        </div>
-        <Link href="/clearance" className="shrink-0 border-b border-[var(--ink)] pb-1 text-sm font-semibold">View clearance</Link>
-      </section>
+      {retailerDeals.length > 0 ? (
+        <section
+          id="retailer-deals"
+          aria-labelledby="retailer-deals-title"
+          className="mt-6 scroll-mt-14 bg-[var(--ink)] pb-8 text-white"
+        >
+          <DealsMarquee bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
+
+          <div className="px-4 pt-7 sm:px-6 lg:px-10">
+            <h2
+              id="retailer-deals-title"
+              className="text-[2.5rem] font-bold leading-none tracking-[-0.03em] sm:text-6xl"
+            >
+              Deals for shops
+            </h2>
+            <p className="mt-3 text-base leading-6 text-white/80">
+              {maxSavingLkr > 0 ? (
+                <>
+                  Save up to{" "}
+                  <strong className="font-bold text-[var(--deal-on-dark)]">{formatLkr(maxSavingLkr)}</strong> a piece on these
+                  styles.
+                </>
+              ) : (
+                "Special wholesale prices on these styles."
+              )}
+            </p>
+            <DealsOfferLine />
+          </div>
+
+          <ul className="reveal-stagger no-scrollbar mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:px-10">
+            {retailerDeals.map((product) => (
+              <li key={product.slug} className="w-[46vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
+                <ProductTile product={product} invert imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw" />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-7 flex flex-wrap gap-3 px-4 sm:px-6 lg:px-10">
+            <Link
+              href="/clearance"
+              className="inline-flex min-h-12 flex-1 items-center justify-center bg-[var(--deal)] px-5 text-sm font-semibold text-white sm:flex-none"
+            >
+              See all clearance
+            </Link>
+            <a
+              href={buildWhatsAppLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 flex-1 items-center justify-center border border-white/50 px-5 text-sm font-semibold text-white hover:bg-white/10 sm:flex-none"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
+        </section>
+      ) : null}
 
       <section id="new-arrivals" aria-labelledby="new-arrivals-title" className="mt-10 scroll-mt-16">
         <SectionTitle id="new-arrivals-title" title="New arrivals" seeAllHref="#all-styles" />
@@ -86,38 +149,6 @@ export default function Home() {
           className="mt-4 [&>*:nth-child(n+5)]:hidden lg:[&>*:nth-child(n+5)]:block"
         />
       </section>
-
-      {retailerDeals.length > 0 ? (
-        <section
-          id="retailer-deals"
-          aria-labelledby="retailer-deals-title"
-          className="mt-14 scroll-mt-16 bg-[var(--ink)] py-8 text-white"
-        >
-          <SectionTitle
-            id="retailer-deals-title"
-            title="Deals for shops"
-            body="Special wholesale prices on these styles."
-            invert
-            action={
-              <a
-                href={buildWhatsAppLink()}
-                target="_blank"
-                rel="noreferrer"
-                className="shrink-0 text-xs underline underline-offset-4"
-              >
-                Ask on WhatsApp
-              </a>
-            }
-          />
-          <ul className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:px-10">
-            {retailerDeals.map((product) => (
-              <li key={product.slug} className="w-[46vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
-                <ProductTile product={product} invert imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
 
       <section id="all-styles" aria-labelledby="all-styles-title" className="mt-14 scroll-mt-16">
         <SectionTitle id="all-styles-title" title="All styles" />

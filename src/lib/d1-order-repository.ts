@@ -83,6 +83,13 @@ function validate(input: CreateOrderInput) {
     if (total > maxTotalLkr) throw new OrderStorageValidationError("order_total_too_large");
   }
 
+  if (
+    input.deliveryChargeLkr !== undefined &&
+    (!Number.isInteger(input.deliveryChargeLkr) || input.deliveryChargeLkr < 0)
+  ) {
+    throw new OrderStorageValidationError("invalid_order_items");
+  }
+
   return { name, total };
 }
 
@@ -131,12 +138,22 @@ export function createD1OrderRepository(
         db
           .prepare(
             `INSERT INTO orders (id, public_number, idempotency_key, customer_name, whatsapp_phone,
-                                 product_total_lkr, status, created_at, updated_at)
-             SELECT ?1, COALESCE((SELECT max(public_number) FROM orders), ?2) + 1, ?3, ?4, ?5, ?6, 'new', ?7, ?7
+                                 product_total_lkr, delivery_charge_lkr, status, created_at, updated_at)
+             SELECT ?1, COALESCE((SELECT max(public_number) FROM orders), ?2) + 1, ?3, ?4, ?5, ?6, ?8, 'new', ?7, ?7
              WHERE EXISTS (SELECT 1 FROM order_submission_attempts WHERE id = ?1)
              ON CONFLICT (idempotency_key) DO NOTHING`,
           )
-          .bind(orderId, firstPublicNumber - 1, input.idempotencyKey, name, input.whatsappPhone, total, createdAt),
+          .bind(
+            orderId,
+            firstPublicNumber - 1,
+            input.idempotencyKey,
+            name,
+            input.whatsappPhone,
+            total,
+            createdAt,
+            // NULL until staff set the charge; 0 when the order was promised free delivery.
+            input.deliveryChargeLkr ?? null,
+          ),
         // The colors column stays empty for new orders: buyers no longer choose colours.
         // Older orders may still have colours saved in it.
         ...input.items.map((item) =>

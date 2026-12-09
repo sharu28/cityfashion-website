@@ -5,7 +5,8 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { OrderCartProvider, useOrderCart } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
 import { ProductTile } from "@/components/product-tile";
-import { allProducts } from "@/lib/catalog";
+import { allProducts, formatLkr, retailerDeals } from "@/lib/catalog";
+import { bundleDealFor, dealSaving } from "@/lib/offer";
 
 const sizesKey = "city-fashion-order-sizes-v1";
 
@@ -41,11 +42,59 @@ describe("ProductTile", () => {
     expect(screen.getByText("Min 6 pcs · Cotton")).toBeInTheDocument();
   });
 
-  it("says to ask about fabric when it is missing and counts colours", async () => {
+  it("shows only the minimum when the fabric is missing, and counts colours", async () => {
     await renderTile("1390");
 
-    expect(screen.getByText("Min 6 pcs · Fabric: ask us")).toBeInTheDocument();
+    expect(screen.getByText("Min 6 pcs")).toBeInTheDocument();
+    expect(screen.queryByText(/ask us/i)).not.toBeInTheDocument();
     expect(screen.getByText("8 colours")).toBeInTheDocument();
+  });
+
+  it("has no deal label on a style that is not a deal", async () => {
+    await renderTile("1390");
+
+    expect(screen.queryByText("Deal")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^SAVE /)).not.toBeInTheDocument();
+  });
+
+  // The deal list changes, so this reads a deal from the catalog instead of naming a style.
+  it.skipIf(!retailerDeals.some((item) => dealSaving(item)))("shows the deal label, the saving and was/now prices", async () => {
+    const deal = retailerDeals.find((item) => dealSaving(item))!;
+    const saving = dealSaving(deal)!;
+    await renderTile(deal.id);
+
+    expect(screen.getByText("Deal").closest(".deal-label")).not.toBeNull();
+    expect(screen.getByText(`SAVE ${formatLkr(saving.saveLkr)}`)).toBeInTheDocument();
+    const now = screen.getByText(formatLkr(saving.nowLkr));
+    expect(now).toHaveClass("text-[var(--deal)]");
+    expect(now.previousElementSibling).toHaveTextContent("Now");
+    const was = screen.getByText(formatLkr(saving.wasLkr));
+    expect(was.tagName).toBe("S");
+    expect(was.previousElementSibling).toHaveTextContent("Was");
+    expect(screen.getByRole("button", { name: "Add to order" })).toBeInTheDocument();
+  });
+
+  it.skipIf(!retailerDeals.some((item) => bundleDealFor(item.id)))("labels a buy 6 get 6 style and keeps its normal price", async () => {
+    const deal = retailerDeals.find((item) => bundleDealFor(item.id))!;
+    await renderTile(deal.id);
+
+    expect(screen.getByText("Buy 6 get 6 free").closest(".deal-label")).not.toBeNull();
+    expect(screen.queryByText(/^SAVE /)).not.toBeInTheDocument();
+    expect(screen.getByText(deal.startingPrice)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Add to order" })).toBeInTheDocument();
+  });
+
+  it.skipIf(!retailerDeals.some((item) => dealSaving(item)))("uses the lighter deal tone on the black band", () => {
+    const deal = retailerDeals.find((item) => dealSaving(item))!;
+    render(
+      <OrderCartProvider>
+        <OrderSizesProvider>
+          <ProductTile product={deal} invert />
+        </OrderSizesProvider>
+      </OrderCartProvider>,
+    );
+
+    expect(screen.getByText(formatLkr(dealSaving(deal)!.nowLkr))).toHaveClass("text-[var(--deal-on-dark)]");
   });
 
   it("adds six pieces with the starter size split in one tap", async () => {
