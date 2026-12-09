@@ -1,4 +1,5 @@
 import { whatsappUrl } from "@/lib/site";
+import { freePieceLabel, freePieces } from "@/lib/offer";
 import type { SizeQuantity } from "@/lib/sizes";
 
 export type PlacedOrderItem = {
@@ -20,7 +21,14 @@ export type PlacedOrder = {
   customerName: string;
   whatsappPhone: string;
   items: PlacedOrderItem[];
+  /** The server said the week offer applies: free delivery, and 1 free piece per 12 of a style. */
+  weekOffer?: boolean;
 };
+
+/** Free pieces across the whole order. 0 when the week offer does not apply. */
+export function placedOrderFreePieces(order: Pick<PlacedOrder, "items" | "weekOffer">) {
+  return order.weekOffer ? order.items.reduce((total, item) => total + freePieces(item.quantity), 0) : 0;
+}
 
 export const placedOrderStorageKey = "city-fashion-placed-order-v1";
 export const placedOrderParam = "placed";
@@ -77,7 +85,8 @@ export function formatItemSizes(sizes: SizeQuantity[] | undefined) {
 export function buildPlacedOrderWhatsAppLink(order: PlacedOrder) {
   const itemLines = order.items.map((item) => {
     const sizes = formatItemSizes(item.sizes);
-    return `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}`;
+    const free = order.weekOffer ? freePieces(item.quantity) : 0;
+    return `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}${free > 0 ? ` + ${freePieceLabel(free)}` : ""}`;
   });
 
   const message = [
@@ -86,6 +95,7 @@ export function buildPlacedOrderWhatsAppLink(order: PlacedOrder) {
     ...itemLines,
     "",
     `Product total: ${formatAmount(order.productTotalLkr)}`,
+    ...(order.weekOffer ? ["Free delivery (week offer)"] : []),
     `Name: ${order.customerName}`,
   ].join("\n");
 

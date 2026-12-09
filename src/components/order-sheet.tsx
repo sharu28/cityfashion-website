@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { FreePieceNote } from "@/components/offer-bits";
 import { useOrderLine } from "@/components/order-sizes-provider";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { type CatalogProductView, formatLkr } from "@/lib/catalog";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
 import { type SizeSplit, sumSplit } from "@/lib/sizes";
@@ -63,6 +65,11 @@ function SheetBody({
   const total = line.isSized ? sumSplit(draftSplit) : draftQuantity;
   const canSave = total >= MIN_ORDER_QUANTITY;
 
+  // The body is only on screen while the sheet is open, so this counts each opening once.
+  useEffect(() => {
+    trackAnalyticsEvent("open_order", { item_id: product.id });
+  }, [product.id]);
+
   function save() {
     const saved = line.isSized ? line.setSplit(draftSplit) : line.setQuantity(draftQuantity);
     if (saved || (!line.isSized && draftQuantity === line.quantity)) onClose();
@@ -99,6 +106,7 @@ function SheetBody({
             <QuantityInput value={draftQuantity} min={MIN_ORDER_QUANTITY} onChange={setDraftQuantity} />
           </div>
         )}
+        <FreePieceNote quantity={total} className="mt-3" />
       </div>
 
       <div className="mt-5 grid gap-2">

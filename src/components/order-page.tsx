@@ -4,12 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { FreePieceNote } from "@/components/offer-bits";
 import { useOrderCart } from "@/components/order-cart-provider";
 import { useOrderLine, useOrderSplits } from "@/components/order-sizes-provider";
 import { ProductGrid } from "@/components/product-grid";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { allProducts, type CatalogProductView, formatLkr, newArrivals } from "@/lib/catalog";
+import { freePieceLabel, freePieces } from "@/lib/offer";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
 import { OrderConfirmation } from "@/components/order-confirmation";
 import {
@@ -32,12 +35,28 @@ import {
   starterSplit,
   sumSplit,
 } from "@/lib/sizes";
+import { useOfferClock } from "@/lib/use-offer-clock";
 
 const recoveryMessage =
   "We could not place your order. Your items are still saved. Try again or message us on WhatsApp.";
 
 const fieldClass =
-  "min-h-12 w-full border border-[var(--line)] bg-white px-4 text-base outline-none transition-colors focus:border-[var(--ink)]";
+  "min-h-12 w-full border bg-white px-4 text-base outline-none transition-colors focus:border-[var(--ink)]";
+
+type FieldErrors = { name?: string; phone?: string };
+
+/** Checks the two fields in the browser, so the buyer sees what to fix next to the field itself. */
+function checkFields(name: string, phone: string): FieldErrors {
+  const errors: FieldErrors = {};
+  if (name.trim() === "") errors.name = "Enter your name";
+  try {
+    normalizeSriLankaMobile(phone);
+  } catch {
+    errors.phone =
+      phone.trim() === "" ? "Enter your WhatsApp number" : "Enter a mobile number with 10 digits, like 077 123 4567";
+  }
+  return errors;
+}
 
 type PayloadItem = PlaceOrderPayload["items"][number];
 
@@ -52,6 +71,15 @@ export function OrderPage() {
   const [hasCheckedPlaced, setHasCheckedPlaced] = useState(false);
   // Styles whose size rows show an unsaved change under 6 pieces. The order waits until they are fixed.
   const [shortStyles, setShortStyles] = useState<ReadonlySet<string>>(() => new Set());
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const nameRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const [form, setForm] = useState<HTMLFormElement | null>(null);
+  const [formInView, setFormInView] = useState(true);
+  const [jumpBar, setJumpBar] = useState<HTMLDivElement | null>(null);
+  const hasStartedCheckout = useRef(false);
+  const hasCountedOpen = useRef(false);
+  const offer = useOfferClock();
 
   // After a refresh, /order?placed=CF-1001 shows the saved confirmation again instead of an empty order.
   useEffect(() => {
@@ -82,6 +110,31 @@ export function OrderPage() {
   // Sizes are part of the order, so changing them after a failed try counts as a new order.
   const cartSignature = JSON.stringify({ entries, splits });
   const hasShortStyle = summary.lines.some((line) => shortStyles.has(line.productSlug));
+  const hasLines = summary.lines.length > 0;
+  const showsOrder = isLoaded && hasCheckedPlaced && !placedOrder && hasLines;
+
+  // Funnel: the buyer opened the order with something in it.
+  useEffect(() => {
+    if (!showsOrder || hasCountedOpen.current) return;
+    hasCountedOpen.current = true;
+    trackAnalyticsEvent("open_order");
+  }, [showsOrder]);
+
+  // On a phone the form sits under every style. A bar at the bottom jumps to it until it is on screen.
+  useEffect(() => {
+    if (!form || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting), { threshold: 0.15 });
+    observer.observe(form);
+    return () => observer.disconnect();
+  }, [form]);
+
+  // Keeps the WhatsApp button above that bar.
+  useEffect(() => {
+    const setHeight = (height: number) => document.body.style.setProperty("--order-bar-h", `${height}px`);
+    if (!jumpBar) return;
+    setHeight(jumpBar.offsetHeight);
+    return () => setHeight(0);
+  }, [jumpBar]);
 
   function markShort(slug: string, isShort: boolean) {
     setShortStyles((current) => {
@@ -149,6 +202,7 @@ export function OrderPage() {
       createdAt: receipt.createdAt,
       customerName: customerName.trim(),
       whatsappPhone,
+      ...(receipt.weekOffer ? { weekOffer: true } : {}),
       items: summary.lines.flatMap((line) => {
         const product = productBySlug.get(line.productSlug);
         if (!product) return [];
@@ -169,7 +223,27 @@ export function OrderPage() {
     };
   }
 
+  function startCheckout() {
+    if (hasStartedCheckout.current) return;
+    hasStartedCheckout.current = true;
+    trackAnalyticsEvent("begin_checkout");
+  }
+
+  function goToForm() {
+    form?.scrollIntoView({ block: "start" });
+    nameRef.current?.focus({ preventScroll: true });
+  }
+
   async function placeOrder() {
+    const errors = checkFields(customerName, whatsappNumber);
+    setFieldErrors(errors);
+    if (errors.name || errors.phone) {
+      trackAnalyticsEvent("order_error", { reason: "validation" });
+      (errors.name ? nameRef : phoneRef).current?.focus();
+      return;
+    }
+    trackAnalyticsEvent("submit_order");
+
     const activeKey =
       idempotency.current?.cartSignature === cartSignature
         ? idempotency.current.key
@@ -192,9 +266,11 @@ export function OrderPage() {
       });
       const result = (await response.json()) as OrderReceipt & { message?: string };
       if (!response.ok) {
+        trackAnalyticsEvent("order_error", { reason: `http_${response.status}` });
         setErrorMessage(result.message || recoveryMessage);
         return;
       }
+      trackAnalyticsEvent("order_placed");
 
       idempotency.current = null;
       const order = toPlacedOrder(result, payload.items);
@@ -203,11 +279,14 @@ export function OrderPage() {
       setPlacedOrder(order);
       clear();
     } catch {
+      trackAnalyticsEvent("order_error", { reason: "network" });
       setErrorMessage(recoveryMessage);
     } finally {
       setIsSubmitting(false);
     }
   }
+
+  const freePieceTotal = summary.lines.reduce((total, line) => total + freePieces(line.quantity), 0);
 
   return (
     <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:px-10">
@@ -245,17 +324,33 @@ export function OrderPage() {
             <dt className="text-[var(--text-soft)]">Pieces</dt>
             <dd>{summary.itemCount}</dd>
           </div>
+          {offer.active ? (
+            <>
+              <div className="flex justify-between">
+                <dt className="text-[var(--text-soft)]">Delivery</dt>
+                <dd className="font-semibold text-[var(--deal)]">Free this week</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt className="text-[var(--text-soft)]">Free pieces</dt>
+                <dd className={freePieceTotal > 0 ? "font-semibold text-[var(--deal)]" : ""}>{freePieceTotal}</dd>
+              </div>
+            </>
+          ) : null}
           <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-3">
             <dt className="font-semibold">Product total</dt>
             <dd className="text-2xl font-semibold">{formatLkr(summary.productTotalLkr)}</dd>
           </div>
         </dl>
         <p className="mt-3 text-xs leading-5 text-[var(--text-soft)]">
-          Delivery and payment are confirmed by our staff on WhatsApp.
+          {offer.active
+            ? "No payment now. Our staff call you on WhatsApp to confirm."
+            : "Delivery and payment are confirmed by our staff on WhatsApp."}
         </p>
 
         <form
-          className="mt-6 space-y-4"
+          ref={setForm}
+          noValidate
+          className="mt-6 scroll-mt-20 space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
             void placeOrder();
@@ -264,26 +359,59 @@ export function OrderPage() {
           <label className="block space-y-1.5">
             <span className="text-sm font-semibold">Name</span>
             <input
+              ref={nameRef}
               required
+              type="text"
+              name="name"
               maxLength={100}
               autoComplete="name"
+              autoCapitalize="words"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
+              aria-invalid={fieldErrors.name ? true : undefined}
+              aria-describedby={fieldErrors.name ? "order-name-error" : undefined}
               value={customerName}
-              onChange={(event) => setCustomerName(event.target.value)}
-              className={fieldClass}
+              onFocus={startCheckout}
+              onChange={(event) => {
+                setCustomerName(event.target.value);
+                if (fieldErrors.name) setFieldErrors((current) => ({ ...current, name: undefined }));
+              }}
+              className={`${fieldClass} ${fieldErrors.name ? "border-[var(--danger)]" : "border-[var(--line)]"}`}
             />
+            {fieldErrors.name ? (
+              <span id="order-name-error" role="alert" className="block text-sm text-[var(--danger)]">
+                {fieldErrors.name}
+              </span>
+            ) : null}
           </label>
           <label className="block space-y-1.5">
             <span className="text-sm font-semibold">WhatsApp number</span>
             <input
+              ref={phoneRef}
               required
               type="tel"
+              name="tel"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="07X XXX XXXX"
+              maxLength={20}
+              enterKeyHint="done"
+              placeholder="077 123 4567"
+              aria-invalid={fieldErrors.phone ? true : undefined}
+              aria-describedby={fieldErrors.phone ? "order-phone-error" : undefined}
               value={whatsappNumber}
-              onChange={(event) => setWhatsappNumber(event.target.value)}
-              className={fieldClass}
+              onFocus={startCheckout}
+              onChange={(event) => {
+                setWhatsappNumber(event.target.value);
+                if (fieldErrors.phone) setFieldErrors((current) => ({ ...current, phone: undefined }));
+              }}
+              className={`${fieldClass} ${fieldErrors.phone ? "border-[var(--danger)]" : "border-[var(--line)]"}`}
             />
+            {fieldErrors.phone ? (
+              <span id="order-phone-error" role="alert" className="block text-sm text-[var(--danger)]">
+                {fieldErrors.phone}
+              </span>
+            ) : null}
           </label>
 
           {errorMessage ? (
@@ -301,13 +429,35 @@ export function OrderPage() {
           <button
             type="submit"
             disabled={isSubmitting || hasShortStyle}
-            className="flex min-h-12 w-full items-center justify-center bg-[var(--ink)] px-6 text-sm font-semibold uppercase tracking-[0.08em] text-white disabled:opacity-60"
+            className="flex min-h-14 w-full items-center justify-center bg-[var(--ink)] px-6 text-base font-semibold uppercase tracking-[0.08em] text-white disabled:opacity-60"
           >
             {isSubmitting ? "Placing order..." : "Place order"}
           </button>
-          <p className="text-xs text-[var(--text-soft)]">We only ask for your name and WhatsApp number.</p>
+          <p className="text-center text-xs leading-5 text-[var(--text-soft)]">
+            No payment now. Our staff call you to confirm.
+            <br />
+            We only ask for your name and WhatsApp number.
+          </p>
         </form>
       </section>
+
+      {!formInView ? (
+        <div
+          ref={setJumpBar}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-white px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 lg:hidden"
+        >
+          <button
+            type="button"
+            onClick={goToForm}
+            className="flex min-h-12 w-full items-center justify-center gap-2 bg-[var(--ink)] px-5 text-sm font-semibold text-white"
+          >
+            Go to place order · {formatLkr(summary.productTotalLkr)}
+            <svg aria-hidden width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 5v14M6 13l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -380,6 +530,8 @@ function OrderLineItem({
             <QuantityInput value={line.quantity} min={MIN_ORDER_QUANTITY} onChange={(next) => line.setQuantity(next)} />
           </div>
         )}
+
+        <FreePieceNote quantity={line.quantity} className="mt-2" />
 
         <button
           type="button"

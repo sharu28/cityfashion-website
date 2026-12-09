@@ -4,6 +4,7 @@ import {
   OrderValidationError,
   validatePlaceOrderPayload,
 } from "@/lib/order-domain";
+import { freePieces, isOfferActive } from "@/lib/offer";
 import { orderedSizes, parseSizeRange, type SizeQuantity } from "@/lib/sizes";
 
 export type OrderRepository = {
@@ -13,6 +14,8 @@ export type OrderRepository = {
     idempotencyKey: string;
     identityHash: string;
     productTotalLkr: number;
+    /** Set to 0 for free delivery (week offer). Left out when staff still have to set the charge. */
+    deliveryChargeLkr?: number;
     items: Array<{
       productId: string;
       productSlug: string;
@@ -29,6 +32,8 @@ export type OrderNotifier = {
   sendNewOrder(order: OrderReceipt & {
     customerName: string;
     whatsappPhone: string;
+    /** Week offer: the buyer was promised free delivery. */
+    freeDelivery?: boolean;
     items: Array<{
       productId: string;
       productTitle: string;
@@ -36,6 +41,8 @@ export type OrderNotifier = {
       quantity: number;
       lineTotalLkr: number;
       sizes?: SizeQuantity[];
+      /** Week offer: extra pieces to pack free with this style. */
+      freePieces?: number;
     }>;
   }): Promise<void>;
 };
@@ -63,9 +70,13 @@ export async function submitOrder(
     identityHash: string;
     notifier: OrderNotifier;
     repository: OrderRepository;
+    /** The server clock. Only tests pass their own. */
+    now?: () => Date;
   },
 ) {
   const order = validatePlaceOrderPayload(payload);
+  // The server decides if the week offer applies, so staff can trust what the order says.
+  const weekOffer = isOfferActive((dependencies.now ?? (() => new Date()))());
   const whatsappPhone = normalizeSriLankaMobile(order.whatsappNumber);
   const catalogBySlug = new Map(dependencies.catalog.map((product) => [product.slug, product]));
 
@@ -103,6 +114,7 @@ export async function submitOrder(
     idempotencyKey: order.idempotencyKey,
     identityHash: dependencies.identityHash,
     productTotalLkr,
+    ...(weekOffer ? { deliveryChargeLkr: 0 } : {}),
     items,
   });
 
@@ -112,12 +124,16 @@ export async function submitOrder(
         ...receipt,
         customerName: order.customerName,
         whatsappPhone,
-        items: items.map(({ productSlug: _productSlug, ...item }) => item),
+        ...(weekOffer ? { freeDelivery: true } : {}),
+        items: items.map(({ productSlug: _productSlug, ...item }) => ({
+          ...item,
+          ...(weekOffer && freePieces(item.quantity) > 0 ? { freePieces: freePieces(item.quantity) } : {}),
+        })),
       });
     } catch (error) {
       console.error("Order email notification failed.", error);
     }
   }
 
-  return receipt;
+  return weekOffer ? { ...receipt, weekOffer: true } : receipt;
 }

@@ -68,6 +68,38 @@ describe("order email", () => {
     expect(message.html).not.toContain("Test <Shop>");
   });
 
+  it("has no offer lines on a normal order", async () => {
+    const sender = { send: vi.fn().mockResolvedValue({}) };
+
+    await createCloudflareOrderNotifier(sender).sendNewOrder(order);
+
+    const message = sender.send.mock.calls[0][0];
+    expect(message.text).not.toMatch(/free/i);
+    expect(message.html).not.toMatch(/free/i);
+  });
+
+  it("tells staff about free delivery and free pieces from the week offer", async () => {
+    const sender = { send: vi.fn().mockResolvedValue({}) };
+
+    await createCloudflareOrderNotifier(sender).sendNewOrder({
+      ...order,
+      freeDelivery: true,
+      items: [
+        { ...order.items[0], quantity: 12, lineTotalLkr: 18000, sizes: undefined, freePieces: 1 },
+        { ...order.items[1], quantity: 24, lineTotalLkr: 48000, freePieces: 2 },
+      ],
+    });
+
+    const message = sender.send.mock.calls[0][0];
+    expect(message.text).toContain("Free delivery (week offer)");
+    expect(message.text).toContain("+1 free piece (week offer)");
+    expect(message.text).toContain("+2 free pieces (week offer)");
+    expect(message.text).toContain("Free pieces to pack: 3 (week offer)");
+    expect(message.html).toContain("Free delivery (week offer)");
+    expect(message.html).toContain("+1 free piece (week offer)");
+    expect(message.html).toContain("+2 free pieces (week offer)");
+  });
+
   it("reports the Cloudflare error code when sending fails", async () => {
     const failure = Object.assign(new Error("Sender domain not verified"), { code: "E_SENDER_NOT_VERIFIED" });
     const sender = { send: vi.fn().mockRejectedValue(failure) };

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { formatLkr } from "@/lib/catalog";
+import { freePieceLabel, freePieces, isOfferActive } from "@/lib/offer";
 import { formatSizeBreakdown } from "@/lib/sizes";
 import {
   type AdminOrderDetail,
@@ -50,6 +51,8 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
     });
   }, [deliveryChargeLkr, finalTotal, order, status]);
   const phoneDigits = order.whatsapp_phone.replace(/\D/g, "");
+  // Orders placed during the week offer were promised free delivery and 1 free piece per 12 of a style.
+  const weekOffer = isOfferActive(new Date(order.created_at));
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr] lg:items-start">
@@ -80,6 +83,11 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
                 <p className="mt-1 text-sm font-black text-[var(--text-strong)]">
                   Sizes: {formatSizeBreakdown(item.sizes) || "confirm with customer"}
                 </p>
+                {weekOffer && freePieces(item.quantity) > 0 ? (
+                  <p className="mt-1 text-sm font-black text-[var(--deal)]">
+                    +{freePieceLabel(freePieces(item.quantity))} (week offer)
+                  </p>
+                ) : null}
                 {/* Only older orders have this: buyers no longer choose colours on the website. */}
                 {item.colors?.length ? (
                   <p className="mt-1 text-sm text-[var(--text-soft)]">Colours asked for: {item.colors.join(", ")}</p>
@@ -102,6 +110,17 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
             <p className="mt-2 text-xl font-black">{finalTotal === null ? "—" : formatLkr(finalTotal)}</p>
           </div>
         </div>
+        <p className="mt-3 text-sm font-black">
+          Delivery:{" "}
+          {deliveryChargeLkr === null
+            ? "not set yet"
+            : deliveryChargeLkr === 0
+              ? "Free"
+              : Number.isInteger(deliveryChargeLkr) && deliveryChargeLkr > 0
+                ? formatLkr(deliveryChargeLkr)
+                : "—"}
+          {weekOffer ? <span className="font-normal text-[var(--text-soft)]"> · Placed in the week offer: free delivery promised</span> : null}
+        </p>
 
         <form
           className="mt-5 space-y-4"
@@ -161,7 +180,7 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
               onChange={(event) => setDeliveryCharge(event.target.value)}
               className="min-h-12 w-full border border-[var(--line)] bg-white px-4"
             />
-            <span className="block text-xs text-[var(--text-soft)]">Enter 0 for pickup.</span>
+            <span className="block text-xs text-[var(--text-soft)]">Enter 0 for pickup or free delivery.</span>
           </label>
           <label className="block space-y-2">
             <span className="text-sm font-black">Private note</span>

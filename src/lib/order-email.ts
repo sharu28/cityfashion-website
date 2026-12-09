@@ -54,10 +54,17 @@ export function createCloudflareOrderNotifier(sender: OrderEmailSender | undefin
         throw new Error("Order email is not configured.");
       }
 
+      const freeLine = (count: number | undefined) =>
+        count && count > 0 ? `+${count} free ${count === 1 ? "piece" : "pieces"} (week offer)` : "";
+      const freePieceTotal = order.items.reduce((total, item) => total + (item.freePieces ?? 0), 0);
+      const offerLines = [
+        ...(order.freeDelivery ? ["Free delivery (week offer)"] : []),
+        ...(freePieceTotal > 0 ? [`Free pieces to pack: ${freePieceTotal} (week offer)`] : []),
+      ];
       const lines = order.items.map(
         (item) =>
           `${item.productTitle} (${item.productId}) — ${item.quantity} × ${formatLkr(item.unitPriceLkr)} = ${formatLkr(item.lineTotalLkr)}
-  Sizes: ${formatSizeBreakdown(item.sizes) || "staff to confirm"}`,
+  Sizes: ${formatSizeBreakdown(item.sizes) || "staff to confirm"}${freeLine(item.freePieces) ? `\n  ${freeLine(item.freePieces)}` : ""}`,
       );
       const adminUrl = `${siteUrl}/admin/orders/${encodeURIComponent(order.id)}`;
       const text = [
@@ -68,13 +75,14 @@ export function createCloudflareOrderNotifier(sender: OrderEmailSender | undefin
         ...lines,
         "",
         `Product total: ${formatLkr(order.productTotalLkr)}`,
+        ...offerLines,
         `Placed: ${order.createdAt}`,
         `Open order: ${adminUrl}`,
       ].join("\n");
       const htmlLines = order.items
         .map(
           (item) =>
-            `<li><strong>${escapeHtml(item.productTitle)}</strong> (${escapeHtml(item.productId)}) — ${escapeHtml(item.quantity)} × ${escapeHtml(formatLkr(item.unitPriceLkr))} = ${escapeHtml(formatLkr(item.lineTotalLkr))}<br>Sizes: ${escapeHtml(formatSizeBreakdown(item.sizes) || "staff to confirm")}</li>`,
+            `<li><strong>${escapeHtml(item.productTitle)}</strong> (${escapeHtml(item.productId)}) — ${escapeHtml(item.quantity)} × ${escapeHtml(formatLkr(item.unitPriceLkr))} = ${escapeHtml(formatLkr(item.lineTotalLkr))}<br>Sizes: ${escapeHtml(formatSizeBreakdown(item.sizes) || "staff to confirm")}${freeLine(item.freePieces) ? `<br><strong>${escapeHtml(freeLine(item.freePieces))}</strong>` : ""}</li>`,
         )
         .join("");
       const html = `
@@ -83,6 +91,7 @@ export function createCloudflareOrderNotifier(sender: OrderEmailSender | undefin
         <p><strong>WhatsApp:</strong> ${escapeHtml(order.whatsappPhone)}</p>
         <ul>${htmlLines}</ul>
         <p><strong>Product total:</strong> ${escapeHtml(formatLkr(order.productTotalLkr))}</p>
+        ${offerLines.map((line) => `<p><strong>${escapeHtml(line)}</strong></p>`).join("")}
         <p><strong>Placed:</strong> ${escapeHtml(order.createdAt)}</p>
         <p><a href="${escapeHtml(adminUrl)}">Open order</a></p>
       `;
