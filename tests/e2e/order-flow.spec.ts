@@ -40,7 +40,7 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
 
   // 3. Add to order. The first style comes in sizes: it starts at 6 pieces in a mix of sizes,
   //    and the buyer changes sizes one piece at a time, then updates the order.
-  const panelButton = page.getByRole("button", { name: /^(Add to order|Update order) · / });
+  const panelButton = page.getByRole("button", { name: /^(Add to order|Update order) · / }).first();
   const sizeQuantity = (size: string) => page.getByLabel(`Quantity, size ${size}`, { exact: true });
   await expect(panelButton).toHaveText(/Add to order · 6 pcs/);
   await expect(sizeQuantity("M")).toHaveValue("1");
@@ -48,7 +48,7 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   await expect(sizeQuantity("XL")).toHaveValue("2");
   await expect(sizeQuantity("2XL")).toHaveValue("1");
   await panelButton.click();
-  await expect(page.getByRole("link", { name: /View order · 1 style/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /View order \(1 style/ }).first()).toBeVisible();
   await page.getByRole("button", { name: "Add one piece, size M", exact: true }).click();
   await page.getByRole("button", { name: "Add one piece, size M", exact: true }).click();
   await expect(sizeQuantity("M")).toHaveValue("3");
@@ -56,7 +56,7 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   await expect(sizeQuantity("M")).toHaveValue("2");
   await expect(panelButton).toHaveText(/Update order · 7 pcs/);
   await panelButton.click();
-  await expect(page.getByText("In your order: 7 pcs")).toBeVisible();
+  await expect(page.getByText("This style: 7 pcs in your order")).toBeVisible();
   await shot("added-to-order");
 
   // A second style from another category, with one quantity (staff confirm sizes).
@@ -65,7 +65,7 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   await expect(page.getByRole("button", { name: "Remove one piece", exact: true })).toBeDisabled();
   await panelButton.click();
   const expectedTotal = 7 * Number(firstStyle.unitPriceLkr) + 6 * Number(secondStyle.unitPriceLkr);
-  const cartLink = page.getByRole("link", { name: /View order · 2 styles/ });
+  const cartLink = page.getByRole("link", { name: /View order \(2 styles/ }).first();
   await expect(cartLink).toContainText(formatLkr(expectedTotal));
   await shot("second-style-added");
 
@@ -87,9 +87,9 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   // 5. Checkout with name and WhatsApp number only.
   await page.getByLabel("Name").fill(customerName);
   await page.getByLabel("WhatsApp number").fill(whatsapp);
-  await page.getByRole("button", { name: "Place order" }).scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Place order", exact: true }).scrollIntoViewIfNeeded();
   await shot("checkout-filled");
-  await page.getByRole("button", { name: "Place order" }).click();
+  await page.getByRole("button", { name: "Place order", exact: true }).click();
 
   await expect(page.getByRole("heading", { level: 1, name: /^Thank you/ })).toBeVisible();
   const referenceText = page.getByText(/^CF-\d{4,}$/);
