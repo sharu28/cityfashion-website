@@ -182,9 +182,13 @@ export const newArrivals = allProducts
   .filter((product) => ["new", "new-and-deal"].includes(product.merchandisingLane))
   .sort(bySpotlight);
 
-export const retailerDeals = allProducts.filter((product) =>
-  ["deal", "new-and-deal"].includes(product.merchandisingLane),
-);
+export const isDealProduct = (product: Pick<CatalogProduct, "merchandisingLane">) =>
+  product.merchandisingLane === "deal" || product.merchandisingLane === "new-and-deal";
+
+/** New styles that are not deals. The home page hero and New arrivals grid show these; deals have their own band. */
+export const newStylesOnly = newArrivals.filter((product) => product.merchandisingLane === "new");
+
+export const retailerDeals = allProducts.filter(isDealProduct);
 
 export const productsByCategory = (slug: string) =>
   allProducts.filter((product) => product.category === slug).sort(bySpotlight);

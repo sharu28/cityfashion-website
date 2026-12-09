@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
 import { OrderCartProvider } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
-import { retailerDeals } from "@/lib/catalog";
+import { isDealProduct, newStylesOnly, retailerDeals } from "@/lib/catalog";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -27,6 +27,44 @@ describe("home page", { timeout: 15_000 }, () => {
     expect(screen.getByRole("heading", { name: "All styles" })).toBeInTheDocument();
     expect(container.querySelector("#all-styles")).not.toBeNull();
     expect(screen.getByRole("link", { name: "Shop new styles" })).toHaveAttribute("href", "#new-arrivals");
+  });
+
+  it("keeps deals out of the hero and the new arrivals grid", () => {
+    const { container } = renderHome();
+    const dealLinks = retailerDeals.map((product) => `/products/${product.slug}`);
+    const hrefs = (root: Element | null) =>
+      [...(root?.querySelectorAll("a[href^='/products/']") ?? [])].map((link) => link.getAttribute("href"));
+
+    const hero = screen.getByRole("heading", { level: 1 }).closest("section");
+    const heroLinks = hrefs(hero);
+    const gridLinks = hrefs(container.querySelector("#new-arrivals"));
+    expect(heroLinks.length).toBeGreaterThan(0);
+    expect(gridLinks.length).toBeGreaterThan(0);
+    for (const href of dealLinks) {
+      expect(heroLinks).not.toContain(href);
+      expect(gridLinks).not.toContain(href);
+    }
+    expect(newStylesOnly.some(isDealProduct)).toBe(false);
+    expect(screen.getAllByRole("button", { name: /^Show style \d of / }).length).toBe(
+      Math.min(5, newStylesOnly.filter((product) => product.coverImage).length),
+    );
+  });
+
+  it("puts the deals band right under the category tabs, with the clearance link in it", () => {
+    const { container } = renderHome();
+    const band = container.querySelector("#retailer-deals");
+    if (retailerDeals.length === 0) {
+      expect(band).toBeNull();
+      return;
+    }
+
+    const arrivals = container.querySelector("#new-arrivals")!;
+    expect(band!.compareDocumentPosition(arrivals) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText("Clearance picks for your shop")).not.toBeInTheDocument();
+    const clearance = screen.getByRole("link", { name: "See all clearance" });
+    expect(clearance).toHaveAttribute("href", "/clearance");
+    expect(band).toContainElement(clearance);
+    expect(band!.querySelector(".marquee")).toHaveTextContent("DEALS FOR SHOPS");
   });
 
   it("shows the deals section only when deals exist", () => {

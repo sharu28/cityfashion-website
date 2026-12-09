@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { AddToOrderButton } from "@/components/add-to-order-button";
 import { ProductPhotoStrip } from "@/components/product-photo-strip";
-import { buildWhatsAppLink, type CatalogProductView, formatLkr } from "@/lib/catalog";
+import { buildWhatsAppLink, type CatalogProductView, formatLkr, isDealProduct } from "@/lib/catalog";
+import { dealSaving } from "@/lib/offer";
 
 type ProductTileProps = {
   className?: string;
@@ -24,8 +25,11 @@ export function ProductTile({
   firstPhotoLoading,
 }: ProductTileProps) {
   const href = `/products/${product.slug}`;
-  const isDeal = product.merchandisingLane === "deal" || product.merchandisingLane === "new-and-deal";
+  const isDeal = isDealProduct(product);
+  const saving = isDeal ? dealSaving(product) : null;
   const soft = invert ? "text-white/65" : "text-[var(--text-soft)]";
+  // The deal colour is too dark to read on the black band, so that band uses the lighter tone.
+  const dealText = invert ? "text-[var(--deal-on-dark)]" : "text-[var(--deal)]";
 
   return (
     <article className={`min-w-0 ${className}`.trim()}>
@@ -37,8 +41,12 @@ export function ProductTile({
         firstPhotoLoading={firstPhotoLoading}
       >
         {isDeal ? (
-          <span className="label pointer-events-none absolute left-2 top-2 bg-white px-1.5 py-1 text-[0.625rem] text-[var(--ink)]">
-            Deal
+          <span className="deal-label pointer-events-none absolute left-0 top-2 max-w-full px-2 py-1.5 text-[0.6875rem] leading-none sm:text-xs">
+            <span aria-hidden className="deal-dot" />
+            <span>Deal</span>
+            {saving ? (
+              <span className="border-l border-white/50 pl-1.5 normal-case">SAVE {formatLkr(saving.saveLkr)}</span>
+            ) : null}
           </span>
         ) : null}
         {product.orderable ? (
@@ -52,9 +60,19 @@ export function ProductTile({
         <Link href={href} className="line-clamp-2 text-[0.8125rem] font-medium hover:underline hover:underline-offset-2 sm:text-sm">
           {product.title}
         </Link>
-        <p className="font-semibold">{product.startingPrice || (product.unitPriceLkr ? formatLkr(product.unitPriceLkr) : "Ask price")}</p>
+        {saving ? (
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span className="sr-only">{"Now "}</span>
+            <span className={`text-[0.9375rem] font-bold sm:text-base ${dealText}`}>{formatLkr(saving.nowLkr)}</span>
+            <span className="sr-only">{" Was "}</span>
+            <s className={soft}>{formatLkr(saving.wasLkr)}</s>
+          </p>
+        ) : (
+          <p className="font-semibold">{product.startingPrice || (product.unitPriceLkr ? formatLkr(product.unitPriceLkr) : "Ask price")}</p>
+        )}
         <p className={soft}>
-          Min {product.moq || "6 pcs"} · {product.fabric || "Fabric: ask us"}
+          Min {product.moq || "6 pcs"}
+          {product.fabric ? ` · ${product.fabric}` : ""}
         </p>
         {product.colors.length > 0 ? (
           <p className={soft}>
@@ -62,7 +80,7 @@ export function ProductTile({
           </p>
         ) : null}
         {!product.orderable ? (
-          <a href={buildWhatsAppLink(product)} target="_blank" rel="noreferrer" className="mt-1 inline-block font-semibold text-[var(--whatsapp)] underline underline-offset-2">
+          <a href={buildWhatsAppLink(product)} data-product-id={product.id} target="_blank" rel="noreferrer" className="mt-1 inline-block font-semibold text-[var(--whatsapp)] underline underline-offset-2">
             {product.unitPriceLkr || product.startingPrice.startsWith("Rs") ? "Order on WhatsApp" : "Ask price on WhatsApp"}
           </a>
         ) : null}

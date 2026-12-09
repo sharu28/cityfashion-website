@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { OrderSheet } from "@/components/order-sheet";
 import { useOrderLine } from "@/components/order-sizes-provider";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import type { CatalogProductView } from "@/lib/catalog";
 
 type AddToOrderButtonProps = {
@@ -29,7 +30,7 @@ export function AddToOrderButton({ product }: AddToOrderButtonProps) {
           type="button"
           onClick={() => setSheetOpen(true)}
           aria-label={`${line.quantity} in order, change pieces`}
-          className="flex h-11 items-center gap-1.5 bg-[var(--ink)] px-3 text-xs font-semibold text-white"
+          className={`flex h-11 items-center gap-1.5 bg-[var(--ink)] px-3 text-xs font-semibold text-white ${justAdded ? "add-bounce" : ""}`}
         >
           <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
             <path d="m5 12 5 5 9-10" />
@@ -43,6 +44,7 @@ export function AddToOrderButton({ product }: AddToOrderButtonProps) {
           onClick={() => {
             line.addWithDefaults();
             setJustAdded(true);
+            trackAnalyticsEvent("add_to_order", { item_id: product.id, quantity: line.quantity });
           }}
           className="flex h-11 w-11 items-center justify-center border border-[var(--ink)] bg-white/95 text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
         >

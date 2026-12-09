@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { FreePieceNote } from "@/components/offer-bits";
 import { useOrderCart } from "@/components/order-cart-provider";
 import { useOrderLine } from "@/components/order-sizes-provider";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { buildWhatsAppLink, type CatalogProductView, formatLkr } from "@/lib/catalog";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
 import { type SizeSplit, sumSplit } from "@/lib/sizes";
@@ -71,6 +73,7 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
     return (
       <a
         href={buildWhatsAppLink(product)}
+        data-product-id={product.id}
         target="_blank"
         rel="noreferrer"
         className="flex min-h-12 items-center justify-center bg-[var(--whatsapp)] px-5 text-sm font-semibold text-white"
@@ -95,8 +98,10 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
   const othersTotal = others.reduce((total, entry) => total + entry.lineTotalLkr, 0);
 
   function save() {
+    const wasInOrder = line.inOrder;
     const saved = line.isSized ? line.setSplit(split) : line.setQuantity(quantity);
     if (saved) {
+      if (!wasInOrder) trackAnalyticsEvent("add_to_order", { item_id: product.id, quantity: pieces });
       setDraftSplit(null);
       setDraftQuantity(null);
     }
@@ -121,6 +126,8 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
             <QuantityInput value={quantity} min={MIN_ORDER_QUANTITY} onChange={setDraftQuantity} />
           </div>
         )}
+        {/* Buy 12 of a style, get 1 free: shows how close this style is. */}
+        <FreePieceNote quantity={pieces} className="mt-2" />
       </div>
 
       <div ref={inlineRef}>
@@ -132,6 +139,7 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
         >
           {label}
         </button>
+        <p className="mt-2 text-center text-xs text-[var(--text-soft)]">No payment now. Our staff call you to confirm.</p>
         {line.inOrder || others.length > 0 ? (
           <p className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
             <span>

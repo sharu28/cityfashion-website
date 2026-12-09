@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { ProductOfferBox } from "@/components/offer-bits";
 import { ProductColorSwatches } from "@/components/product-color-swatches";
 import { ProductGallery } from "@/components/product-gallery";
 import { ProductGrid } from "@/components/product-grid";
@@ -9,7 +10,8 @@ import { ProductOrderPanel } from "@/components/product-order-panel";
 import { ProductPageStateProvider } from "@/components/product-page-state";
 import { ProductViewTracker } from "@/components/product-view-tracker";
 import { SectionTitle } from "@/components/section-title";
-import { allProducts, buildWhatsAppLink, getProduct, getRelatedProducts } from "@/lib/catalog";
+import { allProducts, buildWhatsAppLink, formatLkr, getProduct, getRelatedProducts, isDealProduct } from "@/lib/catalog";
+import { dealSaving } from "@/lib/offer";
 import { colorOptions } from "@/lib/product-colors";
 import { shareMetadata } from "@/lib/share-metadata";
 import { getAbsoluteUrl, siteName } from "@/lib/site";
@@ -63,7 +65,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }
 
   const relatedProducts = getRelatedProducts(product);
-  const isDeal = ["deal", "new-and-deal"].includes(product.merchandisingLane);
+  const isDeal = isDealProduct(product);
+  const saving = isDeal ? dealSaving(product) : null;
   // Unknown fabric and sizes share one line instead of two "Ask us" rows.
   const unknown = [!product.fabric && "fabric", !product.sizeRange && "sizes"].filter(Boolean).join(" and ");
   const facts = [
@@ -106,14 +109,32 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </section>
 
         <aside className="min-w-0 px-4 pt-5 sm:px-6 lg:sticky lg:top-20 lg:self-start lg:px-0 lg:pt-0">
-          <p className="label text-[var(--text-soft)]">
-            Style {product.id}
-            {isDeal ? <span className="ml-2 bg-[var(--ink)] px-1.5 py-0.5 text-white">Deal</span> : null}
+          <p className="label flex flex-wrap items-center gap-2 text-[var(--text-soft)]">
+            <span>Style {product.id}</span>
+            {isDeal ? (
+              <span className="deal-label px-2 py-1 text-xs leading-none">
+                <span aria-hidden className="deal-dot" />
+                Deal
+              </span>
+            ) : null}
           </p>
           <h1 className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-3xl">{product.title}</h1>
-          <p className="mt-2 text-lg font-semibold">
-            {product.startingPrice} <span className="text-sm font-normal text-[var(--text-soft)]">/ piece</span>
-          </p>
+          {saving ? (
+            <div className="mt-2">
+              <p className="flex flex-wrap items-baseline gap-x-2.5">
+                <span className="sr-only">{"Now "}</span>
+                <span className="text-2xl font-bold text-[var(--deal)]">{formatLkr(saving.nowLkr)}</span>
+                <span className="text-sm text-[var(--text-soft)]">/ piece</span>
+                <span className="sr-only">{" Was "}</span>
+                <s className="text-base text-[var(--text-soft)]">{formatLkr(saving.wasLkr)}</s>
+              </p>
+              <p className="mt-1 text-sm font-semibold text-[var(--deal)]">You save {formatLkr(saving.saveLkr)} a piece</p>
+            </div>
+          ) : (
+            <p className="mt-2 text-lg font-semibold">
+              {product.startingPrice} <span className="text-sm font-normal text-[var(--text-soft)]">/ piece</span>
+            </p>
+          )}
 
           <dl className="mt-5 divide-y divide-[var(--line)] border-y border-[var(--line)] text-sm">
             {facts.map((fact) => (
@@ -128,6 +149,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <dd className="text-right">
                   <a
                     href={buildWhatsAppLink(product)}
+                    data-product-id={product.id}
                     target="_blank"
                     rel="noreferrer"
                     className="font-medium text-[var(--whatsapp)] underline underline-offset-4"
@@ -145,15 +167,16 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           ) : null}
 
+          {/* The week offer is for website orders, so it shows only on styles that can be ordered here. */}
+          {product.orderable ? (
+            <div className="mt-5">
+              <ProductOfferBox />
+            </div>
+          ) : null}
+
           <div className="mt-6">
             <ProductOrderPanel product={product} />
           </div>
-
-          {isDeal ? (
-            <p className="mt-4 border border-[var(--ink)] p-3 text-sm leading-6">
-              This style has special retailer terms. Ask on WhatsApp for the lot price, colors, and order details.
-            </p>
-          ) : null}
 
           {points.length > 1 ? (
             <ul className="mt-5 list-disc space-y-1 pl-5 text-sm leading-6 text-[var(--text-soft)]">
@@ -169,6 +192,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {product.orderable ? (
             <a
               href={buildWhatsAppLink(product)}
+              data-product-id={product.id}
               target="_blank"
               rel="noreferrer"
               className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[var(--whatsapp)] underline underline-offset-4"
