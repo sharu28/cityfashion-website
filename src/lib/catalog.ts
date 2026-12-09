@@ -1,4 +1,5 @@
 import products from "../../data/generated/products.generated.json";
+import { compareDeals } from "@/lib/offer";
 import { company, whatsappUrl } from "@/lib/site";
 
 export const categories = [
@@ -145,10 +146,6 @@ export const featuredProducts = [...allProducts].sort((a, b) => badgeScore(b) - 
 
 // Newest launches first: shown at the top of New arrivals and of their category.
 export const spotlightSlugs = [
-  "style-1400-embroidered-viscose-long-top",
-  "style-3144-sequin-mirror-long-frock",
-  "style-3129-mirror-floral-long-frock",
-  "style-3124-bandhani-mirror-long-frock",
   "style-3505-printed-yoke-long-frock",
   "style-3504-sequin-yoke-printed-long-frock",
   "style-3514-gold-embroidered-long-frock",
@@ -188,7 +185,8 @@ export const isDealProduct = (product: Pick<CatalogProduct, "merchandisingLane">
 /** New styles that are not deals. The home page hero and New arrivals grid show these; deals have their own band. */
 export const newStylesOnly = newArrivals.filter((product) => product.merchandisingLane === "new");
 
-export const retailerDeals = allProducts.filter(isDealProduct);
+/** Deals band order: buy-6-get-6 styles first, then the biggest saving a piece, then plain deals. */
+export const retailerDeals = allProducts.filter(isDealProduct).sort(compareDeals);
 
 export const productsByCategory = (slug: string) =>
   allProducts.filter((product) => product.category === slug).sort(bySpotlight);

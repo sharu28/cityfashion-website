@@ -126,8 +126,8 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
             <QuantityInput value={quantity} min={MIN_ORDER_QUANTITY} onChange={setDraftQuantity} />
           </div>
         )}
-        {/* Buy 12 of a style, get 1 free: shows how close this style is. */}
-        <FreePieceNote quantity={pieces} className="mt-2" />
+        {/* Shows how close this style is to its free pieces. */}
+        <FreePieceNote productId={product.id} quantity={pieces} className="mt-2" />
       </div>
 
       <div ref={inlineRef}>

@@ -5,11 +5,12 @@ import { usePathname } from "next/navigation";
 
 import { Marquee } from "@/components/marquee";
 import { trackAnalyticsEvent } from "@/lib/analytics";
-import { offerEndsAt } from "@/lib/offer";
+import { FREE_PIECE_EVERY, offerEndLabel, offerEndsAt } from "@/lib/offer";
 import { useOfferClock } from "@/lib/use-offer-clock";
 
 const stripId = "offer-strip";
-const stripText = "THIS WEEK ONLY · FREE DELIVERY · BUY 12 OF A STYLE, GET 1 FREE · ENDS SUNDAY";
+// True on any day before the end, so it never says "this week".
+const stripText = `FREE DELIVERY · BUY ${FREE_PIECE_EVERY} OF A STYLE, GET 1 FREE · ENDS ${offerEndLabel.toUpperCase()}`;
 
 /**
  * Pages are built ahead of time, so the strip is always in the HTML.

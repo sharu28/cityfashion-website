@@ -9,8 +9,9 @@ import {
   formatSriLankaMobile,
   type PlacedOrder,
   placedOrderFreePieces,
+  placedItemFreePieces,
 } from "@/lib/placed-order";
-import { freePieceLabel, freePieces } from "@/lib/offer";
+import { freePieceLabel } from "@/lib/offer";
 
 const steps = ["Order placed", "Staff call you", "Order sent"];
 
@@ -157,9 +158,9 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
                       {sizes}
                     </p>
                   ) : null}
-                  {order.weekOffer && freePieces(item.quantity) > 0 ? (
+                  {placedItemFreePieces(order, item) > 0 ? (
                     <p className="mt-0.5 text-xs font-semibold text-[var(--deal)]">
-                      + {freePieceLabel(freePieces(item.quantity))}
+                      + {freePieceLabel(placedItemFreePieces(order, item))}
                     </p>
                   ) : null}
                 </div>
@@ -179,6 +180,9 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
             ) : (
               <p className="text-xs text-[var(--text-soft)]">
                 Delivery not included
+                {freePieceTotal > 0 ? (
+                  <span className="font-semibold text-[var(--deal)]">{` · ${freePieceLabel(freePieceTotal)}`}</span>
+                ) : null}
               </p>
             )}
           </div>

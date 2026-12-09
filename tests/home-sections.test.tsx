@@ -5,6 +5,7 @@ import Home from "@/app/page";
 import { OrderCartProvider } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
 import { isDealProduct, newStylesOnly, retailerDeals } from "@/lib/catalog";
+import { bundleDealFor, compareDeals, maxDealPercentOff } from "@/lib/offer";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -64,7 +65,16 @@ describe("home page", { timeout: 15_000 }, () => {
     const clearance = screen.getByRole("link", { name: "See all clearance" });
     expect(clearance).toHaveAttribute("href", "/clearance");
     expect(band).toContainElement(clearance);
-    expect(band!.querySelector(".marquee")).toHaveTextContent("DEALS FOR SHOPS");
+    const marquee = band!.querySelector(".marquee .sr-only")!;
+    expect(marquee.textContent).not.toMatch(/this week|ends sunday/i);
+    if (retailerDeals.some((deal) => bundleDealFor(deal.id))) expect(marquee).toHaveTextContent(/^BUY 6 GET 6 FREE/);
+    if (maxDealPercentOff(retailerDeals) > 0) {
+      expect(marquee).toHaveTextContent(`UP TO ${maxDealPercentOff(retailerDeals)}% OFF OLD STOCK`);
+    }
+    // The band shows deals in the catalog's deal order: buy 6 get 6 first, then the biggest saving.
+    const bandLinks = [...band!.querySelectorAll("a[href^='/products/']")].map((link) => link.getAttribute("href"));
+    expect([...new Set(bandLinks)]).toEqual(retailerDeals.map((deal) => `/products/${deal.slug}`));
+    expect([...retailerDeals].sort(compareDeals)).toEqual(retailerDeals);
   });
 
   it("shows the deals section only when deals exist", () => {

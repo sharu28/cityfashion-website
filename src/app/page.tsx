@@ -17,7 +17,7 @@ import {
   newStylesOnly,
   retailerDeals,
 } from "@/lib/catalog";
-import { maxDealSaving } from "@/lib/offer";
+import { bundleDealFor, maxDealPercentOff, maxDealSaving } from "@/lib/offer";
 import { catalogShareDescription, catalogShareTitle, shareMetadata } from "@/lib/share-metadata";
 import { company, formattedWhatsAppNumber, getAbsoluteUrl, phoneNumber, siteDescription, whatsappUrl } from "@/lib/site";
 
@@ -73,6 +73,8 @@ export default function Home() {
       price: product.startingPrice,
     }));
   const maxSavingLkr = maxDealSaving(retailerDeals);
+  // The band leads with its strongest true claims. Each one shows only while a deal style really has it.
+  const bandBundleDeal = retailerDeals.map((product) => bundleDealFor(product.id)).find(Boolean) ?? null;
 
   return (
     <main>
@@ -90,7 +92,7 @@ export default function Home() {
           aria-labelledby="retailer-deals-title"
           className="mt-6 scroll-mt-14 bg-[var(--ink)] pb-8 text-white"
         >
-          <DealsMarquee maxSavingLkr={maxSavingLkr} />
+          <DealsMarquee bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
 
           <div className="px-4 pt-7 sm:px-6 lg:px-10">
             <h2

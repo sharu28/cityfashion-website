@@ -40,7 +40,7 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("OrderPage during the week offer", () => {
+describe("OrderPage during the offer", () => {
   it("shows free delivery, free pieces and the note on each style", async () => {
     const plain = (await import("@/lib/catalog")).allProducts.find((product) => product.slug === plainSlug);
     renderOrder([
@@ -49,7 +49,7 @@ describe("OrderPage during the week offer", () => {
     ]);
 
     await screen.findByRole("heading", { name: "Check your styles" });
-    expect(summaryValue("Delivery")).toHaveTextContent("Free this week");
+    expect(summaryValue("Delivery")).toHaveTextContent("Free · ends Sun 20 Dec");
     expect(summaryValue("Free pieces")).toHaveTextContent(plain ? "2" : "0");
     expect(screen.getByText("Add 6 more to get 1 free piece")).toBeInTheDocument();
     if (plain) expect(screen.getByText("You get 2 free pieces")).toBeInTheDocument();
@@ -61,7 +61,7 @@ describe("OrderPage during the week offer", () => {
     renderOrder([{ productSlug: sizedSlug, quantity: 6 }]);
 
     await screen.findByRole("heading", { name: "Check your styles" });
-    expect(screen.queryByText("Free this week")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Free · ends/)).not.toBeInTheDocument();
     expect(screen.queryByText("Free pieces")).not.toBeInTheDocument();
     expect(screen.queryByText(/free piece/)).not.toBeInTheDocument();
     expect(screen.getByText("Delivery and payment are confirmed by our staff on WhatsApp.")).toBeInTheDocument();
@@ -140,7 +140,7 @@ describe("OrderPage during the week offer", () => {
     expect(screen.getByText("Free delivery · 1 free piece")).toBeVisible();
     expect(screen.getByText("+ 1 free piece")).toBeVisible();
     const message = new URL(screen.getByRole("link", { name: "Send my order on WhatsApp" }).getAttribute("href")!).searchParams.get("text")!;
-    expect(message).toContain("Free delivery (week offer)");
+    expect(message).toContain("Free delivery · ends Sun 20 Dec");
     expect(message).toContain("+ 1 free piece");
 
     const names = eventNames();

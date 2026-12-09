@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 
 import { formatLkr } from "@/lib/catalog";
-import { freePieceLabel, freePieces, isOfferActive } from "@/lib/offer";
+import { freePieceLabel, freePiecesFor, freePiecesReason, isOfferActive, offerEndLabel } from "@/lib/offer";
 import { formatSizeBreakdown } from "@/lib/sizes";
 import {
   type AdminOrderDetail,
@@ -51,7 +51,8 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
     });
   }, [deliveryChargeLkr, finalTotal, order, status]);
   const phoneDigits = order.whatsapp_phone.replace(/\D/g, "");
-  // Orders placed during the week offer were promised free delivery and 1 free piece per 12 of a style.
+  // Orders placed before the offer ended were promised free delivery and 1 free piece per 12 of a style.
+  // Buy-6-get-6 styles earn free pieces at any time.
   const weekOffer = isOfferActive(new Date(order.created_at));
 
   return (
@@ -83,9 +84,9 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
                 <p className="mt-1 text-sm font-black text-[var(--text-strong)]">
                   Sizes: {formatSizeBreakdown(item.sizes) || "confirm with customer"}
                 </p>
-                {weekOffer && freePieces(item.quantity) > 0 ? (
+                {freePiecesFor(item.product_id, item.quantity, weekOffer) > 0 ? (
                   <p className="mt-1 text-sm font-black text-[var(--deal)]">
-                    +{freePieceLabel(freePieces(item.quantity))} (week offer)
+                    +{freePieceLabel(freePiecesFor(item.product_id, item.quantity, weekOffer))} ({freePiecesReason(item.product_id, weekOffer)})
                   </p>
                 ) : null}
                 {/* Only older orders have this: buyers no longer choose colours on the website. */}
@@ -119,7 +120,7 @@ export function AdminOrderDetailEditor({ initialOrder }: { initialOrder: AdminOr
               : Number.isInteger(deliveryChargeLkr) && deliveryChargeLkr > 0
                 ? formatLkr(deliveryChargeLkr)
                 : "—"}
-          {weekOffer ? <span className="font-normal text-[var(--text-soft)]"> · Placed in the week offer: free delivery promised</span> : null}
+          {weekOffer ? <span className="font-normal text-[var(--text-soft)]"> · Placed before the offer ended ({offerEndLabel}): free delivery promised</span> : null}
         </p>
 
         <form

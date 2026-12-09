@@ -78,7 +78,7 @@ describe("order email", () => {
     expect(message.html).not.toMatch(/free/i);
   });
 
-  it("tells staff about free delivery and free pieces from the week offer", async () => {
+  it("tells staff about free delivery and free pieces from the offer", async () => {
     const sender = { send: vi.fn().mockResolvedValue({}) };
 
     await createCloudflareOrderNotifier(sender).sendNewOrder({
@@ -91,13 +91,14 @@ describe("order email", () => {
     });
 
     const message = sender.send.mock.calls[0][0];
-    expect(message.text).toContain("Free delivery (week offer)");
-    expect(message.text).toContain("+1 free piece (week offer)");
-    expect(message.text).toContain("+2 free pieces (week offer)");
-    expect(message.text).toContain("Free pieces to pack: 3 (week offer)");
-    expect(message.html).toContain("Free delivery (week offer)");
-    expect(message.html).toContain("+1 free piece (week offer)");
-    expect(message.html).toContain("+2 free pieces (week offer)");
+    expect(message.text).toContain("Free delivery (offer ends Sun 20 Dec)");
+    expect(message.text).toContain("+1 free piece (buy 12 get 1 free)");
+    expect(message.text).toContain("+2 free pieces (buy 12 get 1 free)");
+    expect(message.text).toContain("Free pieces to pack: 3");
+    expect(message.text).not.toMatch(/week/i);
+    expect(message.html).toContain("Free delivery (offer ends Sun 20 Dec)");
+    expect(message.html).toContain("+1 free piece (buy 12 get 1 free)");
+    expect(message.html).toContain("+2 free pieces (buy 12 get 1 free)");
   });
 
   it("reports the Cloudflare error code when sending fails", async () => {

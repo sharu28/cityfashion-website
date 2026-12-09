@@ -6,7 +6,7 @@ import { OrderCartProvider, useOrderCart } from "@/components/order-cart-provide
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
 import { ProductTile } from "@/components/product-tile";
 import { allProducts, formatLkr, retailerDeals } from "@/lib/catalog";
-import { dealSaving } from "@/lib/offer";
+import { bundleDealFor, dealSaving } from "@/lib/offer";
 
 const sizesKey = "city-fashion-order-sizes-v1";
 
@@ -71,6 +71,16 @@ describe("ProductTile", () => {
     const was = screen.getByText(formatLkr(saving.wasLkr));
     expect(was.tagName).toBe("S");
     expect(was.previousElementSibling).toHaveTextContent("Was");
+    expect(screen.getByRole("button", { name: "Add to order" })).toBeInTheDocument();
+  });
+
+  it.skipIf(!retailerDeals.some((item) => bundleDealFor(item.id)))("labels a buy 6 get 6 style and keeps its normal price", async () => {
+    const deal = retailerDeals.find((item) => bundleDealFor(item.id))!;
+    await renderTile(deal.id);
+
+    expect(screen.getByText("Buy 6 get 6 free").closest(".deal-label")).not.toBeNull();
+    expect(screen.queryByText(/^SAVE /)).not.toBeInTheDocument();
+    expect(screen.getByText(deal.startingPrice)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add to order" })).toBeInTheDocument();
   });
 

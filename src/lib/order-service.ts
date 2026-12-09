@@ -4,7 +4,7 @@ import {
   OrderValidationError,
   validatePlaceOrderPayload,
 } from "@/lib/order-domain";
-import { freePieces, isOfferActive } from "@/lib/offer";
+import { freePiecesFor, isOfferActive } from "@/lib/offer";
 import { orderedSizes, parseSizeRange, type SizeQuantity } from "@/lib/sizes";
 
 export type OrderRepository = {
@@ -14,7 +14,7 @@ export type OrderRepository = {
     idempotencyKey: string;
     identityHash: string;
     productTotalLkr: number;
-    /** Set to 0 for free delivery (week offer). Left out when staff still have to set the charge. */
+    /** Set to 0 for free delivery (dated offer). Left out when staff still have to set the charge. */
     deliveryChargeLkr?: number;
     items: Array<{
       productId: string;
@@ -75,7 +75,7 @@ export async function submitOrder(
   },
 ) {
   const order = validatePlaceOrderPayload(payload);
-  // The server decides if the week offer applies, so staff can trust what the order says.
+  // The server decides if the dated offer applies, so staff can trust what the order says.
   const weekOffer = isOfferActive((dependencies.now ?? (() => new Date()))());
   const whatsappPhone = normalizeSriLankaMobile(order.whatsappNumber);
   const catalogBySlug = new Map(dependencies.catalog.map((product) => [product.slug, product]));
@@ -125,10 +125,11 @@ export async function submitOrder(
         customerName: order.customerName,
         whatsappPhone,
         ...(weekOffer ? { freeDelivery: true } : {}),
-        items: items.map(({ productSlug: _productSlug, ...item }) => ({
-          ...item,
-          ...(weekOffer && freePieces(item.quantity) > 0 ? { freePieces: freePieces(item.quantity) } : {}),
-        })),
+        // Buy-6-get-6 styles earn free pieces at any time; other styles only while the dated offer is on.
+        items: items.map(({ productSlug: _productSlug, ...item }) => {
+          const free = freePiecesFor(item.productId, item.quantity, weekOffer);
+          return { ...item, ...(free > 0 ? { freePieces: free } : {}) };
+        }),
       });
     } catch (error) {
       console.error("Order email notification failed.", error);

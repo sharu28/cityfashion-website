@@ -4,6 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FunnelTracker } from "@/components/funnel-tracker";
 import { FreePieceNote, ProductOfferBox } from "@/components/offer-bits";
 import { OfferStrip } from "@/components/offer-strip";
+import { bundleDeals } from "@/lib/offer";
+
+// A style with no buy-6-get-6 deal, and one with it (read from the map, so the list can change).
+const plainId = "1390";
+const bundleId = Object.keys(bundleDeals)[0];
 
 let pathname = "/";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
@@ -28,7 +33,7 @@ describe("offer strip", () => {
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/#retailer-deals");
     expect(link.querySelector(".sr-only")).toHaveTextContent(
-      "THIS WEEK ONLY · FREE DELIVERY · BUY 12 OF A STYLE, GET 1 FREE · ENDS SUNDAY",
+      "FREE DELIVERY · BUY 12 OF A STYLE, GET 1 FREE · ENDS SUN 20 DEC",
     );
     const tracks = link.querySelectorAll(".marquee-track");
     expect(tracks).toHaveLength(2);
@@ -71,28 +76,55 @@ describe("offer strip", () => {
 describe("offer notes", () => {
   it("shows free piece progress while the offer is on", () => {
     vi.setSystemTime(new Date("2026-12-17T10:00:00+05:30"));
-    const { rerender } = render(<FreePieceNote quantity={6} />);
+    const { rerender } = render(<FreePieceNote productId={plainId} quantity={6} />);
     expect(screen.getByText("Add 6 more to get 1 free piece")).toBeInTheDocument();
 
-    rerender(<FreePieceNote quantity={12} />);
+    rerender(<FreePieceNote productId={plainId} quantity={12} />);
     expect(screen.getByText("You get 1 free piece")).toBeInTheDocument();
   });
 
   it("shows the product offer box only while the offer is on", () => {
     vi.setSystemTime(new Date("2026-12-17T10:00:00+05:30"));
-    const { unmount } = render(<ProductOfferBox />);
-    expect(screen.getByText("Free delivery this week")).toBeInTheDocument();
+    const { unmount } = render(<ProductOfferBox productId={plainId} />);
+    expect(screen.getByText("Free delivery · ends Sun 20 Dec")).toBeInTheDocument();
+    expect(screen.queryByText(/this week/i)).not.toBeInTheDocument();
     expect(screen.getByText("Buy 12 of this style, get 1 free")).toBeInTheDocument();
     unmount();
 
     vi.setSystemTime(new Date("2026-12-22T10:00:00+05:30"));
     const { container } = render(
       <>
-        <ProductOfferBox />
-        <FreePieceNote quantity={12} />
+        <ProductOfferBox productId={plainId} />
+        <FreePieceNote productId={plainId} quantity={12} />
       </>,
     );
     expect(container).toBeEmptyDOMElement();
+  });
+
+  it.skipIf(!bundleId)("keeps buy 6 get 6 free on its styles, also after the dated offer ends", () => {
+    vi.setSystemTime(new Date("2026-12-17T10:00:00+05:30"));
+    const { unmount } = render(
+      <>
+        <ProductOfferBox productId={bundleId} />
+        <FreePieceNote productId={bundleId} quantity={12} />
+      </>,
+    );
+    expect(screen.getByText("Buy 6 of this style, get 6 free")).toBeInTheDocument();
+    expect(screen.getByText("Free delivery · ends Sun 20 Dec")).toBeInTheDocument();
+    expect(screen.queryByText("Buy 12 of this style, get 1 free")).not.toBeInTheDocument();
+    expect(screen.getByText("You get 12 free pieces")).toBeInTheDocument();
+    unmount();
+
+    vi.setSystemTime(new Date("2026-12-22T10:00:00+05:30"));
+    render(
+      <>
+        <ProductOfferBox productId={bundleId} />
+        <FreePieceNote productId={bundleId} quantity={3} />
+      </>,
+    );
+    expect(screen.getByText("Buy 6 of this style, get 6 free")).toBeInTheDocument();
+    expect(screen.queryByText(/Free delivery/)).not.toBeInTheDocument();
+    expect(screen.getByText("Add 3 more to get 6 free pieces")).toBeInTheDocument();
   });
 });
 

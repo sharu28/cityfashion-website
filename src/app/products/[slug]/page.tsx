@@ -11,7 +11,7 @@ import { ProductPageStateProvider } from "@/components/product-page-state";
 import { ProductViewTracker } from "@/components/product-view-tracker";
 import { SectionTitle } from "@/components/section-title";
 import { allProducts, buildWhatsAppLink, formatLkr, getProduct, getRelatedProducts, isDealProduct } from "@/lib/catalog";
-import { dealSaving } from "@/lib/offer";
+import { bundleDealFor, bundleDealLabel, dealSaving } from "@/lib/offer";
 import { colorOptions } from "@/lib/product-colors";
 import { shareMetadata } from "@/lib/share-metadata";
 import { getAbsoluteUrl, siteName } from "@/lib/site";
@@ -67,6 +67,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const relatedProducts = getRelatedProducts(product);
   const isDeal = isDealProduct(product);
   const saving = isDeal ? dealSaving(product) : null;
+  const bundle = isDeal ? bundleDealFor(product.id) : null;
   // Unknown fabric and sizes share one line instead of two "Ask us" rows.
   const unknown = [!product.fabric && "fabric", !product.sizeRange && "sizes"].filter(Boolean).join(" and ");
   const facts = [
@@ -114,7 +115,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {isDeal ? (
               <span className="deal-label px-2 py-1 text-xs leading-none">
                 <span aria-hidden className="deal-dot" />
-                Deal
+                {bundle ? bundleDealLabel(bundle) : "Deal"}
               </span>
             ) : null}
           </p>
@@ -167,10 +168,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
           ) : null}
 
-          {/* The week offer is for website orders, so it shows only on styles that can be ordered here. */}
+          {/* Offers are for website orders, so they show only on styles that can be ordered here. */}
           {product.orderable ? (
             <div className="mt-5">
-              <ProductOfferBox />
+              <ProductOfferBox productId={product.id} />
             </div>
           ) : null}
 

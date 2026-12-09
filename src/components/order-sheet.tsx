@@ -106,7 +106,7 @@ function SheetBody({
             <QuantityInput value={draftQuantity} min={MIN_ORDER_QUANTITY} onChange={setDraftQuantity} />
           </div>
         )}
-        <FreePieceNote quantity={total} className="mt-3" />
+        <FreePieceNote productId={product.id} quantity={total} className="mt-3" />
       </div>
 
       <div className="mt-5 grid gap-2">

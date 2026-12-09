@@ -3,7 +3,7 @@ import Link from "next/link";
 import { AddToOrderButton } from "@/components/add-to-order-button";
 import { ProductPhotoStrip } from "@/components/product-photo-strip";
 import { buildWhatsAppLink, type CatalogProductView, formatLkr, isDealProduct } from "@/lib/catalog";
-import { dealSaving } from "@/lib/offer";
+import { bundleDealFor, bundleDealLabel, dealSaving } from "@/lib/offer";
 
 type ProductTileProps = {
   className?: string;
@@ -27,6 +27,7 @@ export function ProductTile({
   const href = `/products/${product.slug}`;
   const isDeal = isDealProduct(product);
   const saving = isDeal ? dealSaving(product) : null;
+  const bundle = isDeal ? bundleDealFor(product.id) : null;
   const soft = invert ? "text-white/65" : "text-[var(--text-soft)]";
   // The deal colour is too dark to read on the black band, so that band uses the lighter tone.
   const dealText = invert ? "text-[var(--deal-on-dark)]" : "text-[var(--deal)]";
@@ -43,8 +44,9 @@ export function ProductTile({
         {isDeal ? (
           <span className="deal-label pointer-events-none absolute left-0 top-2 max-w-full px-2 py-1.5 text-[0.6875rem] leading-none sm:text-xs">
             <span aria-hidden className="deal-dot" />
-            <span>Deal</span>
-            {saving ? (
+            {/* A buy-6-get-6 label says it all, and is too long to sit beside "Deal" on a phone tile. */}
+            <span>{bundle ? bundleDealLabel(bundle) : "Deal"}</span>
+            {saving && !bundle ? (
               <span className="border-l border-white/50 pl-1.5 normal-case">SAVE {formatLkr(saving.saveLkr)}</span>
             ) : null}
           </span>

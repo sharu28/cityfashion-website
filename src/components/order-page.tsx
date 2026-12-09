@@ -12,7 +12,7 @@ import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { allProducts, type CatalogProductView, formatLkr, newArrivals } from "@/lib/catalog";
-import { freePieceLabel, freePieces } from "@/lib/offer";
+import { freePieceLabel, freePiecesFor, offerEndLabel } from "@/lib/offer";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
 import { OrderConfirmation } from "@/components/order-confirmation";
 import {
@@ -286,7 +286,11 @@ export function OrderPage() {
     }
   }
 
-  const freePieceTotal = summary.lines.reduce((total, line) => total + freePieces(line.quantity), 0);
+  // Buy-6-get-6 styles earn free pieces at any time; other styles only while the dated offer is on.
+  const freePieceTotal = summary.lines.reduce(
+    (total, line) => total + freePiecesFor(productBySlug.get(line.productSlug)?.id ?? "", line.quantity, offer.active),
+    0,
+  );
 
   return (
     <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:px-10">
@@ -325,16 +329,16 @@ export function OrderPage() {
             <dd>{summary.itemCount}</dd>
           </div>
           {offer.active ? (
-            <>
-              <div className="flex justify-between">
-                <dt className="text-[var(--text-soft)]">Delivery</dt>
-                <dd className="font-semibold text-[var(--deal)]">Free this week</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-[var(--text-soft)]">Free pieces</dt>
-                <dd className={freePieceTotal > 0 ? "font-semibold text-[var(--deal)]" : ""}>{freePieceTotal}</dd>
-              </div>
-            </>
+            <div className="flex justify-between gap-3">
+              <dt className="text-[var(--text-soft)]">Delivery</dt>
+              <dd className="text-right font-semibold text-[var(--deal)]">Free · ends {offerEndLabel}</dd>
+            </div>
+          ) : null}
+          {offer.active || freePieceTotal > 0 ? (
+            <div className="flex justify-between">
+              <dt className="text-[var(--text-soft)]">Free pieces</dt>
+              <dd className={freePieceTotal > 0 ? "font-semibold text-[var(--deal)]" : ""}>{freePieceTotal}</dd>
+            </div>
           ) : null}
           <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-3">
             <dt className="font-semibold">Product total</dt>
@@ -531,7 +535,7 @@ function OrderLineItem({
           </div>
         )}
 
-        <FreePieceNote quantity={line.quantity} className="mt-2" />
+        <FreePieceNote productId={product.id} quantity={line.quantity} className="mt-2" />
 
         <button
           type="button"

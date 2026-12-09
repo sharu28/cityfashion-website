@@ -1,17 +1,28 @@
 import { describe, expect, it } from "vitest";
 
+import products from "../../data/generated/products.generated.json";
 import {
+  bundleDealFor,
+  bundleDeals,
+  compareDeals,
+  dealClaim,
   dealSaving,
   dealWasPricesLkr,
   formatTimeLeft,
+  freeDeliveryLine,
   freePieceMessage,
-  freePieces,
+  freePiecesFor,
+  freePiecesReason,
   isOfferActive,
+  maxDealPercentOff,
   maxDealSaving,
+  offerEndLabel,
   offerEndsAt,
   offerMsLeft,
-  piecesToNextFreePiece,
 } from "@/lib/offer";
+
+// A style with no bundle deal and no was-price.
+const plainId = "no-such-style";
 
 describe("week offer", () => {
   it("is active until the end of Sunday 20 December in Sri Lanka", () => {
@@ -29,35 +40,35 @@ describe("week offer", () => {
     expect(offerMsLeft(new Date("2027-01-05T10:00:00+05:30"))).toBe(0);
   });
 
-  it("gives one free piece for every 12 pieces of a style", () => {
-    expect(freePieces(0)).toBe(0);
-    expect(freePieces(11)).toBe(0);
-    expect(freePieces(12)).toBe(1);
-    expect(freePieces(23)).toBe(1);
-    expect(freePieces(24)).toBe(2);
+  it("names the end day, so the wording is true on any day before the end", () => {
+    expect(offerEndLabel).toBe("Sun 20 Dec");
+    expect(freeDeliveryLine).toBe("Free delivery · ends Sun 20 Dec");
+    expect(freeDeliveryLine).not.toMatch(/week/i);
+  });
+
+  it("gives one free piece for every 12 pieces of a style while the offer is on", () => {
+    expect(freePiecesFor(plainId, 0, true)).toBe(0);
+    expect(freePiecesFor(plainId, 11, true)).toBe(0);
+    expect(freePiecesFor(plainId, 12, true)).toBe(1);
+    expect(freePiecesFor(plainId, 23, true)).toBe(1);
+    expect(freePiecesFor(plainId, 24, true)).toBe(2);
+    expect(freePiecesFor(plainId, 24, false)).toBe(0);
   });
 
   it("ignores bad quantities", () => {
-    expect(freePieces(-12)).toBe(0);
-    expect(freePieces(Number.NaN)).toBe(0);
-    expect(freePieces(12.9)).toBe(1);
-  });
-
-  it("counts the pieces to go until the next free piece", () => {
-    expect(piecesToNextFreePiece(0)).toBe(12);
-    expect(piecesToNextFreePiece(6)).toBe(6);
-    expect(piecesToNextFreePiece(11)).toBe(1);
-    expect(piecesToNextFreePiece(12)).toBe(12);
-    expect(piecesToNextFreePiece(23)).toBe(1);
-    expect(piecesToNextFreePiece(24)).toBe(12);
+    expect(freePiecesFor(plainId, -12, true)).toBe(0);
+    expect(freePiecesFor(plainId, Number.NaN, true)).toBe(0);
+    expect(freePiecesFor(plainId, 12.9, true)).toBe(1);
   });
 
   it("writes the free piece line in simple words", () => {
-    expect(freePieceMessage(6)).toBe("Add 6 more to get 1 free piece");
-    expect(freePieceMessage(11)).toBe("Add 1 more to get 1 free piece");
-    expect(freePieceMessage(12)).toBe("You get 1 free piece");
-    expect(freePieceMessage(23)).toBe("You get 1 free piece");
-    expect(freePieceMessage(24)).toBe("You get 2 free pieces");
+    expect(freePieceMessage(plainId, 6, true)).toBe("Add 6 more to get 1 free piece");
+    expect(freePieceMessage(plainId, 11, true)).toBe("Add 1 more to get 1 free piece");
+    expect(freePieceMessage(plainId, 12, true)).toBe("You get 1 free piece");
+    expect(freePieceMessage(plainId, 24, true)).toBe("You get 2 free pieces");
+    expect(freePieceMessage(plainId, 24, false)).toBeNull();
+    expect(freePiecesReason(plainId, true)).toBe("buy 12 get 1 free");
+    expect(freePiecesReason(plainId, false)).toBeNull();
   });
 
   it("formats the time left", () => {
@@ -116,5 +127,87 @@ describe("deal savings", () => {
     ).toBe(700);
     expect(maxDealSaving([{ id: "no-such-style", unitPriceLkr: 1500 }])).toBe(0);
     expect(maxDealSaving([])).toBe(0);
+  });
+});
+
+// Reads the styles from the bundle map, so switching one off does not break the tests.
+describe("buy 6 get 6 free", () => {
+  const ids = Object.keys(bundleDeals);
+
+  it("knows which styles have the deal", () => {
+    expect(bundleDealFor(plainId)).toBeNull();
+    expect(bundleDealFor("toString")).toBeNull();
+    for (const id of ids) expect(bundleDealFor(id)).toEqual({ buy: 6, free: 6 });
+  });
+
+  it.skipIf(ids.length === 0)("gives 6 free for every 6 bought, with or without the dated offer", () => {
+    for (const id of ids) {
+      for (const offerActive of [true, false]) {
+        expect(freePiecesFor(id, 5, offerActive)).toBe(0);
+        expect(freePiecesFor(id, 6, offerActive)).toBe(6);
+        expect(freePiecesFor(id, 11, offerActive)).toBe(6);
+        expect(freePiecesFor(id, 12, offerActive)).toBe(12);
+        expect(freePiecesFor(id, 25, offerActive)).toBe(24);
+        expect(freePiecesReason(id, offerActive)).toBe("buy 6 get 6 free");
+      }
+      expect(freePieceMessage(id, 6, false)).toBe("You get 6 free pieces");
+      expect(freePieceMessage(id, 3, false)).toBe("Add 3 more to get 6 free pieces");
+      expect(dealClaim({ id, unitPriceLkr: 1500 })).toBe("BUY 6 GET 6 FREE");
+    }
+  });
+
+  it.skipIf(ids.length === 0)("is only on styles the catalog sells as deals", () => {
+    for (const id of ids) {
+      const product = products.find((item) => item.id === id);
+      expect(product?.merchandisingLane).toBe("deal");
+      expect(product?.unitPriceLkr).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("the deal plan in the catalog", () => {
+  const deals = products.filter((product) => ["deal", "new-and-deal"].includes(product.merchandisingLane));
+
+  it("has a real saving for every style in the was-price map", () => {
+    for (const id of Object.keys(dealWasPricesLkr)) {
+      const product = products.find((item) => item.id === id);
+      expect(product, `style ${id}`).toBeDefined();
+      expect(product!.merchandisingLane).toBe("deal");
+      const saving = dealSaving(product!);
+      expect(saving, `style ${id}`).not.toBeNull();
+      expect(product!.startingPrice).toBe(`Rs. ${saving!.nowLkr.toLocaleString("en-LK")}`);
+      expect(dealClaim(product!)).toBe(`SAVE Rs. ${saving!.saveLkr.toLocaleString("en-LK")}`);
+    }
+  });
+
+  it("never claims a bigger percentage than the biggest real cut", () => {
+    const percent = maxDealPercentOff(deals);
+    const biggest = Math.max(0, ...deals.map((deal) => {
+      const saving = dealSaving(deal);
+      return saving ? (saving.saveLkr / saving.wasLkr) * 100 : 0;
+    }));
+    expect(percent).toBeLessThanOrEqual(biggest);
+    expect(percent).toBeGreaterThan(biggest - 1);
+    expect(maxDealPercentOff([{ id: plainId, unitPriceLkr: 1500 }])).toBe(0);
+  });
+
+  it("orders the band: buy 6 get 6 first, then the biggest saving, then plain deals", () => {
+    const sorted = [...deals].sort(compareDeals);
+    const rank = (deal: (typeof deals)[number]) => (bundleDealFor(deal.id) ? 0 : dealSaving(deal) ? 1 : 2);
+    for (let index = 1; index < sorted.length; index += 1) {
+      expect(rank(sorted[index])).toBeGreaterThanOrEqual(rank(sorted[index - 1]));
+      if (rank(sorted[index]) === 1 && rank(sorted[index - 1]) === 1) {
+        expect(dealSaving(sorted[index])!.saveLkr).toBeLessThanOrEqual(dealSaving(sorted[index - 1])!.saveLkr);
+      }
+    }
+    expect(dealClaim({ id: plainId, unitPriceLkr: 1500 })).toBeNull();
+  });
+
+  it("makes every style with a plain price and a 6-piece minimum orderable", () => {
+    for (const product of products) {
+      if (/^Rs\. [\d,]+$/.test(product.startingPrice) && product.moq === "6 pcs") {
+        expect(product.unitPriceLkr, `style ${product.id}`).toBe(Number(product.startingPrice.replace(/[^\d]/g, "")));
+      }
+    }
   });
 });
