@@ -87,8 +87,8 @@
   "1490": {
     "title": "Style 1490 Printed Long Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,700",
-    "unitPriceLkr": 1700,
+    "startingPrice": "Rs. 1,450",
+    "unitPriceLkr": 1450,
     "moq": "6 pcs",
     "description": "Long printed frock with contrast bands and three-quarter sleeves in eight prints for ladies wear retailers.",
     "imageOrder": [
@@ -116,8 +116,8 @@
     "odooDesignKey": "D1490",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override",
     "excludeImages": [
       "1.png",
@@ -352,8 +352,8 @@
   "3017": {
     "title": "Style 3017",
     "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
+    "startingPrice": "Rs. 2,400",
+    "unitPriceLkr": 2400,
     "moq": "6 pcs",
     "description": "Wholesale style for Sri Lanka retailers.",
     "imageOrder": [
@@ -368,8 +368,8 @@
     "odooDesignKey": "D3017",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override",
     "excludeImages": [
       "1.png",
@@ -409,8 +409,8 @@
   "3042": {
     "title": "Style 3042",
     "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
+    "startingPrice": "Rs. 2,400",
+    "unitPriceLkr": 2400,
     "moq": "6 pcs",
     "description": "Wholesale style for Sri Lanka retailers.",
     "imageOrder": [
@@ -427,8 +427,8 @@
     "odooDesignKey": "D3042",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "3063": {
@@ -955,7 +955,8 @@
   "4060": {
     "title": "Style 4060 Printed Button Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,600",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Knee-length button-front frock with a band collar and gathered tier in seven prints for ladies wear retailers.",
     "imageOrder": [
@@ -981,14 +982,15 @@
     "odooDesignKey": "D4060",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4000": {
     "title": "Style 4000 Golden Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
     "moq": "6 pcs",
     "description": "Long gold-printed frock with a stand collar, buttons and a decorated yoke in three colors for ladies wear retailers.",
     "imageOrder": [
@@ -1013,7 +1015,8 @@
   "1205": {
     "title": "Style 1205 Printed Long Top",
     "category": "printed-tops",
-    "startingPrice": "Rs. 1,850",
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "description": "Straight-cut long top with a mandarin collar and three-quarter sleeves in ten prints for ladies wear retailers.",
     "imageOrder": [
@@ -1045,14 +1048,15 @@
     "odooDesignKey": "D1205",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "445": {
     "title": "Style 445 Lungi Top Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
     "moq": "6 pcs",
     "description": "Silk top and lungi set with gold embroidery in ten colors for ladies wear retailers.",
     "imageOrder": [
@@ -1084,14 +1088,15 @@
     "odooDesignKey": "D445",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "1630": {
     "title": "Style 1630 Pleated Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,500",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Long pleated frock with a band collar and cream buttons in seven colors for ladies wear retailers.",
     "imageOrder": [
@@ -1117,14 +1122,15 @@
     "odooDesignKey": "D1630",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "2035": {
     "title": "Style 2035 Printed Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,800",
+    "startingPrice": "Rs. 1,550",
+    "unitPriceLkr": 1550,
     "moq": "6 pcs",
     "description": "Calf-length printed frock with a round neck, button placket and pleated waist in four prints for ladies wear retailers.",
     "imageOrder": [
@@ -1144,14 +1150,15 @@
     "odooDesignKey": "D2035",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "266": {
     "title": "Style 266 Striped Lungi Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
     "moq": "6 pcs",
     "description": "Striped raw silk top and lungi set with a chevron V neck in five colors for ladies wear retailers.",
     "imageOrder": [
@@ -1173,14 +1180,15 @@
     "odooDesignKey": "D266",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4015": {
     "title": "Style 4015 Printed Rayon Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
     "moq": "6 pcs",
     "description": "Calf-length rayon frock with a round neck, button placket and tiered skirt in eight prints for ladies wear retailers.",
     "imageOrder": [
@@ -1216,6 +1224,7 @@
     "title": "Style 4090 Embroidered Tunic",
     "category": "embroidered-tops",
     "startingPrice": "Rs. 1,800",
+    "unitPriceLkr": 1800,
     "moq": "6 pcs",
     "description": "Knee-length tiered tunic with a band collar, pearl buttons and gold sleeve embroidery in nine colors for ladies wear retailers.",
     "imageOrder": [
@@ -1253,6 +1262,7 @@
     "title": "Style 3060 Bandhani Print Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,350",
+    "unitPriceLkr": 2350,
     "moq": "6 pcs",
     "description": "Printed frock with a decorated yoke and a gathered skirt in five colors for ladies wear retailers.",
     "imageOrder": [
@@ -1285,7 +1295,8 @@
   "1750": {
     "title": "Style 1750 Printed Shirt and Pant Set",
     "category": "top-and-pant-sets",
-    "startingPrice": "Rs. 2,275",
+    "startingPrice": "Rs. 1,600",
+    "unitPriceLkr": 1600,
     "moq": "6 pcs",
     "description": "Printed long shirt and straight pant set in four prints for ladies wear retailers.",
     "imageOrder": [
@@ -1305,14 +1316,15 @@
     "odooDesignKey": "D1750",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4070": {
     "title": "Style 4070 Embroidered Ruffle Tunic",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,500",
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "description": "Knee-length button-front tunic with embroidered cuffs and a ruffle hem in seven colors for ladies wear retailers.",
     "imageOrder": [
@@ -1338,14 +1350,15 @@
     "odooDesignKey": "D4070",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "3106": {
     "title": "Style 3106 Belted Printed Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,850",
+    "unitPriceLkr": 2850,
     "moq": "6 pcs",
     "description": "Belted printed frock with a collar and gathered skirt in twelve prints for ladies wear retailers.",
     "imageOrder": [
@@ -1389,6 +1402,7 @@
     "title": "Style 4096 Embroidered Top and Pant Set",
     "category": "top-and-pant-sets",
     "startingPrice": "Rs. 2,500",
+    "unitPriceLkr": 2500,
     "moq": "6 pcs",
     "description": "Embroidered top and wide pant set in four colors for ladies wear retailers.",
     "imageOrder": [
@@ -1416,6 +1430,7 @@
     "title": "Style 2001 Bell Plazo Pant",
     "category": "plaza-pants",
     "startingPrice": "Rs. 900",
+    "unitPriceLkr": 900,
     "moq": "6 pcs",
     "description": "Wide-leg pleated plazo pant with a flared bell shape in eight colors for ladies wear retailers.",
     "imageOrder": [
@@ -1450,7 +1465,8 @@
   "1950": {
     "title": "Style 1950 Embroidered Border Top",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,650",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
     "moq": "6 pcs",
     "description": "Knee-length top with a band collar, pearl buttons and an embroidered hem border in eight colors for ladies wear retailers.",
     "imageOrder": [
@@ -1478,14 +1494,15 @@
     "odooDesignKey": "D1950",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "1540": {
     "title": "Style 1540 Golden Thattu Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,950",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Ankle-length tiered frock with a band collar, a gold printed yoke and a gathered skirt for ladies wear retailers.",
     "imageOrder": [
@@ -1499,8 +1516,8 @@
     "odooDesignKey": "D1540",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "3500": {
@@ -2565,8 +2582,8 @@
     "odooDesignKey": "D3124",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "yes",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3129": {
@@ -2597,8 +2614,8 @@
     "odooDesignKey": "D3129",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "yes",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3144": {
@@ -2627,7 +2644,7 @@
     "odooDesignKey": "D3144",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
+    "newArrivalApproval": "no",
     "retailerDealApproval": "yes",
     "priceSource": "override"
   },
@@ -2669,7 +2686,7 @@
     "odooDesignKey": "D1400",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
+    "newArrivalApproval": "no",
     "retailerDealApproval": "yes",
     "priceSource": "override"
   }
