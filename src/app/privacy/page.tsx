@@ -25,6 +25,9 @@ export default function PrivacyPage() {
           <p className="mt-3">
             We do not send your name, WhatsApp number, order reference, or internal order ID to analytics. Google Analytics event-level and user-level data is configured to be retained for 14 months.
           </p>
+          <p className="mt-3">
+            We also keep simple counts on our own system, such as how many times a page was opened or a style was added to an order. These counts use no cookies and no visitor ID. They do not include your name, WhatsApp number, IP address, or device details.
+          </p>
         </section>
 
         <section className="border-t border-[var(--line)] pt-6">
