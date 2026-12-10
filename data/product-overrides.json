@@ -2689,5 +2689,108 @@
     "newArrivalApproval": "no",
     "retailerDealApproval": "yes",
     "priceSource": "override"
+  },
+  "999": {
+    "slug": "style-999-embossed-velvet-long-frock",
+    "title": "Style 999 Embossed Velvet Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,200",
+    "unitPriceLkr": 2200,
+    "moq": "6 pcs",
+    "description": "Embossed velvet long frock with a stand collar, three gold flower buttons down the front and a drawstring tie at the waist. Three-quarter sleeves. 4 colours.",
+    "imageOrder": [
+      "01-d999-ruby-red.webp",
+      "02-d999-black.webp",
+      "03-d999-chocolate-brown.webp",
+      "04-d999-purple.webp",
+      "05-d999-ruby-red-neckline.webp",
+      "06-d999-ruby-red-print-sleeve.webp",
+      "07-d999-ruby-red-back.webp"
+    ],
+    "colors": [
+      "Ruby Red",
+      "Black",
+      "Chocolate Brown",
+      "Purple"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122789-122792. Caption 'D999 VV Long Frock / M L XL 2XL'. Red on hanger; black, brown and purple folded. Look W49 #31. Published 10 Dec, MOQ 6.",
+    "odooDesignKey": "D999",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "250": {
+    "slug": "style-250-stripe-long-top",
+    "title": "Style 250 Stripe Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "description": "Deal price. Stripe long top with a stand collar, a horizontal-stripe yoke and dark cuff bands. Three-quarter sleeves. 6 colours.",
+    "imageOrder": [
+      "01-d250-green-mustard.webp",
+      "02-d250-red-mustard.webp",
+      "03-d250-turquoise-black.webp",
+      "04-d250-magenta-black.webp",
+      "05-d250-turquoise-mustard.webp",
+      "06-d250-plum-mustard.webp",
+      "07-d250-green-mustard-neckline.webp",
+      "08-d250-green-mustard-print-sleeve.webp",
+      "09-d250-green-mustard-back.webp"
+    ],
+    "colors": [
+      "Green Mustard",
+      "Red Mustard",
+      "Turquoise Black",
+      "Magenta Black",
+      "Turquoise Mustard",
+      "Plum Mustard"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122803-122804. Green/mustard on hanger; five folded colourways. Look W49 #25. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D250",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "1820": {
+    "slug": "style-1820-printed-mix-long-top",
+    "title": "Style 1820 Printed Mix Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
+    "moq": "6 pcs",
+    "description": "Deal price. Printed long top with a round neck and three-quarter sleeves. 7 prints.",
+    "imageOrder": [
+      "01-d1820-aqua-floral.webp",
+      "02-d1820-red-tie-dye.webp",
+      "03-d1820-orange-floral.webp",
+      "04-d1820-maroon-line-leaf.webp",
+      "05-d1820-mustard-abstract.webp",
+      "06-d1820-peach-line-art.webp",
+      "07-d1820-pink-floral.webp",
+      "08-d1820-aqua-floral-neckline.webp",
+      "09-d1820-aqua-floral-print-sleeve.webp",
+      "10-d1820-aqua-floral-back.webp"
+    ],
+    "colors": [
+      "Aqua Floral",
+      "Red Tie-Dye",
+      "Orange Floral",
+      "Maroon Line Leaf",
+      "Mustard Abstract",
+      "Peach Line Art",
+      "Pink Floral"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122825-122827. Teal floral on hanger; six more prints folded, tagged D#1820 Mix Top. Look W49 #2. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D1820",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
   }
 }

@@ -113,6 +113,80 @@
       "swatch": "/swatches/style-1400-embroidered-viscose-long-top/coral-pink.webp"
     }
   },
+  "style-1820-printed-mix-long-top": {
+    "Aqua Floral": {
+      "hex": "#ebe7eb",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/aqua-floral.webp"
+    },
+    "Red Tie-Dye": {
+      "hex": "#e7d1d5",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/red-tie-dye.webp"
+    },
+    "Orange Floral": {
+      "hex": "#d9d4ce",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/orange-floral.webp"
+    },
+    "Maroon Line Leaf": {
+      "hex": "#772c45",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/maroon-line-leaf.webp"
+    },
+    "Mustard Abstract": {
+      "hex": "#d7d4d7",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/mustard-abstract.webp"
+    },
+    "Peach Line Art": {
+      "hex": "#e8ddd4",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/peach-line-art.webp"
+    },
+    "Pink Floral": {
+      "hex": "#e6e4e8",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/pink-floral.webp"
+    }
+  },
+  "style-250-stripe-long-top": {
+    "Green Mustard": {
+      "hex": "#d0a82b",
+      "swatch": "/swatches/style-250-stripe-long-top/green-mustard.webp"
+    },
+    "Red Mustard": {
+      "hex": "#ecb013",
+      "swatch": "/swatches/style-250-stripe-long-top/red-mustard.webp"
+    },
+    "Turquoise Black": {
+      "hex": "#f2c5b9",
+      "swatch": "/swatches/style-250-stripe-long-top/turquoise-black.webp"
+    },
+    "Magenta Black": {
+      "hex": "#2d2630",
+      "swatch": "/swatches/style-250-stripe-long-top/magenta-black.webp"
+    },
+    "Turquoise Mustard": {
+      "hex": "#ebba29",
+      "swatch": "/swatches/style-250-stripe-long-top/turquoise-mustard.webp"
+    },
+    "Plum Mustard": {
+      "hex": "#f3c3b0",
+      "swatch": "/swatches/style-250-stripe-long-top/plum-mustard.webp"
+    }
+  },
+  "style-999-embossed-velvet-long-frock": {
+    "Ruby Red": {
+      "hex": "#8f082d",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/ruby-red.webp"
+    },
+    "Black": {
+      "hex": "#0e0f13",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/black.webp"
+    },
+    "Chocolate Brown": {
+      "hex": "#301816",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/chocolate-brown.webp"
+    },
+    "Purple": {
+      "hex": "#350534",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/purple.webp"
+    }
+  },
   "style-1490-printed-long-frock": {
     "Coral Circles": {
       "hex": "#55594d",

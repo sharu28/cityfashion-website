@@ -115,6 +115,106 @@
     "sourceFolder": "1400"
   },
   {
+    "id": "1820",
+    "slug": "style-1820-printed-mix-long-top",
+    "title": "Style 1820 Printed Mix Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Printed long top with a round neck and three-quarter sleeves. 7 prints.",
+    "colors": [
+      "Aqua Floral",
+      "Red Tie-Dye",
+      "Orange Floral",
+      "Maroon Line Leaf",
+      "Mustard Abstract",
+      "Peach Line Art",
+      "Pink Floral"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-1820-printed-mix-long-top/01-d1820-aqua-floral.webp",
+      "/products/style-1820-printed-mix-long-top/02-d1820-red-tie-dye.webp",
+      "/products/style-1820-printed-mix-long-top/03-d1820-orange-floral.webp",
+      "/products/style-1820-printed-mix-long-top/04-d1820-maroon-line-leaf.webp",
+      "/products/style-1820-printed-mix-long-top/05-d1820-mustard-abstract.webp",
+      "/products/style-1820-printed-mix-long-top/06-d1820-peach-line-art.webp",
+      "/products/style-1820-printed-mix-long-top/07-d1820-pink-floral.webp",
+      "/products/style-1820-printed-mix-long-top/08-d1820-aqua-floral-neckline.webp",
+      "/products/style-1820-printed-mix-long-top/09-d1820-aqua-floral-print-sleeve.webp",
+      "/products/style-1820-printed-mix-long-top/10-d1820-aqua-floral-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "1820"
+  },
+  {
+    "id": "250",
+    "slug": "style-250-stripe-long-top",
+    "title": "Style 250 Stripe Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Stripe long top with a stand collar, a horizontal-stripe yoke and dark cuff bands. Three-quarter sleeves. 6 colours.",
+    "colors": [
+      "Green Mustard",
+      "Red Mustard",
+      "Turquoise Black",
+      "Magenta Black",
+      "Turquoise Mustard",
+      "Plum Mustard"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-250-stripe-long-top/01-d250-green-mustard.webp",
+      "/products/style-250-stripe-long-top/02-d250-red-mustard.webp",
+      "/products/style-250-stripe-long-top/03-d250-turquoise-black.webp",
+      "/products/style-250-stripe-long-top/04-d250-magenta-black.webp",
+      "/products/style-250-stripe-long-top/05-d250-turquoise-mustard.webp",
+      "/products/style-250-stripe-long-top/06-d250-plum-mustard.webp",
+      "/products/style-250-stripe-long-top/07-d250-green-mustard-neckline.webp",
+      "/products/style-250-stripe-long-top/08-d250-green-mustard-print-sleeve.webp",
+      "/products/style-250-stripe-long-top/09-d250-green-mustard-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "250"
+  },
+  {
+    "id": "999",
+    "slug": "style-999-embossed-velvet-long-frock",
+    "title": "Style 999 Embossed Velvet Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,200",
+    "unitPriceLkr": 2200,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Embossed velvet long frock with a stand collar, three gold flower buttons down the front and a drawstring tie at the waist. Three-quarter sleeves. 4 colours.",
+    "colors": [
+      "Ruby Red",
+      "Black",
+      "Chocolate Brown",
+      "Purple"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-999-embossed-velvet-long-frock/01-d999-ruby-red.webp",
+      "/products/style-999-embossed-velvet-long-frock/02-d999-black.webp",
+      "/products/style-999-embossed-velvet-long-frock/03-d999-chocolate-brown.webp",
+      "/products/style-999-embossed-velvet-long-frock/04-d999-purple.webp",
+      "/products/style-999-embossed-velvet-long-frock/05-d999-ruby-red-neckline.webp",
+      "/products/style-999-embossed-velvet-long-frock/06-d999-ruby-red-print-sleeve.webp",
+      "/products/style-999-embossed-velvet-long-frock/07-d999-ruby-red-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "999"
+  },
+  {
     "id": "1490",
     "slug": "style-1490-printed-long-frock",
     "title": "Style 1490 Printed Long Frock",
