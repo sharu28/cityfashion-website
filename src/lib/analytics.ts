@@ -12,9 +12,10 @@ declare global {
 }
 
 const funnelEndpoint = "/api/events";
+const campaignSourceKey = "city-fashion:funnel-campaign";
 
-/** Worked out once per page load, so every event of a visit reports the same source. */
-let cachedSource: string | null = null;
+let campaignSource = "";
+let cachedFallbackSource: string | null = null;
 
 function cleanSource(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9._-]/g, "").slice(0, 60);
@@ -25,24 +26,33 @@ function readCookie(name: string) {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
 }
 
-/**
- * A coarse traffic source, never a person:
- * 1. utm_source on the page address, e.g. "facebook"
- * 2. the channel the attribution tracker saved on an earlier visit ("meta", "organic", "influencer", "outreach")
- * 3. the website that linked here, e.g. "google.com"
- * 4. "direct"
- */
+/** Keep only the first coarse campaign code for this tab, with no visitor ID. */
+function firstCampaignSource() {
+  if (campaignSource) return campaignSource;
+
+  const taggedSource = cleanSource(new URLSearchParams(window.location.search).get("utm_source") ?? "");
+  try {
+    campaignSource = cleanSource(window.sessionStorage.getItem(campaignSourceKey) ?? "");
+    if (campaignSource) return campaignSource;
+    if (taggedSource) window.sessionStorage.setItem(campaignSourceKey, taggedSource);
+  } catch {
+    // If storage is unavailable, keep the campaign while this page remains loaded.
+  }
+
+  campaignSource = taggedSource;
+  return campaignSource;
+}
+
+/** Use the campaign, then a saved channel, external referrer, or direct. */
 function trafficSource() {
-  if (cachedSource) return cachedSource;
+  const campaign = firstCampaignSource();
+  if (campaign) return campaign;
+  if (cachedFallbackSource) return cachedFallbackSource;
 
   let source = "";
   try {
-    source = cleanSource(new URLSearchParams(window.location.search).get("utm_source") ?? "");
-
-    if (!source) {
-      const channel = cleanSource(readCookie(sourceCookieName));
-      if (channel && channel !== "direct" && channel !== "referral") source = channel;
-    }
+    const channel = cleanSource(readCookie(sourceCookieName));
+    if (channel && channel !== "direct" && channel !== "referral") source = channel;
 
     if (!source && document.referrer) {
       const host = new URL(document.referrer).hostname.replace(/^www\./, "");
@@ -52,8 +62,8 @@ function trafficSource() {
     // A blocked cookie or an odd referrer must never stop the page.
   }
 
-  cachedSource = source || "direct";
-  return cachedSource;
+  cachedFallbackSource = source || "direct";
+  return cachedFallbackSource;
 }
 
 /**
