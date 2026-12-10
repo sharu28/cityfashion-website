@@ -425,41 +425,6 @@
     "sourceFolder": "1710"
   },
   {
-    "id": "1780",
-    "slug": "style-1780",
-    "title": "Style 1780",
-    "category": "printed-tops",
-    "startingPrice": "Rs. 1,700",
-    "unitPriceLkr": 1700,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "",
-    "description": "Wholesale style for Sri Lanka retailers.",
-    "colors": [],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-1780/1780-1.webp",
-      "/products/style-1780/1780-2.webp",
-      "/products/style-1780/1780-3.webp",
-      "/products/style-1780/1780-4.webp",
-      "/products/style-1780/1780-5.webp",
-      "/products/style-1780/1780-6.webp",
-      "/products/style-1780/1780-7.webp",
-      "/products/style-1780/1780-8.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596079/cityfashion/products/style-1780/1780-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596082/cityfashion/products/style-1780/1780-2?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596085/cityfashion/products/style-1780/1780-3?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596088/cityfashion/products/style-1780/1780-4?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596092/cityfashion/products/style-1780/1780-5?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596095/cityfashion/products/style-1780/1780-6?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596098/cityfashion/products/style-1780/1780-7?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596101/cityfashion/products/style-1780/1780-8?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "1780"
-  },
-  {
     "id": "1900",
     "slug": "style-1900",
     "title": "Style 1900",
@@ -2168,38 +2133,6 @@
     ],
     "cloudinaryImages": [],
     "sourceFolder": "4070"
-  },
-  {
-    "id": "4080",
-    "slug": "style-4080",
-    "title": "Style 4080",
-    "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,950",
-    "unitPriceLkr": 1950,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "M - 2XL",
-    "description": "Easy-selling embroidered top for retail shops.",
-    "colors": [
-      "Brown",
-      "Beige",
-      "Black",
-      "Pink",
-      "Maroon",
-      "Blue",
-      "Olive",
-      "Mauve"
-    ],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-4080/ref-model.webp",
-      "/products/style-4080/img-7398-1.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596432/cityfashion/products/style-4080/ref-model?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596434/cityfashion/products/style-4080/img-7398-1?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "4080"
   },
   {
     "id": "4090",
