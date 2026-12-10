@@ -226,7 +226,7 @@
     "odooProductId": 439,
     "odooDesignKey": "D1780",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
@@ -726,7 +726,7 @@
     "odooProductId": 536,
     "odooDesignKey": "D4080",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override",
