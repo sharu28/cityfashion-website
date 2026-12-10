@@ -1,4 +1,5 @@
 import { whatsappUrl } from "@/lib/site";
+import { freeDeliveryLine, freePieceLabel, freePiecesFor } from "@/lib/offer";
 import type { SizeQuantity } from "@/lib/sizes";
 
 export type PlacedOrderItem = {
@@ -10,7 +11,6 @@ export type PlacedOrderItem = {
   quantity: number;
   lineTotalLkr: number;
   sizes?: SizeQuantity[];
-  colors?: string[];
 };
 
 /** What the buyer saw when the order was placed, kept in the browser so a refresh does not lose it. */
@@ -21,7 +21,19 @@ export type PlacedOrder = {
   customerName: string;
   whatsappPhone: string;
   items: PlacedOrderItem[];
+  /** The server said the dated offer applies: free delivery, and 1 free piece per 12 of a style. */
+  weekOffer?: boolean;
 };
+
+/** Free pieces for one style of a placed order. Buy-6-get-6 styles earn them with or without the dated offer. */
+export function placedItemFreePieces(order: Pick<PlacedOrder, "weekOffer">, item: Pick<PlacedOrderItem, "productId" | "quantity">) {
+  return freePiecesFor(item.productId, item.quantity, order.weekOffer === true);
+}
+
+/** Free pieces across the whole order. */
+export function placedOrderFreePieces(order: Pick<PlacedOrder, "items" | "weekOffer">) {
+  return order.items.reduce((total, item) => total + placedItemFreePieces(order, item), 0);
+}
 
 export const placedOrderStorageKey = "city-fashion-placed-order-v1";
 export const placedOrderParam = "placed";
@@ -76,13 +88,10 @@ export function formatItemSizes(sizes: SizeQuantity[] | undefined) {
 }
 
 export function buildPlacedOrderWhatsAppLink(order: PlacedOrder) {
-  const itemLines = order.items.flatMap((item) => {
+  const itemLines = order.items.map((item) => {
     const sizes = formatItemSizes(item.sizes);
-    const lines = [
-      `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}`,
-    ];
-    if (item.colors?.length) lines.push(`  Colours: ${item.colors.join(", ")}`);
-    return lines;
+    const free = placedItemFreePieces(order, item);
+    return `- ${formatItemTitle(item)}: ${item.quantity} pcs${sizes ? ` (${sizes})` : ""} = ${formatAmount(item.lineTotalLkr)}${free > 0 ? ` + ${freePieceLabel(free)}` : ""}`;
   });
 
   const message = [
@@ -91,6 +100,7 @@ export function buildPlacedOrderWhatsAppLink(order: PlacedOrder) {
     ...itemLines,
     "",
     `Product total: ${formatAmount(order.productTotalLkr)}`,
+    ...(order.weekOffer ? [freeDeliveryLine] : []),
     `Name: ${order.customerName}`,
   ].join("\n");
 

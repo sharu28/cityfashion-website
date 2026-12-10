@@ -35,7 +35,15 @@ export default async function AdminOrdersPage() {
             <p className="text-[0.68rem] font-black uppercase tracking-[0.2em] text-[var(--text-soft)]">Private dashboard</p>
             <h1 className="catalog-heading mt-2 text-5xl font-black leading-none text-[var(--text-strong)] sm:text-7xl">Website orders</h1>
           </div>
-          <AdminSignOutButton />
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/admin/funnel"
+              className="inline-flex min-h-11 items-center justify-center border border-[var(--line)] px-4 text-sm font-black text-[var(--text-strong)]"
+            >
+              Funnel
+            </Link>
+            <AdminSignOutButton />
+          </div>
         </div>
 
         {orders.length === 0 ? (

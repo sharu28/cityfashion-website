@@ -349,7 +349,8 @@ const main = async () => {
   const publishedSlugs = new Set(products.map((product) => product.slug));
   const staleProductDirectories = fs
     .readdirSync(publicRoot, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !publishedSlugs.has(entry.name));
+    // The clearance photo collection has its own importer and is not a SKU directory.
+    .filter((entry) => entry.isDirectory() && entry.name !== "clearance-tv" && !publishedSlugs.has(entry.name));
 
   for (const directory of staleProductDirectories) {
     fs.rmSync(path.join(publicRoot, directory.name), { recursive: true, force: true });

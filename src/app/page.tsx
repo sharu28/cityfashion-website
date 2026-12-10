@@ -5,9 +5,20 @@ import { CategoryTabs } from "@/components/category-tabs";
 import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductBrowser } from "@/components/product-browser";
 import { ProductGrid } from "@/components/product-grid";
+import { DealClaims, DealCountdown } from "@/components/offer-bits";
+import { ProductRail } from "@/components/product-rail";
 import { ProductTile } from "@/components/product-tile";
 import { SectionTitle } from "@/components/section-title";
-import { allProducts, buildWhatsAppLink, featuredProducts, newArrivals, retailerDeals } from "@/lib/catalog";
+import {
+  allProducts,
+  buildWhatsAppLink,
+  featuredProducts,
+  formatLkr,
+  isDealProduct,
+  newStylesOnly,
+  retailerDeals,
+} from "@/lib/catalog";
+import { bundleDealFor, maxDealPercentOff, maxDealSaving } from "@/lib/offer";
 import { catalogShareDescription, catalogShareTitle, shareMetadata } from "@/lib/share-metadata";
 import { company, formattedWhatsAppNumber, getAbsoluteUrl, phoneNumber, siteDescription, whatsappUrl } from "@/lib/site";
 
@@ -48,11 +59,13 @@ const orderingSteps = [
 ];
 
 export default function Home() {
-  // newArrivals is already ordered with the spotlight launches first (see catalog.ts).
-  const arrivals = (newArrivals.length > 0 ? newArrivals : featuredProducts).slice(0, 8);
+  // Shipment 2 styles only, spotlight launches first (see catalog.ts). Deals are never shown here:
+  // they have their own band, so no style appears twice.
+  const freshStyles = newStylesOnly.length > 0 ? newStylesOnly : featuredProducts.filter((product) => !isDealProduct(product));
+  const arrivals = freshStyles;
   // The newest styles with a photo take turns in the hero.
-  const heroSlides: HeroSlide[] = [...arrivals, ...featuredProducts]
-    .filter((product, index, list) => product.coverImage && list.findIndex((p) => p.slug === product.slug) === index)
+  const heroSlides: HeroSlide[] = freshStyles
+    .filter((product) => product.coverImage)
     .slice(0, 5)
     .map((product) => ({
       slug: product.slug,
@@ -60,6 +73,9 @@ export default function Home() {
       image: product.coverImage as string,
       price: product.startingPrice,
     }));
+  const maxSavingLkr = maxDealSaving(retailerDeals);
+  // The band leads with its strongest true claims. Each one shows only while a deal style really has it.
+  const bandBundleDeal = retailerDeals.map((product) => bundleDealFor(product.id)).find(Boolean) ?? null;
 
   return (
     <main>
@@ -71,63 +87,105 @@ export default function Home() {
 
       <CategoryTabs className="mt-6" />
 
-      <section id="new-arrivals" aria-labelledby="new-arrivals-title" className="mt-10 scroll-mt-16">
-        <SectionTitle id="new-arrivals-title" title="New arrivals" seeAllHref="#all-styles" />
-        <ProductGrid
-          products={arrivals}
-          className="mt-4 [&>*:nth-child(n+5)]:hidden lg:[&>*:nth-child(n+5)]:block"
-        />
-      </section>
-
       {retailerDeals.length > 0 ? (
         <section
           id="retailer-deals"
           aria-labelledby="retailer-deals-title"
-          className="mt-14 scroll-mt-16 bg-[var(--ink)] py-8 text-white"
+          className="mt-8 scroll-mt-14 border-t-4 border-[var(--deal)] bg-[var(--deal-soft)] pb-10 pt-9 sm:pb-14 sm:pt-12"
         >
-          <SectionTitle
-            id="retailer-deals-title"
-            title="Deals for shops"
-            body="Special wholesale prices on these styles."
-            invert
-            action={
-              <a
-                href={buildWhatsAppLink()}
-                target="_blank"
-                rel="noreferrer"
-                className="shrink-0 text-xs underline underline-offset-4"
+          <div className="flex flex-col px-4 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:px-10">
+            <div className="min-w-0">
+              <h2
+                id="retailer-deals-title"
+                className="text-[2.5rem] font-bold leading-[0.92] tracking-[-0.04em] text-[var(--deal)] sm:text-[3.75rem] lg:text-[4.5rem]"
               >
-                Ask on WhatsApp
-              </a>
-            }
-          />
-          <ul className="no-scrollbar mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:px-10">
-            {retailerDeals.map((product) => (
-              <li key={product.slug} className="w-[46vw] shrink-0 snap-start sm:w-[30vw] lg:w-[22vw]">
-                <ProductTile product={product} invert imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw" />
-              </li>
-            ))}
-          </ul>
+                Deals for shops
+              </h2>
+              <p className="mt-3 text-base leading-6 sm:text-lg">
+                {maxSavingLkr > 0 ? (
+                  <>
+                    Save up to <strong className="font-bold">{formatLkr(maxSavingLkr)}</strong> a piece on these styles.
+                  </>
+                ) : (
+                  "Special wholesale prices on these styles."
+                )}
+              </p>
+              <DealClaims bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
+            </div>
+            <DealCountdown />
+          </div>
+
+          <div className="mt-7 sm:mt-9">
+            <ProductRail label="Deal styles" tone="deal" listClassName="reveal-stagger">
+              {retailerDeals.map((product) => (
+                <ProductTile
+                  key={product.slug}
+                  product={product}
+                  swipePhotos={false}
+                  imageSizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 22vw"
+                />
+              ))}
+            </ProductRail>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 px-4 sm:flex-row sm:px-6 lg:px-10">
+            <Link
+              href="/clearance"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--deal)] px-7 text-sm font-semibold text-white hover:bg-[var(--deal-deep)]"
+            >
+              See all clearance
+            </Link>
+            <a
+              href={buildWhatsAppLink()}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--ink)]/25 bg-white px-7 text-sm font-semibold hover:border-[var(--ink)]"
+            >
+              Ask on WhatsApp
+            </a>
+          </div>
         </section>
       ) : null}
 
-      <section id="all-styles" aria-labelledby="all-styles-title" className="mt-14 scroll-mt-16">
-        <SectionTitle id="all-styles-title" title="All styles" />
-        <div className="mt-4">
+      <section id="new-arrivals" aria-labelledby="new-arrivals-title" className="scroll-mt-16 pb-14 pt-12 sm:pb-20 sm:pt-16">
+        <SectionTitle
+          id="new-arrivals-title"
+          title="New arrivals"
+          body="The newest styles in the shop. Order from 6 pieces."
+        />
+        <ProductGrid products={arrivals} className="mt-7 sm:mt-9" />
+      </section>
+
+      <section
+        id="all-styles"
+        aria-labelledby="all-styles-title"
+        className="scroll-mt-16 border-t border-[var(--line)] bg-[var(--fill)] pb-16 pt-12 sm:pb-20 sm:pt-16"
+      >
+        <SectionTitle
+          id="all-styles-title"
+          title="All styles"
+          body="Search by style code, or pick a category at the top."
+        />
+        <div className="mt-7 sm:mt-9">
           <ProductBrowser products={allProducts} />
         </div>
       </section>
 
-      <section aria-labelledby="how-ordering-works" className="mt-20 bg-[var(--fill)] py-14 sm:py-16">
+      <section aria-labelledby="how-ordering-works" className="border-t border-[var(--line)] bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
-          <h2 id="how-ordering-works" className="label">
+          <h2
+            id="how-ordering-works"
+            className="text-[1.875rem] font-bold leading-[0.95] tracking-[-0.035em] sm:text-[2.75rem] lg:text-[3.25rem]"
+          >
             How ordering works
           </h2>
-          <ol className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-10">
+          <ol className="mt-9 grid gap-8 sm:grid-cols-3 sm:gap-10">
             {orderingSteps.map((step, index) => (
-              <li key={step.title} className="border-t border-[var(--ink)] pt-5">
-                <p className="text-sm text-[var(--text-soft)]">0{index + 1}</p>
-                <p className="mt-3 text-xl font-semibold tracking-[-0.01em]">{step.title}</p>
+              <li key={step.title} className="border-t-2 border-[var(--ink)] pt-5">
+                <p className="text-[2.5rem] font-bold leading-none tabular-nums tracking-[-0.04em] text-[var(--ink)]/15">
+                  {index + 1}
+                </p>
+                <p className="mt-4 text-xl font-semibold tracking-[-0.01em]">{step.title}</p>
                 <p className="mt-2 max-w-xs text-sm leading-6 text-[var(--text-soft)]">{step.body}</p>
               </li>
             ))}
@@ -138,7 +196,7 @@ export default function Home() {
       <section id="visit-us" aria-labelledby="visit-us-title" className="bg-[var(--ink)] py-14 text-white sm:py-16">
         <div className="mx-auto grid max-w-[1440px] gap-8 px-4 sm:px-6 md:grid-cols-[1.3fr_1fr] md:items-end lg:px-10">
           <div>
-            <p className="label text-white/60">Visit or message us</p>
+            <p className="text-sm font-medium text-white/60">Visit or message us</p>
             <h2 id="visit-us-title" className="mt-3 max-w-lg text-3xl font-semibold leading-tight tracking-[-0.02em] sm:text-4xl">
               Come to our shop, or send us a message any time.
             </h2>

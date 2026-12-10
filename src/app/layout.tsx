@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Geist_Mono, Schibsted_Grotesk } from "next/font/google";
 
 import { AttributionTracker } from "@/components/attribution-tracker";
-import { ConsentAwareCloudflareAnalytics, CookieConsent } from "@/components/cookie-consent";
+import { ConsentAwareCloudflareAnalytics, ConsentAwareMetaPixel, CookieConsent } from "@/components/cookie-consent";
+import { FunnelTracker } from "@/components/funnel-tracker";
 import { GoogleAnalytics } from "@/components/google-analytics";
+import { OfferStrip } from "@/components/offer-strip";
 import { OrderCartBar } from "@/components/order-cart-bar";
 import { OrderCartProvider } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
@@ -69,6 +71,8 @@ export default function RootLayout({
         <OrderCartProvider>
           <OrderSizesProvider>
             <AttributionTracker />
+            <FunnelTracker />
+            <OfferStrip />
             <SiteHeader />
             <div id="main-content">{children}</div>
             <SiteFooter />
@@ -78,6 +82,7 @@ export default function RootLayout({
         </OrderCartProvider>
         <CookieConsent />
         <ConsentAwareCloudflareAnalytics />
+        <ConsentAwareMetaPixel />
       </body>
     </html>
   );

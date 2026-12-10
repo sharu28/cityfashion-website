@@ -51,6 +51,17 @@ describe("ProductOrderPanel", () => {
     expect(screen.getByRole("link", { name: /^View order/ })).toHaveAttribute("href", "/order");
   });
 
+  it("says nothing about colours, before or after adding", async () => {
+    const user = userEvent.setup();
+    // Picks saved by the old product page must not show up again.
+    localStorage.setItem("city-fashion-order-colors-v1", JSON.stringify({ "style-1390-printed-long-frock": ["Black"] }));
+    await renderPanel("1390");
+
+    expect(screen.queryByText(/colour/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Add to order/ }));
+    expect(screen.queryByText(/colour/i)).not.toBeInTheDocument();
+  });
+
   it("updates the button when a size is typed", async () => {
     const user = userEvent.setup();
     await renderPanel("1390");

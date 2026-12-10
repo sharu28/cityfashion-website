@@ -4,6 +4,7 @@ import {
   OrderValidationError,
   validatePlaceOrderPayload,
 } from "@/lib/order-domain";
+import { freePiecesFor, isOfferActive } from "@/lib/offer";
 import { orderedSizes, parseSizeRange, type SizeQuantity } from "@/lib/sizes";
 
 export type OrderRepository = {
@@ -13,6 +14,8 @@ export type OrderRepository = {
     idempotencyKey: string;
     identityHash: string;
     productTotalLkr: number;
+    /** Set to 0 for free delivery (dated offer). Left out when staff still have to set the charge. */
+    deliveryChargeLkr?: number;
     items: Array<{
       productId: string;
       productSlug: string;
@@ -21,7 +24,6 @@ export type OrderRepository = {
       quantity: number;
       lineTotalLkr: number;
       sizes?: SizeQuantity[];
-      colors?: string[];
     }>;
   }): Promise<OrderReceipt>;
 };
@@ -30,6 +32,8 @@ export type OrderNotifier = {
   sendNewOrder(order: OrderReceipt & {
     customerName: string;
     whatsappPhone: string;
+    /** Week offer: the buyer was promised free delivery. */
+    freeDelivery?: boolean;
     items: Array<{
       productId: string;
       productTitle: string;
@@ -37,7 +41,8 @@ export type OrderNotifier = {
       quantity: number;
       lineTotalLkr: number;
       sizes?: SizeQuantity[];
-      colors?: string[];
+      /** Week offer: extra pieces to pack free with this style. */
+      freePieces?: number;
     }>;
   }): Promise<void>;
 };
@@ -49,8 +54,6 @@ export type OrderCatalogProduct = {
   unitPriceLkr: number | null;
   /** Catalog size range, e.g. "M - 2XL". Sizes in an order must come from it. */
   sizeRange?: string;
-  /** Catalog colours. Colours in an order must come from it. */
-  colors?: string[];
 };
 
 export class OrderRateLimitError extends Error {
@@ -67,9 +70,13 @@ export async function submitOrder(
     identityHash: string;
     notifier: OrderNotifier;
     repository: OrderRepository;
+    /** The server clock. Only tests pass their own. */
+    now?: () => Date;
   },
 ) {
   const order = validatePlaceOrderPayload(payload);
+  // The server decides if the dated offer applies, so staff can trust what the order says.
+  const weekOffer = isOfferActive((dependencies.now ?? (() => new Date()))());
   const whatsappPhone = normalizeSriLankaMobile(order.whatsappNumber);
   const catalogBySlug = new Map(dependencies.catalog.map((product) => [product.slug, product]));
 
@@ -88,10 +95,6 @@ export async function submitOrder(
       sizes = orderedSizes(item.sizes, catalogSizes);
     }
 
-    if (item.colors && item.colors.some((color) => !(product.colors ?? []).includes(color))) {
-      throw new OrderValidationError("invalid_items");
-    }
-
     const unitPriceLkr = Number(product.unitPriceLkr);
     return {
       productId: product.id,
@@ -101,7 +104,6 @@ export async function submitOrder(
       quantity: item.quantity,
       lineTotalLkr: unitPriceLkr * item.quantity,
       ...(sizes ? { sizes } : {}),
-      ...(item.colors ? { colors: item.colors } : {}),
     };
   });
   const productTotalLkr = items.reduce((total, item) => total + item.lineTotalLkr, 0);
@@ -112,6 +114,7 @@ export async function submitOrder(
     idempotencyKey: order.idempotencyKey,
     identityHash: dependencies.identityHash,
     productTotalLkr,
+    ...(weekOffer ? { deliveryChargeLkr: 0 } : {}),
     items,
   });
 
@@ -121,12 +124,17 @@ export async function submitOrder(
         ...receipt,
         customerName: order.customerName,
         whatsappPhone,
-        items: items.map(({ productSlug: _productSlug, ...item }) => item),
+        ...(weekOffer ? { freeDelivery: true } : {}),
+        // Buy-6-get-6 styles earn free pieces at any time; other styles only while the dated offer is on.
+        items: items.map(({ productSlug: _productSlug, ...item }) => {
+          const free = freePiecesFor(item.productId, item.quantity, weekOffer);
+          return { ...item, ...(free > 0 ? { freePieces: free } : {}) };
+        }),
       });
     } catch (error) {
       console.error("Order email notification failed.", error);
     }
   }
 
-  return receipt;
+  return weekOffer ? { ...receipt, weekOffer: true } : receipt;
 }

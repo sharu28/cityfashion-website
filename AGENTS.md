@@ -186,9 +186,11 @@ npm run dev
 
 ## Deployment Notes
 
-This project runs on a Cloudflare Worker (`cityfashion-website`) built with `@opennextjs/cloudflare`. Pushes to `main` on GitHub deploy through Cloudflare Workers Builds. `npm run deploy` deploys from this PC (needs `npx wrangler login`).
+This project runs on a Cloudflare Worker (`cityfashion-website`) built with `@opennextjs/cloudflare`. Every merge to `main` on GitHub builds and deploys in the cloud through Cloudflare Workers Builds (connected 10 Dec 2026; build `npx opennextjs-cloudflare build`, deploy `npx wrangler deploy`). To publish a change, merge its PR to `main`.
 
 Important:
+
+- Do not run `npm run deploy` or `wrangler deploy` from this PC. A local deploy ships only that folder's branch and overwrites whatever `main` put live; it also fills the nearly full C: drive with build output
 
 - Cloudflare can only deploy files inside the repo
 - Always run `npm run import-products` before pushing

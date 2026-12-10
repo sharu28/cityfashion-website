@@ -75,6 +75,186 @@
       "swatch": "/swatches/style-1390-printed-long-frock/pink.webp"
     }
   },
+  "style-1400-embroidered-viscose-long-top": {
+    "Navy": {
+      "hex": "#272c6a",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/navy.webp"
+    },
+    "Magenta": {
+      "hex": "#b00c4d",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/magenta.webp"
+    },
+    "Peach": {
+      "hex": "#f5ad90",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/peach.webp"
+    },
+    "Slate Blue": {
+      "hex": "#465778",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/slate-blue.webp"
+    },
+    "Chocolate": {
+      "hex": "#381b27",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/chocolate.webp"
+    },
+    "Teal Blue": {
+      "hex": "#054a72",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/teal-blue.webp"
+    },
+    "Black": {
+      "hex": "#17161a",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/black.webp"
+    },
+    "Plum": {
+      "hex": "#551436",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/plum.webp"
+    },
+    "Coral Pink": {
+      "hex": "#fc738c",
+      "swatch": "/swatches/style-1400-embroidered-viscose-long-top/coral-pink.webp"
+    }
+  },
+  "style-3310-sequin-yoke-short-kurti": {
+    "Navy Palm": {
+      "hex": "#4e4b38",
+      "swatch": "/swatches/style-3310-sequin-yoke-short-kurti/navy-palm.webp"
+    }
+  },
+  "style-3305-embroidered-short-kurti": {
+    "Grey Floral": {
+      "hex": "#565149",
+      "swatch": "/swatches/style-3305-embroidered-short-kurti/grey-floral.webp"
+    }
+  },
+  "style-4202-silver-line-flared-pant": {
+    "Purple": {
+      "hex": "#49236d",
+      "swatch": "/swatches/style-4202-silver-line-flared-pant/purple.webp"
+    },
+    "Rust": {
+      "hex": "#67231d",
+      "swatch": "/swatches/style-4202-silver-line-flared-pant/rust.webp"
+    }
+  },
+  "style-116-plain-palazzo-pant": {
+    "Wine": {
+      "hex": "#4e192f",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/wine.webp"
+    },
+    "Turquoise": {
+      "hex": "#03738b",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/turquoise.webp"
+    },
+    "Black": {
+      "hex": "#19181a",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/black.webp"
+    },
+    "White": {
+      "hex": "#cdcbcf",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/white.webp"
+    },
+    "Peacock Blue": {
+      "hex": "#053152",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/peacock-blue.webp"
+    }
+  },
+  "style-4105-gold-print-button-long-top": {
+    "Navy Gold": {
+      "hex": "#555249",
+      "swatch": "/swatches/style-4105-gold-print-button-long-top/navy-gold.webp"
+    },
+    "White Gold": {
+      "hex": "#d4c7b8",
+      "swatch": "/swatches/style-4105-gold-print-button-long-top/white-gold.webp"
+    }
+  },
+  "style-4100-gold-print-pleat-long-frock": {
+    "Navy Gold": {
+      "hex": "#323151",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/navy-gold.webp"
+    },
+    "White Gold": {
+      "hex": "#e4dbd3",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/white-gold.webp"
+    },
+    "Black Gold": {
+      "hex": "#d9c4aa",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/black-gold.webp"
+    }
+  },
+  "style-1820-printed-mix-long-top": {
+    "Aqua Floral": {
+      "hex": "#ebe7eb",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/aqua-floral.webp"
+    },
+    "Red Tie-Dye": {
+      "hex": "#e7d1d5",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/red-tie-dye.webp"
+    },
+    "Orange Floral": {
+      "hex": "#d9d4ce",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/orange-floral.webp"
+    },
+    "Maroon Line Leaf": {
+      "hex": "#772c45",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/maroon-line-leaf.webp"
+    },
+    "Mustard Abstract": {
+      "hex": "#d7d4d7",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/mustard-abstract.webp"
+    },
+    "Peach Line Art": {
+      "hex": "#e8ddd4",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/peach-line-art.webp"
+    },
+    "Pink Floral": {
+      "hex": "#e6e4e8",
+      "swatch": "/swatches/style-1820-printed-mix-long-top/pink-floral.webp"
+    }
+  },
+  "style-250-stripe-long-top": {
+    "Green Mustard": {
+      "hex": "#d0a82b",
+      "swatch": "/swatches/style-250-stripe-long-top/green-mustard.webp"
+    },
+    "Red Mustard": {
+      "hex": "#ecb013",
+      "swatch": "/swatches/style-250-stripe-long-top/red-mustard.webp"
+    },
+    "Turquoise Black": {
+      "hex": "#f2c5b9",
+      "swatch": "/swatches/style-250-stripe-long-top/turquoise-black.webp"
+    },
+    "Magenta Black": {
+      "hex": "#2d2630",
+      "swatch": "/swatches/style-250-stripe-long-top/magenta-black.webp"
+    },
+    "Turquoise Mustard": {
+      "hex": "#ebba29",
+      "swatch": "/swatches/style-250-stripe-long-top/turquoise-mustard.webp"
+    },
+    "Plum Mustard": {
+      "hex": "#f3c3b0",
+      "swatch": "/swatches/style-250-stripe-long-top/plum-mustard.webp"
+    }
+  },
+  "style-999-embossed-velvet-long-frock": {
+    "Ruby Red": {
+      "hex": "#8f082d",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/ruby-red.webp"
+    },
+    "Black": {
+      "hex": "#0e0f13",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/black.webp"
+    },
+    "Chocolate Brown": {
+      "hex": "#301816",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/chocolate-brown.webp"
+    },
+    "Purple": {
+      "hex": "#350534",
+      "swatch": "/swatches/style-999-embossed-velvet-long-frock/purple.webp"
+    }
+  },
   "style-1490-printed-long-frock": {
     "Coral Circles": {
       "hex": "#55594d",
@@ -527,6 +707,106 @@
       "swatch": "/swatches/style-3503-paisley-long-top/blue-paisley.webp"
     }
   },
+  "style-3504-sequin-yoke-printed-long-frock": {
+    "Lilac": {
+      "hex": "#896f96",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/lilac.webp"
+    },
+    "Brown": {
+      "hex": "#886956",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/brown.webp"
+    },
+    "Mint": {
+      "hex": "#94b5a7",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/mint.webp"
+    },
+    "Navy": {
+      "hex": "#2a3351",
+      "swatch": "/swatches/style-3504-sequin-yoke-printed-long-frock/navy.webp"
+    }
+  },
+  "style-3505-printed-yoke-long-frock": {
+    "Green": {
+      "hex": "#31928a",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/green.webp"
+    },
+    "Black": {
+      "hex": "#6e6e73",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/black.webp"
+    },
+    "Rose Pink": {
+      "hex": "#d6d2d3",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/rose-pink.webp"
+    },
+    "Olive": {
+      "hex": "#b1aa91",
+      "swatch": "/swatches/style-3505-printed-yoke-long-frock/olive.webp"
+    }
+  },
+  "style-3507-geometric-print-long-frock": {
+    "Plum": {
+      "hex": "#ac5271",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/plum.webp"
+    },
+    "Olive": {
+      "hex": "#6e7036",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/olive.webp"
+    },
+    "Grey": {
+      "hex": "#4b596a",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/grey.webp"
+    }
+  },
+  "style-3144-sequin-mirror-long-frock": {
+    "Mustard Orange": {
+      "hex": "#b16a10",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/mustard-orange.webp"
+    },
+    "Olive Green": {
+      "hex": "#736c10",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/olive-green.webp"
+    },
+    "Teal": {
+      "hex": "#095250",
+      "swatch": "/swatches/style-3144-sequin-mirror-long-frock/teal.webp"
+    }
+  },
+  "style-3129-mirror-floral-long-frock": {
+    "Olive Tropical": {
+      "hex": "#504c11",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/olive-tropical.webp"
+    },
+    "Magenta": {
+      "hex": "#ad0734",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/magenta.webp"
+    },
+    "Orange": {
+      "hex": "#927251",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/orange.webp"
+    },
+    "Chocolate": {
+      "hex": "#362827",
+      "swatch": "/swatches/style-3129-mirror-floral-long-frock/chocolate.webp"
+    }
+  },
+  "style-3124-bandhani-mirror-long-frock": {
+    "Bottle Green": {
+      "hex": "#355046",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/bottle-green.webp"
+    },
+    "Maroon Red": {
+      "hex": "#912934",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/maroon-red.webp"
+    },
+    "Black": {
+      "hex": "#13110f",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/black.webp"
+    },
+    "Bottle Green Red Embroidery": {
+      "hex": "#2f4e32",
+      "swatch": "/swatches/style-3124-bandhani-mirror-long-frock/bottle-green-red-embroidery.webp"
+    }
+  },
   "style-3515-embroidered-yoke-long-frock": {
     "Red Rose": {
       "hex": "#910e28",
@@ -653,6 +933,112 @@
     "Mustard Floral": {
       "hex": "#8e570a",
       "swatch": "/swatches/style-3516-bell-sleeve-long-frock/mustard-floral.webp"
+    }
+  },
+  "style-3509-painted-bloom-long-frock": {
+    "Cream Bottle Green": {
+      "hex": "#d1cfc9",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-bottle-green.webp"
+    },
+    "Cream Red": {
+      "hex": "#e3d9d1",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-red.webp"
+    },
+    "Cream Multi": {
+      "hex": "#d3d2cf",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-multi.webp"
+    },
+    "Cream Wine": {
+      "hex": "#d9d0c6",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/cream-wine.webp"
+    },
+    "Maroon Pod": {
+      "hex": "#67173a",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/maroon-pod.webp"
+    },
+    "Navy Pod": {
+      "hex": "#adb1ae",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/navy-pod.webp"
+    },
+    "Black Pod": {
+      "hex": "#242730",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/black-pod.webp"
+    },
+    "Red Pod": {
+      "hex": "#c9103b",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/red-pod.webp"
+    },
+    "Black Damask": {
+      "hex": "#d9dce5",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/black-damask.webp"
+    },
+    "Brown Damask": {
+      "hex": "#52291b",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/brown-damask.webp"
+    },
+    "Red Damask": {
+      "hex": "#731416",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/red-damask.webp"
+    },
+    "Green Damask": {
+      "hex": "#dce4ec",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/green-damask.webp"
+    },
+    "Mustard Ikat": {
+      "hex": "#af722f",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/mustard-ikat.webp"
+    },
+    "Rust Ikat": {
+      "hex": "#ad4c30",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/rust-ikat.webp"
+    },
+    "Navy Ikat": {
+      "hex": "#2c324e",
+      "swatch": "/swatches/style-3509-painted-bloom-long-frock/navy-ikat.webp"
+    }
+  },
+  "style-3514-gold-embroidered-long-frock": {
+    "Beige Gold": {
+      "hex": "#baa590",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/beige-gold.webp"
+    },
+    "Rani Pink": {
+      "hex": "#d21352",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/rani-pink.webp"
+    },
+    "Magenta": {
+      "hex": "#931946",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/magenta.webp"
+    },
+    "Red": {
+      "hex": "#b01233",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/red.webp"
+    },
+    "Mint": {
+      "hex": "#a8baa9",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/mint.webp"
+    },
+    "Coral": {
+      "hex": "#75884f",
+      "swatch": "/swatches/style-3514-gold-embroidered-long-frock/coral.webp"
+    }
+  },
+  "style-3512-embroidered-yoke-long-frock": {
+    "Coral Pink": {
+      "hex": "#e65b72",
+      "swatch": "/swatches/style-3512-embroidered-yoke-long-frock/coral-pink.webp"
+    },
+    "Magenta": {
+      "hex": "#ae1952",
+      "swatch": "/swatches/style-3512-embroidered-yoke-long-frock/magenta.webp"
+    },
+    "Mint": {
+      "hex": "#749453",
+      "swatch": "/swatches/style-3512-embroidered-yoke-long-frock/mint.webp"
+    },
+    "Leaf Green": {
+      "hex": "#517625",
+      "swatch": "/swatches/style-3512-embroidered-yoke-long-frock/leaf-green.webp"
     }
   },
   "style-3517-premium-long-frock": {
@@ -793,6 +1179,118 @@
     "Magenta Daisy": {
       "hex": "#a71c65",
       "swatch": "/swatches/style-3520-premium-collar-coord-set/magenta-daisy.webp"
+    },
+    "Mustard Butterfly": {
+      "hex": "#ce8a07",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/mustard-butterfly.webp"
+    },
+    "Rust Butterfly": {
+      "hex": "#8b3526",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/rust-butterfly.webp"
+    },
+    "Red Butterfly": {
+      "hex": "#e8ae89",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-butterfly.webp"
+    },
+    "Wine Shadow Leaf": {
+      "hex": "#4d2436",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/wine-shadow-leaf.webp"
+    },
+    "Sage Shadow Leaf": {
+      "hex": "#4c554b",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/sage-shadow-leaf.webp"
+    },
+    "Navy Shadow Leaf": {
+      "hex": "#2d324e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/navy-shadow-leaf.webp"
+    },
+    "Red Dot Triangle": {
+      "hex": "#871d1c",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-dot-triangle.webp"
+    },
+    "Black Dot Triangle": {
+      "hex": "#17181b",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-dot-triangle.webp"
+    },
+    "Plum Dot Triangle": {
+      "hex": "#381b25",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-dot-triangle.webp"
+    },
+    "Teal Dot Triangle": {
+      "hex": "#192e39",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-dot-triangle.webp"
+    },
+    "Teal Rose Floral": {
+      "hex": "#cab5ad",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-rose-floral.webp"
+    },
+    "Pink Rose Floral": {
+      "hex": "#d31351",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/pink-rose-floral.webp"
+    },
+    "Plum Rose Floral": {
+      "hex": "#4e2b32",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-rose-floral.webp"
+    },
+    "Black Rose Floral": {
+      "hex": "#776553",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-rose-floral.webp"
+    },
+    "Red Oval": {
+      "hex": "#8f1116",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/red-oval.webp"
+    },
+    "Navy Oval": {
+      "hex": "#252944",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/navy-oval.webp"
+    },
+    "Plum Oval": {
+      "hex": "#642b35",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/plum-oval.webp"
+    },
+    "Cobalt Oval": {
+      "hex": "#094676",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/cobalt-oval.webp"
+    },
+    "Taupe Painted Floral": {
+      "hex": "#98856e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/taupe-painted-floral.webp"
+    },
+    "Lime Painted Floral": {
+      "hex": "#c5b8b0",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/lime-painted-floral.webp"
+    },
+    "Teal Painted Floral": {
+      "hex": "#2c666d",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/teal-painted-floral.webp"
+    },
+    "Pink Painted Floral": {
+      "hex": "#d34b75",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/pink-painted-floral.webp"
+    },
+    "Black Ikat": {
+      "hex": "#2e2c2e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-ikat.webp"
+    },
+    "White Ikat": {
+      "hex": "#d6cecc",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/white-ikat.webp"
+    },
+    "Olive Medallion": {
+      "hex": "#5a470e",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/olive-medallion.webp"
+    },
+    "Maroon Medallion": {
+      "hex": "#471922",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/maroon-medallion.webp"
+    },
+    "Bottle Green Medallion": {
+      "hex": "#132d34",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/bottle-green-medallion.webp"
+    },
+    "Black Medallion": {
+      "hex": "#292627",
+      "swatch": "/swatches/style-3520-premium-collar-coord-set/black-medallion.webp"
     }
   },
   "style-3519-printed-collar-coord-set": {
@@ -851,6 +1349,34 @@
     "Maroon Net Daisy": {
       "hex": "#701b2c",
       "swatch": "/swatches/style-3519-printed-collar-coord-set/maroon-net-daisy.webp"
+    },
+    "Red Feather": {
+      "hex": "#cbcbcc",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/red-feather.webp"
+    },
+    "Magenta Feather": {
+      "hex": "#b23b87",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/magenta-feather.webp"
+    },
+    "Teal Feather": {
+      "hex": "#025a6f",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/teal-feather.webp"
+    },
+    "Lime Feather": {
+      "hex": "#d3ab90",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/lime-feather.webp"
+    },
+    "Bottle Green Leaf": {
+      "hex": "#252f34",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/bottle-green-leaf.webp"
+    },
+    "Navy Leaf": {
+      "hex": "#1a284b",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/navy-leaf.webp"
+    },
+    "Blush Leaf": {
+      "hex": "#cab3af",
+      "swatch": "/swatches/style-3519-printed-collar-coord-set/blush-leaf.webp"
     }
   },
   "style-3518-border-print-coord-set": {
@@ -919,6 +1445,52 @@
     "Pink Leaf": {
       "hex": "#d2094a",
       "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/pink-leaf.webp"
+    },
+    "Black Block Motif": {
+      "hex": "#6a8a37",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/black-block-motif.webp"
+    },
+    "Maroon Block Motif": {
+      "hex": "#381c25",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/maroon-block-motif.webp"
+    },
+    "Navy Block Motif": {
+      "hex": "#24293c",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/navy-block-motif.webp"
+    },
+    "Red Block Motif": {
+      "hex": "#72944d",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/red-block-motif.webp"
+    },
+    "Navy Paisley Mirror": {
+      "hex": "#112d45",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/navy-paisley-mirror.webp"
+    },
+    "Magenta Paisley Mirror": {
+      "hex": "#541933",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/magenta-paisley-mirror.webp"
+    },
+    "Orange Paisley Mirror": {
+      "hex": "#cf9573",
+      "swatch": "/swatches/style-3511-sleeveless-printed-coord-set/orange-paisley-mirror.webp"
+    }
+  },
+  "style-3506-mirror-cross-coord-set": {
+    "Rani Pink": {
+      "hex": "#c6083b",
+      "swatch": "/swatches/style-3506-mirror-cross-coord-set/rani-pink.webp"
+    },
+    "Mustard Lime": {
+      "hex": "#ccad10",
+      "swatch": "/swatches/style-3506-mirror-cross-coord-set/mustard-lime.webp"
+    },
+    "Red": {
+      "hex": "#cf0d18",
+      "swatch": "/swatches/style-3506-mirror-cross-coord-set/red.webp"
+    },
+    "Teal": {
+      "hex": "#046d76",
+      "swatch": "/swatches/style-3506-mirror-cross-coord-set/teal.webp"
     }
   },
   "style-3513-embroidered-neck-coord-set": {

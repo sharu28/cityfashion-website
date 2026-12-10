@@ -1,4 +1,5 @@
 import products from "../../data/generated/products.generated.json";
+import { compareDeals } from "@/lib/offer";
 import { company, whatsappUrl } from "@/lib/site";
 
 export const categories = [
@@ -145,6 +146,22 @@ export const featuredProducts = [...allProducts].sort((a, b) => badgeScore(b) - 
 
 // Newest launches first: shown at the top of New arrivals and of their category.
 export const spotlightSlugs = [
+  "style-3507-geometric-print-long-frock",
+  "style-3310-sequin-yoke-short-kurti",
+  "style-3305-embroidered-short-kurti",
+  "style-4202-silver-line-flared-pant",
+  "style-116-plain-palazzo-pant",
+  "style-4105-gold-print-button-long-top",
+  "style-4100-gold-print-pleat-long-frock",
+  "style-1820-printed-mix-long-top",
+  "style-250-stripe-long-top",
+  "style-999-embossed-velvet-long-frock",
+  "style-3505-printed-yoke-long-frock",
+  "style-3504-sequin-yoke-printed-long-frock",
+  "style-3514-gold-embroidered-long-frock",
+  "style-3512-embroidered-yoke-long-frock",
+  "style-3509-painted-bloom-long-frock",
+  "style-3506-mirror-cross-coord-set",
   "style-3513-embroidered-neck-coord-set",
   "style-3511-sleeveless-printed-coord-set",
   "style-3518-border-print-coord-set",
@@ -168,13 +185,27 @@ const spotlightRank = (product: CatalogProductView) => {
 
 const bySpotlight = (a: CatalogProductView, b: CatalogProductView) => spotlightRank(a) - spotlightRank(b);
 
+/**
+ * Indian imports shipment 2: designs D3500-D3520 (Desktop\Indian-Imports-Final-Sheet4.xlsx, Sheet4).
+ * New arrivals shows only these styles, never deals or older batches.
+ */
+const isShipment2 = (product: Pick<CatalogProduct, "id">) => {
+  const design = Number(product.id);
+  return design >= 3500 && design <= 3520;
+};
+
 export const newArrivals = allProducts
-  .filter((product) => ["new", "new-and-deal"].includes(product.merchandisingLane))
+  .filter((product) => isShipment2(product) && product.merchandisingLane !== "deal")
   .sort(bySpotlight);
 
-export const retailerDeals = allProducts.filter((product) =>
-  ["deal", "new-and-deal"].includes(product.merchandisingLane),
-);
+export const isDealProduct = (product: Pick<CatalogProduct, "merchandisingLane">) =>
+  product.merchandisingLane === "deal" || product.merchandisingLane === "new-and-deal";
+
+/** New styles that are not deals. The home page hero and New arrivals grid show these; deals have their own band. */
+export const newStylesOnly = newArrivals.filter((product) => product.merchandisingLane === "new");
+
+/** Deals band order: buy-6-get-6 styles first, then the biggest saving a piece, then plain deals. */
+export const retailerDeals = allProducts.filter(isDealProduct).sort(compareDeals);
 
 export const productsByCategory = (slug: string) =>
   allProducts.filter((product) => product.category === slug).sort(bySpotlight);
@@ -188,10 +219,9 @@ export const getProduct = (slug: string) => allProducts.find((product) => produc
 export const getRelatedProducts = (product: CatalogProductView, limit = 4) =>
   allProducts.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, limit);
 
-export const buildWhatsAppLink = (product?: CatalogProductView | CatalogProduct, colors: string[] = []) => {
-  const colorLine = colors.length ? ` Colours: ${colors.join(", ")}.` : "";
+export const buildWhatsAppLink = (product?: CatalogProductView | CatalogProduct) => {
   const message = product
-    ? `Hello City Fashion, I want ${product.title} (${product.id}).${colorLine} Please send price, colors, and order details.`
+    ? `Hello City Fashion, I want ${product.title} (${product.id}). Please send price, colors, and order details.`
     : "Hello City Fashion, please send your latest wholesale styles and prices.";
 
   return `${whatsappUrl}?text=${encodeURIComponent(message)}`;

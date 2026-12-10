@@ -17,9 +17,12 @@ export function SiteHeader() {
           {company.name}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.1em] lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 text-xs font-medium uppercase tracking-[0.1em] xl:flex">
           <Link href="/#new-arrivals" className="hover:underline hover:underline-offset-4">
             New arrivals
+          </Link>
+          <Link href="/clearance" className="font-bold hover:underline hover:underline-offset-4">
+            Clearance
           </Link>
           {populatedCategories.map((category) => (
             <Link key={category.slug} href={`/category/${category.slug}`} className="hover:underline hover:underline-offset-4">
