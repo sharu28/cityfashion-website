@@ -2792,5 +2792,171 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "yes",
     "priceSource": "override"
+  },
+  "4100": {
+    "slug": "style-4100-gold-print-pleat-long-frock",
+    "title": "Style 4100 Gold Print Pleat Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,650",
+    "unitPriceLkr": 1650,
+    "moq": "6 pcs",
+    "description": "Gold foil print long frock with a stand collar, button front, printed waistband and a pleated skirt with a wide gold border. Three-quarter sleeves. 3 colours.",
+    "imageOrder": [
+      "01-d4100-navy-gold.webp",
+      "02-d4100-white-gold.webp",
+      "03-d4100-black-gold.webp",
+      "04-d4100-navy-gold-neckline.webp",
+      "05-d4100-navy-gold-print-sleeve.webp",
+      "06-d4100-navy-gold-back.webp"
+    ],
+    "colors": [
+      "Navy Gold",
+      "White Gold",
+      "Black Gold"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, MOQ 6.",
+    "odooDesignKey": "D4100",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "4105": {
+    "slug": "style-4105-gold-print-button-long-top",
+    "title": "Style 4105 Gold Print Button Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "description": "Deal price. Gold band print long top with a round notch neck and button front. Three-quarter sleeves. 2 colours.",
+    "imageOrder": [
+      "01-d4105-navy-gold.webp",
+      "02-d4105-white-gold.webp",
+      "03-d4105-navy-gold-neckline.webp",
+      "04-d4105-navy-gold-print-sleeve.webp",
+      "05-d4105-navy-gold-back.webp"
+    ],
+    "colors": [
+      "Navy Gold",
+      "White Gold"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D4105",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "116": {
+    "slug": "style-116-plain-palazzo-pant",
+    "title": "Style 116 Plain Palazzo Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 600",
+    "unitPriceLkr": 600,
+    "moq": "6 pcs",
+    "description": "Plain wide-leg palazzo pant with a full elastic waist. 5 colours.",
+    "imageOrder": [
+      "01-d116-wine.webp",
+      "02-d116-turquoise.webp",
+      "03-d116-black.webp",
+      "04-d116-white.webp",
+      "05-d116-peacock-blue.webp",
+      "06-d116-wine-neckline.webp",
+      "07-d116-wine-print-sleeve.webp",
+      "08-d116-wine-back.webp"
+    ],
+    "colors": [
+      "Wine",
+      "Turquoise",
+      "Black",
+      "White",
+      "Peacock Blue"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, MOQ 6.",
+    "odooDesignKey": "D116",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "4202": {
+    "slug": "style-4202-silver-line-flared-pant",
+    "title": "Style 4202 Silver Line Flared Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 950",
+    "unitPriceLkr": 950,
+    "moq": "6 pcs",
+    "description": "Deal price. Flared office pant with a fine silver line, elastic waist and a wide flare from the knee. 2 colours.",
+    "imageOrder": [
+      "01-d4202-purple.webp",
+      "02-d4202-rust.webp",
+      "03-d4202-purple-neckline.webp",
+      "04-d4202-purple-print-sleeve.webp",
+      "05-d4202-purple-back.webp"
+    ],
+    "colors": [
+      "Purple",
+      "Rust"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D4202",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "3305": {
+    "slug": "style-3305-embroidered-short-kurti",
+    "title": "Style 3305 Embroidered Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
+    "moq": "6 pcs",
+    "description": "Short kurti with an embroidered neckline and placket, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "imageOrder": [
+      "01-d3305-grey-floral.webp",
+      "02-d3305-grey-floral-neckline.webp",
+      "03-d3305-grey-floral-print-sleeve.webp",
+      "04-d3305-grey-floral-back.webp"
+    ],
+    "colors": [
+      "Grey Floral"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, assorted prints, MOQ 6.",
+    "odooDesignKey": "D3305",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3310": {
+    "slug": "style-3310-sequin-yoke-short-kurti",
+    "title": "Style 3310 Sequin Yoke Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
+    "moq": "6 pcs",
+    "description": "Short kurti with a sequin and thread embroidered yoke, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "imageOrder": [
+      "01-d3310-navy-palm.webp",
+      "02-d3310-navy-palm-neckline.webp",
+      "03-d3310-navy-palm-print-sleeve.webp",
+      "04-d3310-navy-palm-back.webp"
+    ],
+    "colors": [
+      "Navy Palm"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, assorted prints, MOQ 6.",
+    "odooDesignKey": "D3310",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
