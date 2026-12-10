@@ -115,6 +115,166 @@
     "sourceFolder": "1400"
   },
   {
+    "id": "3310",
+    "slug": "style-3310-sequin-yoke-short-kurti",
+    "title": "Style 3310 Sequin Yoke Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Short kurti with a sequin and thread embroidered yoke, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "colors": [
+      "Navy Palm"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3310-sequin-yoke-short-kurti/01-d3310-navy-palm.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/02-d3310-navy-palm-neckline.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/03-d3310-navy-palm-print-sleeve.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/04-d3310-navy-palm-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3310"
+  },
+  {
+    "id": "3305",
+    "slug": "style-3305-embroidered-short-kurti",
+    "title": "Style 3305 Embroidered Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Short kurti with an embroidered neckline and placket, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "colors": [
+      "Grey Floral"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3305-embroidered-short-kurti/01-d3305-grey-floral.webp",
+      "/products/style-3305-embroidered-short-kurti/02-d3305-grey-floral-neckline.webp",
+      "/products/style-3305-embroidered-short-kurti/03-d3305-grey-floral-print-sleeve.webp",
+      "/products/style-3305-embroidered-short-kurti/04-d3305-grey-floral-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3305"
+  },
+  {
+    "id": "4202",
+    "slug": "style-4202-silver-line-flared-pant",
+    "title": "Style 4202 Silver Line Flared Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 950",
+    "unitPriceLkr": 950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Flared office pant with a fine silver line, elastic waist and a wide flare from the knee. 2 colours.",
+    "colors": [
+      "Purple",
+      "Rust"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-4202-silver-line-flared-pant/01-d4202-purple.webp",
+      "/products/style-4202-silver-line-flared-pant/02-d4202-rust.webp",
+      "/products/style-4202-silver-line-flared-pant/03-d4202-purple-neckline.webp",
+      "/products/style-4202-silver-line-flared-pant/04-d4202-purple-print-sleeve.webp",
+      "/products/style-4202-silver-line-flared-pant/05-d4202-purple-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4202"
+  },
+  {
+    "id": "116",
+    "slug": "style-116-plain-palazzo-pant",
+    "title": "Style 116 Plain Palazzo Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 600",
+    "unitPriceLkr": 600,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Plain wide-leg palazzo pant with a full elastic waist. 5 colours.",
+    "colors": [
+      "Wine",
+      "Turquoise",
+      "Black",
+      "White",
+      "Peacock Blue"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-116-plain-palazzo-pant/01-d116-wine.webp",
+      "/products/style-116-plain-palazzo-pant/02-d116-turquoise.webp",
+      "/products/style-116-plain-palazzo-pant/03-d116-black.webp",
+      "/products/style-116-plain-palazzo-pant/04-d116-white.webp",
+      "/products/style-116-plain-palazzo-pant/05-d116-peacock-blue.webp",
+      "/products/style-116-plain-palazzo-pant/06-d116-wine-neckline.webp",
+      "/products/style-116-plain-palazzo-pant/07-d116-wine-print-sleeve.webp",
+      "/products/style-116-plain-palazzo-pant/08-d116-wine-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "116"
+  },
+  {
+    "id": "4105",
+    "slug": "style-4105-gold-print-button-long-top",
+    "title": "Style 4105 Gold Print Button Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Gold band print long top with a round notch neck and button front. Three-quarter sleeves. 2 colours.",
+    "colors": [
+      "Navy Gold",
+      "White Gold"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-4105-gold-print-button-long-top/01-d4105-navy-gold.webp",
+      "/products/style-4105-gold-print-button-long-top/02-d4105-white-gold.webp",
+      "/products/style-4105-gold-print-button-long-top/03-d4105-navy-gold-neckline.webp",
+      "/products/style-4105-gold-print-button-long-top/04-d4105-navy-gold-print-sleeve.webp",
+      "/products/style-4105-gold-print-button-long-top/05-d4105-navy-gold-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4105"
+  },
+  {
+    "id": "4100",
+    "slug": "style-4100-gold-print-pleat-long-frock",
+    "title": "Style 4100 Gold Print Pleat Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,650",
+    "unitPriceLkr": 1650,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Gold foil print long frock with a stand collar, button front, printed waistband and a pleated skirt with a wide gold border. Three-quarter sleeves. 3 colours.",
+    "colors": [
+      "Navy Gold",
+      "White Gold",
+      "Black Gold"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-4100-gold-print-pleat-long-frock/01-d4100-navy-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/02-d4100-white-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/03-d4100-black-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/04-d4100-navy-gold-neckline.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/05-d4100-navy-gold-print-sleeve.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/06-d4100-navy-gold-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4100"
+  },
+  {
     "id": "1820",
     "slug": "style-1820-printed-mix-long-top",
     "title": "Style 1820 Printed Mix Long Top",

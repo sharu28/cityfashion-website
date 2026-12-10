@@ -146,6 +146,12 @@ export const featuredProducts = [...allProducts].sort((a, b) => badgeScore(b) - 
 
 // Newest launches first: shown at the top of New arrivals and of their category.
 export const spotlightSlugs = [
+  "style-3310-sequin-yoke-short-kurti",
+  "style-3305-embroidered-short-kurti",
+  "style-4202-silver-line-flared-pant",
+  "style-116-plain-palazzo-pant",
+  "style-4105-gold-print-button-long-top",
+  "style-4100-gold-print-pleat-long-frock",
   "style-1820-printed-mix-long-top",
   "style-250-stripe-long-top",
   "style-999-embossed-velvet-long-frock",

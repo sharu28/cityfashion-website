@@ -113,6 +113,74 @@
       "swatch": "/swatches/style-1400-embroidered-viscose-long-top/coral-pink.webp"
     }
   },
+  "style-3310-sequin-yoke-short-kurti": {
+    "Navy Palm": {
+      "hex": "#4e4b38",
+      "swatch": "/swatches/style-3310-sequin-yoke-short-kurti/navy-palm.webp"
+    }
+  },
+  "style-3305-embroidered-short-kurti": {
+    "Grey Floral": {
+      "hex": "#565149",
+      "swatch": "/swatches/style-3305-embroidered-short-kurti/grey-floral.webp"
+    }
+  },
+  "style-4202-silver-line-flared-pant": {
+    "Purple": {
+      "hex": "#49236d",
+      "swatch": "/swatches/style-4202-silver-line-flared-pant/purple.webp"
+    },
+    "Rust": {
+      "hex": "#67231d",
+      "swatch": "/swatches/style-4202-silver-line-flared-pant/rust.webp"
+    }
+  },
+  "style-116-plain-palazzo-pant": {
+    "Wine": {
+      "hex": "#4e192f",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/wine.webp"
+    },
+    "Turquoise": {
+      "hex": "#03738b",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/turquoise.webp"
+    },
+    "Black": {
+      "hex": "#19181a",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/black.webp"
+    },
+    "White": {
+      "hex": "#cdcbcf",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/white.webp"
+    },
+    "Peacock Blue": {
+      "hex": "#053152",
+      "swatch": "/swatches/style-116-plain-palazzo-pant/peacock-blue.webp"
+    }
+  },
+  "style-4105-gold-print-button-long-top": {
+    "Navy Gold": {
+      "hex": "#555249",
+      "swatch": "/swatches/style-4105-gold-print-button-long-top/navy-gold.webp"
+    },
+    "White Gold": {
+      "hex": "#d4c7b8",
+      "swatch": "/swatches/style-4105-gold-print-button-long-top/white-gold.webp"
+    }
+  },
+  "style-4100-gold-print-pleat-long-frock": {
+    "Navy Gold": {
+      "hex": "#323151",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/navy-gold.webp"
+    },
+    "White Gold": {
+      "hex": "#e4dbd3",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/white-gold.webp"
+    },
+    "Black Gold": {
+      "hex": "#d9c4aa",
+      "swatch": "/swatches/style-4100-gold-print-pleat-long-frock/black-gold.webp"
+    }
+  },
   "style-1820-printed-mix-long-top": {
     "Aqua Floral": {
       "hex": "#ebe7eb",
