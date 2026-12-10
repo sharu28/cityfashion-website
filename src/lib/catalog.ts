@@ -178,8 +178,17 @@ const spotlightRank = (product: CatalogProductView) => {
 
 const bySpotlight = (a: CatalogProductView, b: CatalogProductView) => spotlightRank(a) - spotlightRank(b);
 
+/**
+ * Indian imports shipment 2: designs D3500-D3520 (Desktop\Indian-Imports-Final-Sheet4.xlsx, Sheet4).
+ * New arrivals shows only these styles, never deals or older batches.
+ */
+const isShipment2 = (product: Pick<CatalogProduct, "id">) => {
+  const design = Number(product.id);
+  return design >= 3500 && design <= 3520;
+};
+
 export const newArrivals = allProducts
-  .filter((product) => ["new", "new-and-deal"].includes(product.merchandisingLane))
+  .filter((product) => isShipment2(product) && product.merchandisingLane !== "deal")
   .sort(bySpotlight);
 
 export const isDealProduct = (product: Pick<CatalogProduct, "merchandisingLane">) =>

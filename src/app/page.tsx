@@ -59,10 +59,10 @@ const orderingSteps = [
 ];
 
 export default function Home() {
-  // New styles only, spotlight launches first (see catalog.ts). Deals are never shown here:
+  // Shipment 2 styles only, spotlight launches first (see catalog.ts). Deals are never shown here:
   // they have their own band, so no style appears twice.
   const freshStyles = newStylesOnly.length > 0 ? newStylesOnly : featuredProducts.filter((product) => !isDealProduct(product));
-  const arrivals = freshStyles.slice(0, 8);
+  const arrivals = freshStyles;
   // The newest styles with a photo take turns in the hero.
   const heroSlides: HeroSlide[] = freshStyles
     .filter((product) => product.coverImage)
@@ -152,12 +152,8 @@ export default function Home() {
           id="new-arrivals-title"
           title="New arrivals"
           body="The newest styles in the shop. Order from 6 pieces."
-          seeAllHref="#all-styles"
         />
-        <ProductGrid
-          products={arrivals}
-          className="mt-7 sm:mt-9 [&>*:nth-child(n+5)]:hidden lg:[&>*:nth-child(n+5)]:block"
-        />
+        <ProductGrid products={arrivals} className="mt-7 sm:mt-9" />
       </section>
 
       <section
