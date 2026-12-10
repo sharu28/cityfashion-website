@@ -14,7 +14,8 @@
   --danger: #a33a2a;
   /* Deals and the week offer only. The rest of the site stays black and white. */
   --deal: #c8402a; /* warm terracotta. White text on it: 5.0:1 */
-  --deal-soft: #fdf1ea; /* pale warm tint behind deal sections */
+  --deal-deep: #a8331f; /* pressed / hover state of deal buttons */
+  --deal-soft: #fbe9df; /* warm tint behind deal sections, strong enough to read as its own band */
   --deal-on-dark: #ff6b6b; /* text on the black deals band (#111): 6.8:1 */
 
   /* Kept so admin pages that still use the old names keep rendering. */

@@ -42,6 +42,11 @@ type ProductPhotoStripProps = {
   /** Ask the strip to show a photo. `at` changes on every request, so the same photo can be asked for again. */
   requestedIndex?: { index: number; at: number } | null;
   onActiveChange?: (index: number) => void;
+  /**
+   * Let a finger or trackpad swipe move the photos. Off for cards inside a sideways row, so the
+   * same swipe moves the row instead of getting stuck on one card's photos.
+   */
+  swipe?: boolean;
 };
 
 function prefersReducedMotion() {
@@ -66,6 +71,7 @@ export function ProductPhotoStrip({
   persistentArrows = false,
   requestedIndex = null,
   onActiveChange,
+  swipe = true,
 }: ProductPhotoStripProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stripRef = useRef<HTMLDivElement>(null);
@@ -222,8 +228,8 @@ export function ProductPhotoStrip({
           ref={stripRef}
           data-photo-strip
           onScroll={onScroll}
-          style={{ touchAction: "pan-x pan-y" }}
-          className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+          style={swipe ? { touchAction: "pan-x pan-y" } : undefined}
+          className={`no-scrollbar flex h-full snap-x snap-mandatory ${swipe ? "overflow-x-auto overscroll-x-contain" : "overflow-x-hidden"}`}
         >
           {images.map((image, index) => {
             const label = `${title}, photo ${index + 1} of ${count}`;

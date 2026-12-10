@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <ProductPageStateProvider>
-    <main className="pb-10">
+    <main className={relatedProducts.length > 0 ? undefined : "pb-10"}>
       <ProductViewTracker
         category={product.categoryMeta.name}
         merchandisingLane={product.merchandisingLane}
@@ -119,12 +119,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </span>
             ) : null}
           </p>
-          <h1 className="mt-2 text-balance text-2xl font-semibold leading-tight tracking-[-0.01em] sm:text-3xl">{product.title}</h1>
+          <h1 className="mt-2 text-balance text-[1.75rem] font-bold leading-[1.05] tracking-[-0.025em] sm:text-[2.25rem]">{product.title}</h1>
           {saving ? (
             <div className="mt-2">
               <p className="flex flex-wrap items-baseline gap-x-2.5">
                 <span className="sr-only">{"Now "}</span>
-                <span className="text-2xl font-bold text-[var(--deal)]">{formatLkr(saving.nowLkr)}</span>
+                <span className="text-[1.75rem] font-bold tracking-[-0.02em] text-[var(--deal)]">{formatLkr(saving.nowLkr)}</span>
                 <span className="text-sm text-[var(--text-soft)]">/ piece</span>
                 <span className="sr-only">{" Was "}</span>
                 <s className="text-base text-[var(--text-soft)]">{formatLkr(saving.wasLkr)}</s>
@@ -132,7 +132,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <p className="mt-1 text-sm font-semibold text-[var(--deal)]">You save {formatLkr(saving.saveLkr)} a piece</p>
             </div>
           ) : (
-            <p className="mt-2 text-lg font-semibold">
+            <p className="mt-2 text-[1.375rem] font-bold tracking-[-0.015em]">
               {product.startingPrice} <span className="text-sm font-normal text-[var(--text-soft)]">/ piece</span>
             </p>
           )}
@@ -206,9 +206,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </div>
 
       {relatedProducts.length > 0 ? (
-        <section className="mx-auto mt-16 max-w-[1440px] space-y-4">
-          <SectionTitle title={`More from ${product.categoryMeta.name}`} seeAllHref={`/category/${product.categoryMeta.slug}`} />
-          <ProductGrid products={relatedProducts} />
+        <section className="mt-16 border-t border-[var(--line)] bg-[var(--fill)] pb-14 pt-10 sm:pt-14">
+          <div className="mx-auto max-w-[1440px]">
+            <SectionTitle size="md" title={`More from ${product.categoryMeta.name}`} seeAllHref={`/category/${product.categoryMeta.slug}`} />
+            <ProductGrid products={relatedProducts} className="mt-6 sm:mt-8" />
+          </div>
         </section>
       ) : null}
     </main>
