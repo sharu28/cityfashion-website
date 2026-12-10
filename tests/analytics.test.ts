@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const beacon = vi.fn((_url: string, _body: string) => true);
 
 async function loadAnalytics() {
-  // A fresh copy each time: the traffic source is remembered for one page load.
+  // Reload the page module without clearing the tab’s session storage.
   vi.resetModules();
   return import("@/lib/analytics");
 }
@@ -20,12 +20,14 @@ beforeEach(() => {
   beacon.mockClear();
   Object.defineProperty(navigator, "sendBeacon", { configurable: true, writable: true, value: beacon });
   clearSourceCookie();
+  window.sessionStorage.clear();
   window.history.replaceState(null, "", "/");
   delete window.gtag;
 });
 
 afterEach(() => {
   clearSourceCookie();
+  window.sessionStorage.clear();
   window.history.replaceState(null, "", "/");
 });
 
@@ -49,6 +51,25 @@ describe("funnel tracking in the browser", () => {
     trackFunnelEvent("page_view");
 
     expect(sent().source).toBe("whatsappblast");
+  });
+
+  it("keeps the landing campaign through a fresh checkout page load", async () => {
+    document.cookie = "cf_source=meta; Path=/";
+    window.history.replaceState(null, "", "/?utm_source=tdvz&utm_medium=qr");
+    const landing = await loadAnalytics();
+    landing.trackFunnelEvent("page_view");
+
+    window.history.replaceState(null, "", "/products/style-x");
+    landing.trackAnalyticsEvent("add_to_order", { item_id: "1205" });
+
+    window.history.replaceState(null, "", "/order");
+    const checkout = await loadAnalytics();
+    checkout.trackFunnelEvent("begin_checkout");
+    checkout.trackFunnelEvent("order_placed");
+
+    expect(beacon.mock.calls.map((_, index) => sent(index).source)).toEqual([
+      "tdvz", "tdvz", "tdvz", "tdvz",
+    ]);
   });
 
   it("falls back to the channel the attribution tracker saved", async () => {
