@@ -1,4 +1,5 @@
 import products from "../../data/generated/products.generated.json";
+import { compareDeals } from "@/lib/offer";
 import { company, whatsappUrl } from "@/lib/site";
 
 export const categories = [
@@ -146,10 +147,15 @@ export const featuredProducts = [...allProducts].sort((a, b) => badgeScore(b) - 
 // Newest launches first: shown at the top of New arrivals and of their category.
 export const spotlightSlugs = [
   "style-3507-geometric-print-long-frock",
-  "style-1400-embroidered-viscose-long-top",
-  "style-3144-sequin-mirror-long-frock",
-  "style-3129-mirror-floral-long-frock",
-  "style-3124-bandhani-mirror-long-frock",
+  "style-3310-sequin-yoke-short-kurti",
+  "style-3305-embroidered-short-kurti",
+  "style-4202-silver-line-flared-pant",
+  "style-116-plain-palazzo-pant",
+  "style-4105-gold-print-button-long-top",
+  "style-4100-gold-print-pleat-long-frock",
+  "style-1820-printed-mix-long-top",
+  "style-250-stripe-long-top",
+  "style-999-embossed-velvet-long-frock",
   "style-3505-printed-yoke-long-frock",
   "style-3504-sequin-yoke-printed-long-frock",
   "style-3514-gold-embroidered-long-frock",
@@ -179,13 +185,27 @@ const spotlightRank = (product: CatalogProductView) => {
 
 const bySpotlight = (a: CatalogProductView, b: CatalogProductView) => spotlightRank(a) - spotlightRank(b);
 
+/**
+ * Indian imports shipment 2: designs D3500-D3520 (Desktop\Indian-Imports-Final-Sheet4.xlsx, Sheet4).
+ * New arrivals shows only these styles, never deals or older batches.
+ */
+const isShipment2 = (product: Pick<CatalogProduct, "id">) => {
+  const design = Number(product.id);
+  return design >= 3500 && design <= 3520;
+};
+
 export const newArrivals = allProducts
-  .filter((product) => ["new", "new-and-deal"].includes(product.merchandisingLane))
+  .filter((product) => isShipment2(product) && product.merchandisingLane !== "deal")
   .sort(bySpotlight);
 
-export const retailerDeals = allProducts.filter((product) =>
-  ["deal", "new-and-deal"].includes(product.merchandisingLane),
-);
+export const isDealProduct = (product: Pick<CatalogProduct, "merchandisingLane">) =>
+  product.merchandisingLane === "deal" || product.merchandisingLane === "new-and-deal";
+
+/** New styles that are not deals. The home page hero and New arrivals grid show these; deals have their own band. */
+export const newStylesOnly = newArrivals.filter((product) => product.merchandisingLane === "new");
+
+/** Deals band order: buy-6-get-6 styles first, then the biggest saving a piece, then plain deals. */
+export const retailerDeals = allProducts.filter(isDealProduct).sort(compareDeals);
 
 export const productsByCategory = (slug: string) =>
   allProducts.filter((product) => product.category === slug).sort(bySpotlight);

@@ -23,6 +23,8 @@ export type OrderReceipt = {
   productTotalLkr: number;
   createdAt: string;
   duplicate: boolean;
+  /** True when the order was placed during the week offer: free delivery, and 1 free piece per 12 of a style. */
+  weekOffer?: boolean;
 };
 
 export class OrderValidationError extends Error {

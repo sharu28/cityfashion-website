@@ -66,9 +66,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         <span className="text-[var(--ink)]">{category.name}</span>
       </nav>
 
-      <header className="px-4 pt-4 sm:px-6 lg:px-10">
-        <h1 className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">{category.name}</h1>
-        <p className="mt-1 text-sm text-[var(--text-soft)]">
+      <header className="px-4 pt-5 sm:px-6 sm:pt-8 lg:px-10">
+        <h1 className="text-[2.25rem] font-bold leading-[0.95] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[4rem]">
+          {category.name}
+        </h1>
+        <p className="mt-2.5 text-sm text-[var(--text-soft)] sm:text-base">
           {products.length} {products.length === 1 ? "style" : "styles"}
         </p>
       </header>

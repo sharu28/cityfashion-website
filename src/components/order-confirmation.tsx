@@ -8,7 +8,10 @@ import {
   formatItemSizes,
   formatSriLankaMobile,
   type PlacedOrder,
+  placedOrderFreePieces,
+  placedItemFreePieces,
 } from "@/lib/placed-order";
+import { freePieceLabel } from "@/lib/offer";
 
 const steps = ["Order placed", "Staff call you", "Order sent"];
 
@@ -18,6 +21,7 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
     0,
   );
   const firstName = order.customerName.split(/\s+/)[0];
+  const freePieceTotal = placedOrderFreePieces(order);
 
   return (
     <div className="mx-auto max-w-lg px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
@@ -154,6 +158,11 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
                       {sizes}
                     </p>
                   ) : null}
+                  {placedItemFreePieces(order, item) > 0 ? (
+                    <p className="mt-0.5 text-xs font-semibold text-[var(--deal)]">
+                      + {freePieceLabel(placedItemFreePieces(order, item))}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             );
@@ -163,9 +172,19 @@ export function OrderConfirmation({ order }: { order: PlacedOrder }) {
         <div className="mt-5 flex items-baseline justify-between border-t border-[var(--line)] pt-4">
           <div>
             <p className="text-sm font-semibold">Product total</p>
-            <p className="text-xs text-[var(--text-soft)]">
-              Delivery not included
-            </p>
+            {order.weekOffer ? (
+              <p className="text-xs font-semibold text-[var(--deal)]">
+                Free delivery
+                {freePieceTotal > 0 ? ` · ${freePieceLabel(freePieceTotal)}` : ""}
+              </p>
+            ) : (
+              <p className="text-xs text-[var(--text-soft)]">
+                Delivery not included
+                {freePieceTotal > 0 ? (
+                  <span className="font-semibold text-[var(--deal)]">{` · ${freePieceLabel(freePieceTotal)}`}</span>
+                ) : null}
+              </p>
+            )}
           </div>
           <p className="text-2xl font-semibold tracking-[-0.01em]">
             {formatLkr(order.productTotalLkr)}

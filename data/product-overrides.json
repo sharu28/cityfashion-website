@@ -87,8 +87,8 @@
   "1490": {
     "title": "Style 1490 Printed Long Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,700",
-    "unitPriceLkr": 1700,
+    "startingPrice": "Rs. 1,450",
+    "unitPriceLkr": 1450,
     "moq": "6 pcs",
     "description": "Long printed frock with contrast bands and three-quarter sleeves in eight prints for ladies wear retailers.",
     "imageOrder": [
@@ -116,8 +116,8 @@
     "odooDesignKey": "D1490",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override",
     "excludeImages": [
       "1.png",
@@ -226,7 +226,7 @@
     "odooProductId": 439,
     "odooDesignKey": "D1780",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
@@ -352,8 +352,8 @@
   "3017": {
     "title": "Style 3017",
     "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
+    "startingPrice": "Rs. 2,400",
+    "unitPriceLkr": 2400,
     "moq": "6 pcs",
     "description": "Wholesale style for Sri Lanka retailers.",
     "imageOrder": [
@@ -363,12 +363,12 @@
       "3018-row-1-column-2.png"
     ],
     "colors": [],
-    "notes": "Review category, cover image order, and remove collage or duplicate images if needed.",
+    "notes": "Out of stock 10 Dec 2026, hidden from the site. Review category, cover image order, and remove collage or duplicate images if needed.",
     "odooProductId": 189,
     "odooDesignKey": "D3017",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
-    "newArrivalApproval": "yes",
+    "publicationStatus": "draft",
+    "newArrivalApproval": "no",
     "retailerDealApproval": "no",
     "priceSource": "override",
     "excludeImages": [
@@ -409,8 +409,8 @@
   "3042": {
     "title": "Style 3042",
     "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
+    "startingPrice": "Rs. 2,400",
+    "unitPriceLkr": 2400,
     "moq": "6 pcs",
     "description": "Wholesale style for Sri Lanka retailers.",
     "imageOrder": [
@@ -422,12 +422,12 @@
       "row-1-column-3.png"
     ],
     "colors": [],
-    "notes": "Review category, cover image order, and remove collage or duplicate images if needed.",
+    "notes": "Out of stock 10 Dec 2026, hidden from the site. Review category, cover image order, and remove collage or duplicate images if needed.",
     "odooProductId": 216,
     "odooDesignKey": "D3042",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
-    "newArrivalApproval": "yes",
+    "publicationStatus": "draft",
+    "newArrivalApproval": "no",
     "retailerDealApproval": "no",
     "priceSource": "override"
   },
@@ -726,7 +726,7 @@
     "odooProductId": 536,
     "odooDesignKey": "D4080",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override",
@@ -955,7 +955,8 @@
   "4060": {
     "title": "Style 4060 Printed Button Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,600",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Knee-length button-front frock with a band collar and gathered tier in seven prints for ladies wear retailers.",
     "imageOrder": [
@@ -981,14 +982,15 @@
     "odooDesignKey": "D4060",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4000": {
     "title": "Style 4000 Golden Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
     "moq": "6 pcs",
     "description": "Long gold-printed frock with a stand collar, buttons and a decorated yoke in three colors for ladies wear retailers.",
     "imageOrder": [
@@ -1013,7 +1015,8 @@
   "1205": {
     "title": "Style 1205 Printed Long Top",
     "category": "printed-tops",
-    "startingPrice": "Rs. 1,850",
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "description": "Straight-cut long top with a mandarin collar and three-quarter sleeves in ten prints for ladies wear retailers.",
     "imageOrder": [
@@ -1045,14 +1048,15 @@
     "odooDesignKey": "D1205",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "445": {
     "title": "Style 445 Lungi Top Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
     "moq": "6 pcs",
     "description": "Silk top and lungi set with gold embroidery in ten colors for ladies wear retailers.",
     "imageOrder": [
@@ -1084,14 +1088,15 @@
     "odooDesignKey": "D445",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "1630": {
     "title": "Style 1630 Pleated Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,500",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Long pleated frock with a band collar and cream buttons in seven colors for ladies wear retailers.",
     "imageOrder": [
@@ -1117,14 +1122,15 @@
     "odooDesignKey": "D1630",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "2035": {
     "title": "Style 2035 Printed Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,800",
+    "startingPrice": "Rs. 1,550",
+    "unitPriceLkr": 1550,
     "moq": "6 pcs",
     "description": "Calf-length printed frock with a round neck, button placket and pleated waist in four prints for ladies wear retailers.",
     "imageOrder": [
@@ -1144,14 +1150,15 @@
     "odooDesignKey": "D2035",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "266": {
     "title": "Style 266 Striped Lungi Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
     "moq": "6 pcs",
     "description": "Striped raw silk top and lungi set with a chevron V neck in five colors for ladies wear retailers.",
     "imageOrder": [
@@ -1173,14 +1180,15 @@
     "odooDesignKey": "D266",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4015": {
     "title": "Style 4015 Printed Rayon Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
     "moq": "6 pcs",
     "description": "Calf-length rayon frock with a round neck, button placket and tiered skirt in eight prints for ladies wear retailers.",
     "imageOrder": [
@@ -1216,6 +1224,7 @@
     "title": "Style 4090 Embroidered Tunic",
     "category": "embroidered-tops",
     "startingPrice": "Rs. 1,800",
+    "unitPriceLkr": 1800,
     "moq": "6 pcs",
     "description": "Knee-length tiered tunic with a band collar, pearl buttons and gold sleeve embroidery in nine colors for ladies wear retailers.",
     "imageOrder": [
@@ -1253,6 +1262,7 @@
     "title": "Style 3060 Bandhani Print Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,350",
+    "unitPriceLkr": 2350,
     "moq": "6 pcs",
     "description": "Printed frock with a decorated yoke and a gathered skirt in five colors for ladies wear retailers.",
     "imageOrder": [
@@ -1285,7 +1295,8 @@
   "1750": {
     "title": "Style 1750 Printed Shirt and Pant Set",
     "category": "top-and-pant-sets",
-    "startingPrice": "Rs. 2,275",
+    "startingPrice": "Rs. 1,600",
+    "unitPriceLkr": 1600,
     "moq": "6 pcs",
     "description": "Printed long shirt and straight pant set in four prints for ladies wear retailers.",
     "imageOrder": [
@@ -1305,14 +1316,15 @@
     "odooDesignKey": "D1750",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "4070": {
     "title": "Style 4070 Embroidered Ruffle Tunic",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,500",
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "description": "Knee-length button-front tunic with embroidered cuffs and a ruffle hem in seven colors for ladies wear retailers.",
     "imageOrder": [
@@ -1338,14 +1350,15 @@
     "odooDesignKey": "D4070",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "3106": {
     "title": "Style 3106 Belted Printed Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,850",
+    "unitPriceLkr": 2850,
     "moq": "6 pcs",
     "description": "Belted printed frock with a collar and gathered skirt in twelve prints for ladies wear retailers.",
     "imageOrder": [
@@ -1389,6 +1402,7 @@
     "title": "Style 4096 Embroidered Top and Pant Set",
     "category": "top-and-pant-sets",
     "startingPrice": "Rs. 2,500",
+    "unitPriceLkr": 2500,
     "moq": "6 pcs",
     "description": "Embroidered top and wide pant set in four colors for ladies wear retailers.",
     "imageOrder": [
@@ -1416,6 +1430,7 @@
     "title": "Style 2001 Bell Plazo Pant",
     "category": "plaza-pants",
     "startingPrice": "Rs. 900",
+    "unitPriceLkr": 900,
     "moq": "6 pcs",
     "description": "Wide-leg pleated plazo pant with a flared bell shape in eight colors for ladies wear retailers.",
     "imageOrder": [
@@ -1450,7 +1465,8 @@
   "1950": {
     "title": "Style 1950 Embroidered Border Top",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,650",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
     "moq": "6 pcs",
     "description": "Knee-length top with a band collar, pearl buttons and an embroidered hem border in eight colors for ladies wear retailers.",
     "imageOrder": [
@@ -1478,14 +1494,15 @@
     "odooDesignKey": "D1950",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "1540": {
     "title": "Style 1540 Golden Thattu Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,950",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "description": "Ankle-length tiered frock with a band collar, a gold printed yoke and a gathered skirt for ladies wear retailers.",
     "imageOrder": [
@@ -1499,8 +1516,8 @@
     "odooDesignKey": "D1540",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "no",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
     "priceSource": "override"
   },
   "3500": {
@@ -2565,8 +2582,8 @@
     "odooDesignKey": "D3124",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "yes",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3129": {
@@ -2597,8 +2614,8 @@
     "odooDesignKey": "D3129",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
-    "retailerDealApproval": "yes",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3144": {
@@ -2627,7 +2644,7 @@
     "odooDesignKey": "D3144",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
-    "newArrivalApproval": "yes",
+    "newArrivalApproval": "no",
     "retailerDealApproval": "yes",
     "priceSource": "override"
   },
@@ -2669,8 +2686,277 @@
     "odooDesignKey": "D1400",
     "odooSyncMode": "website-only",
     "publicationStatus": "published",
+    "newArrivalApproval": "no",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "999": {
+    "slug": "style-999-embossed-velvet-long-frock",
+    "title": "Style 999 Embossed Velvet Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,200",
+    "unitPriceLkr": 2200,
+    "moq": "6 pcs",
+    "description": "Embossed velvet long frock with a stand collar, three gold flower buttons down the front and a drawstring tie at the waist. Three-quarter sleeves. 4 colours.",
+    "imageOrder": [
+      "01-d999-ruby-red.webp",
+      "02-d999-black.webp",
+      "03-d999-chocolate-brown.webp",
+      "04-d999-purple.webp",
+      "05-d999-ruby-red-neckline.webp",
+      "06-d999-ruby-red-print-sleeve.webp",
+      "07-d999-ruby-red-back.webp"
+    ],
+    "colors": [
+      "Ruby Red",
+      "Black",
+      "Chocolate Brown",
+      "Purple"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122789-122792. Caption 'D999 VV Long Frock / M L XL 2XL'. Red on hanger; black, brown and purple folded. Look W49 #31. Published 10 Dec, MOQ 6.",
+    "odooDesignKey": "D999",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "250": {
+    "slug": "style-250-stripe-long-top",
+    "title": "Style 250 Stripe Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "description": "Deal price. Stripe long top with a stand collar, a horizontal-stripe yoke and dark cuff bands. Three-quarter sleeves. 6 colours.",
+    "imageOrder": [
+      "01-d250-green-mustard.webp",
+      "02-d250-red-mustard.webp",
+      "03-d250-turquoise-black.webp",
+      "04-d250-magenta-black.webp",
+      "05-d250-turquoise-mustard.webp",
+      "06-d250-plum-mustard.webp",
+      "07-d250-green-mustard-neckline.webp",
+      "08-d250-green-mustard-print-sleeve.webp",
+      "09-d250-green-mustard-back.webp"
+    ],
+    "colors": [
+      "Green Mustard",
+      "Red Mustard",
+      "Turquoise Black",
+      "Magenta Black",
+      "Turquoise Mustard",
+      "Plum Mustard"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122803-122804. Green/mustard on hanger; five folded colourways. Look W49 #25. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D250",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "1820": {
+    "slug": "style-1820-printed-mix-long-top",
+    "title": "Style 1820 Printed Mix Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
+    "moq": "6 pcs",
+    "description": "Deal price. Printed long top with a round neck and three-quarter sleeves. 7 prints.",
+    "imageOrder": [
+      "01-d1820-aqua-floral.webp",
+      "02-d1820-red-tie-dye.webp",
+      "03-d1820-orange-floral.webp",
+      "04-d1820-maroon-line-leaf.webp",
+      "05-d1820-mustard-abstract.webp",
+      "06-d1820-peach-line-art.webp",
+      "07-d1820-pink-floral.webp",
+      "08-d1820-aqua-floral-neckline.webp",
+      "09-d1820-aqua-floral-print-sleeve.webp",
+      "10-d1820-aqua-floral-back.webp"
+    ],
+    "colors": [
+      "Aqua Floral",
+      "Red Tie-Dye",
+      "Orange Floral",
+      "Maroon Line Leaf",
+      "Mustard Abstract",
+      "Peach Line Art",
+      "Pink Floral"
+    ],
+    "notes": "Saga WhatsApp 9 Dec 2026, messages 122825-122827. Teal floral on hanger; six more prints folded, tagged D#1820 Mix Top. Look W49 #2. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D1820",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "4100": {
+    "slug": "style-4100-gold-print-pleat-long-frock",
+    "title": "Style 4100 Gold Print Pleat Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,650",
+    "unitPriceLkr": 1650,
+    "moq": "6 pcs",
+    "description": "Gold foil print long frock with a stand collar, button front, printed waistband and a pleated skirt with a wide gold border. Three-quarter sleeves. 3 colours.",
+    "imageOrder": [
+      "01-d4100-navy-gold.webp",
+      "02-d4100-white-gold.webp",
+      "03-d4100-black-gold.webp",
+      "04-d4100-navy-gold-neckline.webp",
+      "05-d4100-navy-gold-print-sleeve.webp",
+      "06-d4100-navy-gold-back.webp"
+    ],
+    "colors": [
+      "Navy Gold",
+      "White Gold",
+      "Black Gold"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, MOQ 6.",
+    "odooDesignKey": "D4100",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "4105": {
+    "slug": "style-4105-gold-print-button-long-top",
+    "title": "Style 4105 Gold Print Button Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "description": "Deal price. Gold band print long top with a round notch neck and button front. Three-quarter sleeves. 2 colours.",
+    "imageOrder": [
+      "01-d4105-navy-gold.webp",
+      "02-d4105-white-gold.webp",
+      "03-d4105-navy-gold-neckline.webp",
+      "04-d4105-navy-gold-print-sleeve.webp",
+      "05-d4105-navy-gold-back.webp"
+    ],
+    "colors": [
+      "Navy Gold",
+      "White Gold"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D4105",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "116": {
+    "slug": "style-116-plain-palazzo-pant",
+    "title": "Style 116 Plain Palazzo Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 600",
+    "unitPriceLkr": 600,
+    "moq": "6 pcs",
+    "description": "Plain wide-leg palazzo pant with a full elastic waist. 5 colours.",
+    "imageOrder": [
+      "01-d116-wine.webp",
+      "02-d116-turquoise.webp",
+      "03-d116-black.webp",
+      "04-d116-white.webp",
+      "05-d116-peacock-blue.webp",
+      "06-d116-wine-neckline.webp",
+      "07-d116-wine-print-sleeve.webp",
+      "08-d116-wine-back.webp"
+    ],
+    "colors": [
+      "Wine",
+      "Turquoise",
+      "Black",
+      "White",
+      "Peacock Blue"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, MOQ 6.",
+    "odooDesignKey": "D116",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "4202": {
+    "slug": "style-4202-silver-line-flared-pant",
+    "title": "Style 4202 Silver Line Flared Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 950",
+    "unitPriceLkr": 950,
+    "moq": "6 pcs",
+    "description": "Deal price. Flared office pant with a fine silver line, elastic waist and a wide flare from the knee. 2 colours.",
+    "imageOrder": [
+      "01-d4202-purple.webp",
+      "02-d4202-rust.webp",
+      "03-d4202-purple-neckline.webp",
+      "04-d4202-purple-print-sleeve.webp",
+      "05-d4202-purple-back.webp"
+    ],
+    "colors": [
+      "Purple",
+      "Rust"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in Deals, MOQ 6.",
+    "odooDesignKey": "D4202",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "yes",
+    "priceSource": "override"
+  },
+  "3305": {
+    "slug": "style-3305-embroidered-short-kurti",
+    "title": "Style 3305 Embroidered Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
+    "moq": "6 pcs",
+    "description": "Short kurti with an embroidered neckline and placket, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "imageOrder": [
+      "01-d3305-grey-floral.webp",
+      "02-d3305-grey-floral-neckline.webp",
+      "03-d3305-grey-floral-print-sleeve.webp",
+      "04-d3305-grey-floral-back.webp"
+    ],
+    "colors": [
+      "Grey Floral"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, assorted prints, MOQ 6.",
+    "odooDesignKey": "D3305",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3310": {
+    "slug": "style-3310-sequin-yoke-short-kurti",
+    "title": "Style 3310 Sequin Yoke Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
+    "moq": "6 pcs",
+    "description": "Short kurti with a sequin and thread embroidered yoke, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "imageOrder": [
+      "01-d3310-navy-palm.webp",
+      "02-d3310-navy-palm-neckline.webp",
+      "03-d3310-navy-palm-print-sleeve.webp",
+      "04-d3310-navy-palm-back.webp"
+    ],
+    "colors": [
+      "Navy Palm"
+    ],
+    "notes": "Saga WhatsApp 10 Dec 2026. Published 10 Dec in New, assorted prints, MOQ 6.",
+    "odooDesignKey": "D3310",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3507": {

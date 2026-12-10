@@ -5,6 +5,7 @@ import {
   normalizeSriLankaMobile,
   OrderValidationError,
 } from "@/lib/order-domain";
+import { bundleDeals } from "@/lib/offer";
 import { submitOrder } from "@/lib/order-service";
 
 const catalog = [
@@ -40,6 +41,9 @@ function receipt(duplicate = false) {
   };
 }
 
+const duringOffer = () => new Date("2026-12-15T10:00:00+05:30");
+const afterOffer = () => new Date("2026-12-21T00:00:01+05:30");
+
 describe("order service", () => {
   it("normalizes common Sri Lanka mobile formats", () => {
     expect(normalizeSriLankaMobile("0742216040")).toBe("+94742216040");
@@ -62,9 +66,11 @@ describe("order service", () => {
       identityHash: "salted-hash",
       notifier,
       repository,
+      now: afterOffer,
     });
 
     expect(result.reference).toBe("CF-1001");
+    expect(result.weekOffer).toBeUndefined();
     expect(repository.create).toHaveBeenCalledWith({
       customerName: "Nimali",
       whatsappPhone: "+94742216040",
@@ -129,6 +135,73 @@ describe("order service", () => {
       ).rejects.toMatchObject({ code: "style_unavailable" });
     },
   );
+
+  it("saves free delivery and tells staff about free pieces during the offer", async () => {
+    const repository = { create: vi.fn().mockResolvedValue(receipt()) };
+    const notifier = { sendNewOrder: vi.fn().mockResolvedValue(undefined) };
+    const twoStyles = [...catalog, { id: "1710", slug: "style-1710", title: "Style 1710", unitPriceLkr: 2000 }];
+
+    const result = await submitOrder(
+      {
+        ...validPayload,
+        items: [
+          { productSlug: "style-1390", quantity: 25 },
+          { productSlug: "style-1710", quantity: 11 },
+        ],
+      },
+      { catalog: twoStyles, identityHash: "salted-hash", notifier, repository, now: duringOffer },
+    );
+
+    expect(result.weekOffer).toBe(true);
+    expect(repository.create.mock.calls[0][0]).toMatchObject({ deliveryChargeLkr: 0, productTotalLkr: 59500 });
+    const email = notifier.sendNewOrder.mock.calls[0][0];
+    expect(email.freeDelivery).toBe(true);
+    expect(email.items[0]).toMatchObject({ productId: "1390", quantity: 25, freePieces: 2 });
+    expect(email.items[1]).toMatchObject({ productId: "1710", quantity: 11 });
+    expect(email.items[1].freePieces).toBeUndefined();
+  });
+
+  it("leaves delivery for staff to set once the offer is over", async () => {
+    const repository = { create: vi.fn().mockResolvedValue(receipt()) };
+    const notifier = { sendNewOrder: vi.fn().mockResolvedValue(undefined) };
+
+    await submitOrder(
+      { ...validPayload, items: [{ productSlug: "style-1390", quantity: 24 }] },
+      { catalog, identityHash: "salted-hash", notifier, repository, now: afterOffer },
+    );
+
+    expect(repository.create.mock.calls[0][0]).not.toHaveProperty("deliveryChargeLkr");
+    const email = notifier.sendNewOrder.mock.calls[0][0];
+    expect(email.freeDelivery).toBeUndefined();
+    expect(email.items[0].freePieces).toBeUndefined();
+  });
+
+  // Reads the style from the bundle map, so the list can change.
+  it.skipIf(Object.keys(bundleDeals).length === 0)("tells staff about buy 6 get 6 free pieces, also after the offer is over", async () => {
+    const bundleId = Object.keys(bundleDeals)[0];
+    const repository = { create: vi.fn().mockResolvedValue(receipt()) };
+    const notifier = { sendNewOrder: vi.fn().mockResolvedValue(undefined) };
+    const withBundle = [...catalog, { id: bundleId, slug: "style-bundle", title: "Old stock style", unitPriceLkr: 1950 }];
+
+    const result = await submitOrder(
+      {
+        ...validPayload,
+        items: [
+          { productSlug: "style-bundle", quantity: 13 },
+          { productSlug: "style-1390", quantity: 12 },
+        ],
+      },
+      { catalog: withBundle, identityHash: "salted-hash", notifier, repository, now: afterOffer },
+    );
+
+    expect(result.weekOffer).toBeUndefined();
+    // Free pieces never change the price: 13 and 12 pieces are charged in full.
+    expect(repository.create.mock.calls[0][0]).toMatchObject({ productTotalLkr: 13 * 1950 + 12 * 1500 });
+    expect(repository.create.mock.calls[0][0]).not.toHaveProperty("deliveryChargeLkr");
+    const email = notifier.sendNewOrder.mock.calls[0][0];
+    expect(email.items[0]).toMatchObject({ productId: bundleId, quantity: 13, freePieces: 12 });
+    expect(email.items[1].freePieces).toBeUndefined();
+  });
 
   it("does not send another email for an idempotent retry", async () => {
     const notifier = { sendNewOrder: vi.fn() };

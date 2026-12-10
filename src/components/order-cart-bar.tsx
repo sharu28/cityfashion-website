@@ -39,7 +39,12 @@ export function OrderCartBar() {
   return (
     <div ref={barRef} className="fixed inset-x-0 bottom-0 z-40 bg-[var(--ink)] text-white pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
-        <p className="py-4 text-xs text-white/70">{summary.itemCount} pcs</p>
+        <p className="py-4 text-xs text-white/70">
+          {/* The key restarts the bump each time the count changes. */}
+          <span key={summary.itemCount} className="cart-bump">
+            {summary.itemCount} pcs
+          </span>
+        </p>
         <Link
           href="/order"
           className="flex min-h-14 items-center gap-2 text-sm font-semibold"

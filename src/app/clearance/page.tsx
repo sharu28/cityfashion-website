@@ -32,14 +32,14 @@ export default function ClearancePage() {
 
       <section aria-label="Clearance photos" className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-3 sm:grid-cols-3 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:px-10">
         {photos.map((photo, index) => {
-          const message = `Hello City Fashion, please send the clearance offer, available colours and sizes for photo ${photo.reference}: ${getAbsoluteUrl(photo.image)}`;
+          const message = `Hello City Fashion, please send the clearance offer, available colours and sizes for ${photo.displayName}: ${getAbsoluteUrl(photo.image)}`;
           const enquiry = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
           return (
             <article key={photo.reference} id={photo.reference.toLowerCase()} className="min-w-0 scroll-mt-20">
-              <a href={photo.image} target="_blank" rel="noreferrer" aria-label={`Open clearance photo ${photo.reference}`} className="block bg-[var(--fill)]">
+              <a href={photo.image} target="_blank" rel="noreferrer" aria-label={`Open ${photo.displayName}`} className="block bg-[var(--fill)]">
                 <Image
                   src={photo.image}
-                  alt={photo.productTitle ?? `City Fashion clearance photo ${photo.reference}`}
+                  alt={photo.displayName}
                   width={photo.width}
                   height={photo.height}
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
@@ -48,7 +48,7 @@ export default function ClearancePage() {
                 />
               </a>
               <div className="px-1 pt-3">
-                <p className="text-sm font-medium">{photo.productTitle ?? `Photo ${photo.reference}`}</p>
+                <p className="text-sm font-medium">{photo.displayName}</p>
                 {photo.productUrl ? <Link href={photo.productUrl} className="mt-1 inline-block text-xs text-[var(--text-soft)] underline underline-offset-4">View style details</Link> : null}
                 <a href={enquiry} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 items-center justify-center border border-[var(--whatsapp)] px-2 text-center text-xs font-semibold text-[var(--whatsapp)] hover:bg-[var(--fill)]">
                   Ask for clearance offer

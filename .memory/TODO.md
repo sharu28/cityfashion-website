@@ -2,6 +2,9 @@
 
 ## Now
 
+- [x] Connected Cloudflare Workers Builds to GitHub `main` (10 Dec 2026). Deploys now happen only by merging to `main`; no more `npm run deploy` from this PC.  
+  owner: user | status: done | context: `AGENTS.md` Deployment Notes
+
 - [ ] Cut over cityfashion.shop to Cloudflare (D1, secrets, DNS, Access, disconnect Vercel).  
   owner: agent + user | status: active | context: `docs/superpowers/plans/2026-11-11-cloudflare-migration.md`
 - [ ] After the nameserver switch: turn on Email Routing for cityfashion.shop and verify the owner's Gmail as a destination address.  

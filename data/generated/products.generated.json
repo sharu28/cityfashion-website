@@ -4,7 +4,8 @@
     "slug": "style-1205-printed-long-top",
     "title": "Style 1205 Printed Long Top",
     "category": "printed-tops",
-    "startingPrice": "Rs. 1,850",
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -21,7 +22,7 @@
       "Blue Batik",
       "Rust Brown Floral"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1205-printed-long-top/01-d1205-red-blue-floral-long-top.webp",
       "/products/style-1205-printed-long-top/02-d1205-white-navy-motif-long-top.webp",
@@ -94,7 +95,7 @@
       "Plum",
       "Coral Pink"
     ],
-    "merchandisingLane": "new-and-deal",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1400-embroidered-viscose-long-top/01-d1400-navy.webp",
       "/products/style-1400-embroidered-viscose-long-top/02-d1400-magenta.webp",
@@ -114,11 +115,272 @@
     "sourceFolder": "1400"
   },
   {
+    "id": "3310",
+    "slug": "style-3310-sequin-yoke-short-kurti",
+    "title": "Style 3310 Sequin Yoke Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Short kurti with a sequin and thread embroidered yoke, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "colors": [
+      "Navy Palm"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3310-sequin-yoke-short-kurti/01-d3310-navy-palm.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/02-d3310-navy-palm-neckline.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/03-d3310-navy-palm-print-sleeve.webp",
+      "/products/style-3310-sequin-yoke-short-kurti/04-d3310-navy-palm-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3310"
+  },
+  {
+    "id": "3305",
+    "slug": "style-3305-embroidered-short-kurti",
+    "title": "Style 3305 Embroidered Short Kurti",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,750",
+    "unitPriceLkr": 1750,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Short kurti with an embroidered neckline and placket, gathered below the waist seam. Three-quarter sleeves. Assorted prints; ask for the prints in stock.",
+    "colors": [
+      "Grey Floral"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3305-embroidered-short-kurti/01-d3305-grey-floral.webp",
+      "/products/style-3305-embroidered-short-kurti/02-d3305-grey-floral-neckline.webp",
+      "/products/style-3305-embroidered-short-kurti/03-d3305-grey-floral-print-sleeve.webp",
+      "/products/style-3305-embroidered-short-kurti/04-d3305-grey-floral-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3305"
+  },
+  {
+    "id": "4202",
+    "slug": "style-4202-silver-line-flared-pant",
+    "title": "Style 4202 Silver Line Flared Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 950",
+    "unitPriceLkr": 950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Flared office pant with a fine silver line, elastic waist and a wide flare from the knee. 2 colours.",
+    "colors": [
+      "Purple",
+      "Rust"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-4202-silver-line-flared-pant/01-d4202-purple.webp",
+      "/products/style-4202-silver-line-flared-pant/02-d4202-rust.webp",
+      "/products/style-4202-silver-line-flared-pant/03-d4202-purple-neckline.webp",
+      "/products/style-4202-silver-line-flared-pant/04-d4202-purple-print-sleeve.webp",
+      "/products/style-4202-silver-line-flared-pant/05-d4202-purple-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4202"
+  },
+  {
+    "id": "116",
+    "slug": "style-116-plain-palazzo-pant",
+    "title": "Style 116 Plain Palazzo Pant",
+    "category": "plaza-pants",
+    "startingPrice": "Rs. 600",
+    "unitPriceLkr": 600,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Plain wide-leg palazzo pant with a full elastic waist. 5 colours.",
+    "colors": [
+      "Wine",
+      "Turquoise",
+      "Black",
+      "White",
+      "Peacock Blue"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-116-plain-palazzo-pant/01-d116-wine.webp",
+      "/products/style-116-plain-palazzo-pant/02-d116-turquoise.webp",
+      "/products/style-116-plain-palazzo-pant/03-d116-black.webp",
+      "/products/style-116-plain-palazzo-pant/04-d116-white.webp",
+      "/products/style-116-plain-palazzo-pant/05-d116-peacock-blue.webp",
+      "/products/style-116-plain-palazzo-pant/06-d116-wine-neckline.webp",
+      "/products/style-116-plain-palazzo-pant/07-d116-wine-print-sleeve.webp",
+      "/products/style-116-plain-palazzo-pant/08-d116-wine-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "116"
+  },
+  {
+    "id": "4105",
+    "slug": "style-4105-gold-print-button-long-top",
+    "title": "Style 4105 Gold Print Button Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Gold band print long top with a round notch neck and button front. Three-quarter sleeves. 2 colours.",
+    "colors": [
+      "Navy Gold",
+      "White Gold"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-4105-gold-print-button-long-top/01-d4105-navy-gold.webp",
+      "/products/style-4105-gold-print-button-long-top/02-d4105-white-gold.webp",
+      "/products/style-4105-gold-print-button-long-top/03-d4105-navy-gold-neckline.webp",
+      "/products/style-4105-gold-print-button-long-top/04-d4105-navy-gold-print-sleeve.webp",
+      "/products/style-4105-gold-print-button-long-top/05-d4105-navy-gold-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4105"
+  },
+  {
+    "id": "4100",
+    "slug": "style-4100-gold-print-pleat-long-frock",
+    "title": "Style 4100 Gold Print Pleat Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 1,650",
+    "unitPriceLkr": 1650,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Gold foil print long frock with a stand collar, button front, printed waistband and a pleated skirt with a wide gold border. Three-quarter sleeves. 3 colours.",
+    "colors": [
+      "Navy Gold",
+      "White Gold",
+      "Black Gold"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-4100-gold-print-pleat-long-frock/01-d4100-navy-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/02-d4100-white-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/03-d4100-black-gold.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/04-d4100-navy-gold-neckline.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/05-d4100-navy-gold-print-sleeve.webp",
+      "/products/style-4100-gold-print-pleat-long-frock/06-d4100-navy-gold-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "4100"
+  },
+  {
+    "id": "1820",
+    "slug": "style-1820-printed-mix-long-top",
+    "title": "Style 1820 Printed Mix Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,500",
+    "unitPriceLkr": 1500,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Printed long top with a round neck and three-quarter sleeves. 7 prints.",
+    "colors": [
+      "Aqua Floral",
+      "Red Tie-Dye",
+      "Orange Floral",
+      "Maroon Line Leaf",
+      "Mustard Abstract",
+      "Peach Line Art",
+      "Pink Floral"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-1820-printed-mix-long-top/01-d1820-aqua-floral.webp",
+      "/products/style-1820-printed-mix-long-top/02-d1820-red-tie-dye.webp",
+      "/products/style-1820-printed-mix-long-top/03-d1820-orange-floral.webp",
+      "/products/style-1820-printed-mix-long-top/04-d1820-maroon-line-leaf.webp",
+      "/products/style-1820-printed-mix-long-top/05-d1820-mustard-abstract.webp",
+      "/products/style-1820-printed-mix-long-top/06-d1820-peach-line-art.webp",
+      "/products/style-1820-printed-mix-long-top/07-d1820-pink-floral.webp",
+      "/products/style-1820-printed-mix-long-top/08-d1820-aqua-floral-neckline.webp",
+      "/products/style-1820-printed-mix-long-top/09-d1820-aqua-floral-print-sleeve.webp",
+      "/products/style-1820-printed-mix-long-top/10-d1820-aqua-floral-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "1820"
+  },
+  {
+    "id": "250",
+    "slug": "style-250-stripe-long-top",
+    "title": "Style 250 Stripe Long Top",
+    "category": "printed-tops",
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Deal price. Stripe long top with a stand collar, a horizontal-stripe yoke and dark cuff bands. Three-quarter sleeves. 6 colours.",
+    "colors": [
+      "Green Mustard",
+      "Red Mustard",
+      "Turquoise Black",
+      "Magenta Black",
+      "Turquoise Mustard",
+      "Plum Mustard"
+    ],
+    "merchandisingLane": "new-and-deal",
+    "images": [
+      "/products/style-250-stripe-long-top/01-d250-green-mustard.webp",
+      "/products/style-250-stripe-long-top/02-d250-red-mustard.webp",
+      "/products/style-250-stripe-long-top/03-d250-turquoise-black.webp",
+      "/products/style-250-stripe-long-top/04-d250-magenta-black.webp",
+      "/products/style-250-stripe-long-top/05-d250-turquoise-mustard.webp",
+      "/products/style-250-stripe-long-top/06-d250-plum-mustard.webp",
+      "/products/style-250-stripe-long-top/07-d250-green-mustard-neckline.webp",
+      "/products/style-250-stripe-long-top/08-d250-green-mustard-print-sleeve.webp",
+      "/products/style-250-stripe-long-top/09-d250-green-mustard-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "250"
+  },
+  {
+    "id": "999",
+    "slug": "style-999-embossed-velvet-long-frock",
+    "title": "Style 999 Embossed Velvet Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 2,200",
+    "unitPriceLkr": 2200,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Embossed velvet long frock with a stand collar, three gold flower buttons down the front and a drawstring tie at the waist. Three-quarter sleeves. 4 colours.",
+    "colors": [
+      "Ruby Red",
+      "Black",
+      "Chocolate Brown",
+      "Purple"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-999-embossed-velvet-long-frock/01-d999-ruby-red.webp",
+      "/products/style-999-embossed-velvet-long-frock/02-d999-black.webp",
+      "/products/style-999-embossed-velvet-long-frock/03-d999-chocolate-brown.webp",
+      "/products/style-999-embossed-velvet-long-frock/04-d999-purple.webp",
+      "/products/style-999-embossed-velvet-long-frock/05-d999-ruby-red-neckline.webp",
+      "/products/style-999-embossed-velvet-long-frock/06-d999-ruby-red-print-sleeve.webp",
+      "/products/style-999-embossed-velvet-long-frock/07-d999-ruby-red-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "999"
+  },
+  {
     "id": "1490",
     "slug": "style-1490-printed-long-frock",
     "title": "Style 1490 Printed Long Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,700",
+    "startingPrice": "Rs. 1,450",
+    "unitPriceLkr": 1450,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -133,7 +395,7 @@
       "Teal Orange Circles",
       "Orange Feather"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1490-printed-long-frock/01-d1490-coral-circles-long-frock.webp",
       "/products/style-1490-printed-long-frock/02-d1490-brown-floral-long-frock.webp",
@@ -152,8 +414,8 @@
     "slug": "style-1540-golden-thattu-frock",
     "title": "Style 1540 Golden Thattu Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,950",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -161,7 +423,7 @@
     "colors": [
       "Royal Blue"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1540-golden-thattu-frock/01-d1540-royal-blue-golden-thattu-frock.webp"
     ],
@@ -222,8 +484,8 @@
     "slug": "style-1630-pleated-frock",
     "title": "Style 1630 Pleated Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,500",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -237,7 +499,7 @@
       "Peach Pink",
       "Grey"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1630-pleated-frock/01-d1630-mustard-yellow-pleated-frock.webp",
       "/products/style-1630-pleated-frock/02-d1630-coral-pleated-frock.webp",
@@ -255,8 +517,8 @@
     "slug": "style-1750-printed-shirt-and-pant-set",
     "title": "Style 1750 Printed Shirt and Pant Set",
     "category": "top-and-pant-sets",
-    "startingPrice": "Rs. 2,275",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,600",
+    "unitPriceLkr": 1600,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -267,7 +529,7 @@
       "Black White Leaf",
       "Teal Maroon Swirl"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1750-printed-shirt-and-pant-set/01-d1750-navy-floral-shirt-pant-set.webp",
       "/products/style-1750-printed-shirt-and-pant-set/02-d1750-maroon-white-abstract-shirt-pant-set.webp",
@@ -323,41 +585,6 @@
     "sourceFolder": "1710"
   },
   {
-    "id": "1780",
-    "slug": "style-1780",
-    "title": "Style 1780",
-    "category": "printed-tops",
-    "startingPrice": "Rs. 1,700",
-    "unitPriceLkr": 1700,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "",
-    "description": "Wholesale style for Sri Lanka retailers.",
-    "colors": [],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-1780/1780-1.webp",
-      "/products/style-1780/1780-2.webp",
-      "/products/style-1780/1780-3.webp",
-      "/products/style-1780/1780-4.webp",
-      "/products/style-1780/1780-5.webp",
-      "/products/style-1780/1780-6.webp",
-      "/products/style-1780/1780-7.webp",
-      "/products/style-1780/1780-8.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596079/cityfashion/products/style-1780/1780-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596082/cityfashion/products/style-1780/1780-2?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596085/cityfashion/products/style-1780/1780-3?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596088/cityfashion/products/style-1780/1780-4?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596092/cityfashion/products/style-1780/1780-5?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596095/cityfashion/products/style-1780/1780-6?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596098/cityfashion/products/style-1780/1780-7?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596101/cityfashion/products/style-1780/1780-8?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "1780"
-  },
-  {
     "id": "1900",
     "slug": "style-1900",
     "title": "Style 1900",
@@ -399,8 +626,8 @@
     "slug": "style-1950-embroidered-border-top",
     "title": "Style 1950 Embroidered Border Top",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,650",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -415,7 +642,7 @@
       "Light Grey",
       "Red"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-1950-embroidered-border-top/01-d1950-mustard-embroidered-top.webp",
       "/products/style-1950-embroidered-border-top/02-d1950-navy-embroidered-top.webp",
@@ -435,7 +662,7 @@
     "title": "Style 2001 Bell Plazo Pant",
     "category": "plaza-pants",
     "startingPrice": "Rs. 900",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 900,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -469,8 +696,8 @@
     "slug": "style-2035-printed-frock",
     "title": "Style 2035 Printed Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,800",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,550",
+    "unitPriceLkr": 1550,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -481,7 +708,7 @@
       "Mustard Olive",
       "Lime Leaf"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-2035-printed-frock/01-d2035-green-diamond-printed-frock.webp",
       "/products/style-2035-printed-frock/02-d2035-pink-motif-printed-frock.webp",
@@ -497,7 +724,7 @@
     "title": "Style 266 Striped Lungi Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,750",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 1750,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -509,7 +736,7 @@
       "Rust Cream Stripe",
       "Olive Black Stripe"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-266-striped-lungi-set/01-d266-teal-blue-stripe-lungi-set.webp",
       "/products/style-266-striped-lungi-set/02-d266-mustard-black-stripe-lungi-set.webp",
@@ -573,33 +800,6 @@
     "sourceFolder": "3003 V-6"
   },
   {
-    "id": "3017",
-    "slug": "style-3017",
-    "title": "Style 3017",
-    "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "",
-    "description": "Wholesale style for Sri Lanka retailers.",
-    "colors": [],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-3017/3017-row-1-column-1.webp",
-      "/products/style-3017/3017-row-2-column-1.webp",
-      "/products/style-3017/3017-row-2-column-2.webp",
-      "/products/style-3017/3018-row-1-column-2.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596183/cityfashion/products/style-3017/3017-row-1-column-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596186/cityfashion/products/style-3017/3017-row-2-column-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596188/cityfashion/products/style-3017/3017-row-2-column-2?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596190/cityfashion/products/style-3017/3018-row-1-column-2?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "3017"
-  },
-  {
     "id": "3023",
     "slug": "style-3023",
     "title": "Style 3023",
@@ -627,47 +827,12 @@
     "sourceFolder": "3023"
   },
   {
-    "id": "3042",
-    "slug": "style-3042",
-    "title": "Style 3042",
-    "category": "printed-tops",
-    "startingPrice": "Rs. 3,450",
-    "unitPriceLkr": 3450,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "",
-    "description": "Wholesale style for Sri Lanka retailers.",
-    "colors": [],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-3042/row-1-column-1.webp",
-      "/products/style-3042/row-1-column-2.webp",
-      "/products/style-3042/row-1-column-3.webp",
-      "/products/style-3042/row-1-column-4.webp",
-      "/products/style-3042/row-2-column-1.webp",
-      "/products/style-3042/row-2-column-2.webp",
-      "/products/style-3042/row-2-column-3.webp",
-      "/products/style-3042/row-2-column-4.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596205/cityfashion/products/style-3042/row-1-column-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596208/cityfashion/products/style-3042/row-1-column-2?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596210/cityfashion/products/style-3042/row-1-column-3?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596212/cityfashion/products/style-3042/row-1-column-4?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596214/cityfashion/products/style-3042/row-2-column-1?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596217/cityfashion/products/style-3042/row-2-column-2?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596219/cityfashion/products/style-3042/row-2-column-3?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596221/cityfashion/products/style-3042/row-2-column-4?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "3042"
-  },
-  {
     "id": "3060",
     "slug": "style-3060-bandhani-print-frock",
     "title": "Style 3060 Bandhani Print Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,350",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 2350,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -758,7 +923,7 @@
     "title": "Style 3106 Belted Printed Frock",
     "category": "frocks",
     "startingPrice": "Rs. 2,850",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 2850,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -1247,7 +1412,7 @@
       "Olive Green",
       "Teal"
     ],
-    "merchandisingLane": "new-and-deal",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-3144-sequin-mirror-long-frock/01-d3144-mustard-orange.webp",
       "/products/style-3144-sequin-mirror-long-frock/02-d3144-olive-green.webp",
@@ -1277,7 +1442,7 @@
       "Orange",
       "Chocolate"
     ],
-    "merchandisingLane": "new-and-deal",
+    "merchandisingLane": "standard",
     "images": [
       "/products/style-3129-mirror-floral-long-frock/01-d3129-olive-tropical.webp",
       "/products/style-3129-mirror-floral-long-frock/02-d3129-magenta.webp",
@@ -1308,7 +1473,7 @@
       "Black",
       "Bottle Green Red Embroidery"
     ],
-    "merchandisingLane": "new-and-deal",
+    "merchandisingLane": "standard",
     "images": [
       "/products/style-3124-bandhani-mirror-long-frock/01-d3124-bottle-green.webp",
       "/products/style-3124-bandhani-mirror-long-frock/02-d3124-maroon-red.webp",
@@ -2037,6 +2202,7 @@
     "title": "Style 4000 Golden Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,850",
+    "unitPriceLkr": 1850,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2061,7 +2227,7 @@
     "title": "Style 4015 Printed Rayon Frock",
     "category": "frocks",
     "startingPrice": "Rs. 1,500",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 1500,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2095,7 +2261,8 @@
     "slug": "style-4060-printed-button-frock",
     "title": "Style 4060 Printed Button Frock",
     "category": "frocks",
-    "startingPrice": "Rs. 1,600",
+    "startingPrice": "Rs. 1,350",
+    "unitPriceLkr": 1350,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2109,7 +2276,7 @@
       "Pink Tulip",
       "Brown Tulip"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-4060-printed-button-frock/01-d4060-mustard-leaf-button-frock.webp",
       "/products/style-4060-printed-button-frock/02-d4060-sage-green-leaf-button-frock.webp",
@@ -2127,8 +2294,8 @@
     "slug": "style-4070-embroidered-ruffle-tunic",
     "title": "Style 4070 Embroidered Ruffle Tunic",
     "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,500",
-    "unitPriceLkr": null,
+    "startingPrice": "Rs. 1,300",
+    "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2142,7 +2309,7 @@
       "Sage Green",
       "Soft Pink"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-4070-embroidered-ruffle-tunic/01-d4070-coral-red-embroidered-tunic.webp",
       "/products/style-4070-embroidered-ruffle-tunic/02-d4070-maroon-embroidered-tunic.webp",
@@ -2156,44 +2323,12 @@
     "sourceFolder": "4070"
   },
   {
-    "id": "4080",
-    "slug": "style-4080",
-    "title": "Style 4080",
-    "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,950",
-    "unitPriceLkr": 1950,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "M - 2XL",
-    "description": "Easy-selling embroidered top for retail shops.",
-    "colors": [
-      "Brown",
-      "Beige",
-      "Black",
-      "Pink",
-      "Maroon",
-      "Blue",
-      "Olive",
-      "Mauve"
-    ],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-4080/ref-model.webp",
-      "/products/style-4080/img-7398-1.webp"
-    ],
-    "cloudinaryImages": [
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596432/cityfashion/products/style-4080/ref-model?_a=BAMAOGWO0",
-      "https://res.cloudinary.com/ds4xc6fcf/image/upload/c_limit,f_auto,q_auto,w_1200/v1776596434/cityfashion/products/style-4080/img-7398-1?_a=BAMAOGWO0"
-    ],
-    "sourceFolder": "4080"
-  },
-  {
     "id": "4090",
     "slug": "style-4090-embroidered-tunic",
     "title": "Style 4090 Embroidered Tunic",
     "category": "embroidered-tops",
     "startingPrice": "Rs. 1,800",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 1800,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2230,7 +2365,7 @@
     "title": "Style 4096 Embroidered Top and Pant Set",
     "category": "top-and-pant-sets",
     "startingPrice": "Rs. 2,500",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 2500,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2292,6 +2427,7 @@
     "title": "Style 4117 Button-Front Gathered Long Top",
     "category": "printed-tops",
     "startingPrice": "Rs. 1,600",
+    "unitPriceLkr": 1600,
     "moq": "6 pcs",
     "fabric": "Soft cotton",
     "sizeRange": "M - 2XL",
@@ -2349,6 +2485,7 @@
     "title": "Style 4120 Collared Gathered Long Top",
     "category": "printed-tops",
     "startingPrice": "Rs. 1,250",
+    "unitPriceLkr": 1250,
     "moq": "6 pcs",
     "fabric": "Cotton",
     "sizeRange": "M - 2XL",
@@ -2383,7 +2520,7 @@
     "title": "Style 445 Lungi Top Set",
     "category": "lungi-sets",
     "startingPrice": "Rs. 1,950",
-    "unitPriceLkr": null,
+    "unitPriceLkr": 1950,
     "moq": "6 pcs",
     "fabric": "",
     "sizeRange": "",
@@ -2400,7 +2537,7 @@
       "Red",
       "Magenta"
     ],
-    "merchandisingLane": "new",
+    "merchandisingLane": "deal",
     "images": [
       "/products/style-445-lungi-top-set/01-d445-teal-silk-lungi-top-set.webp",
       "/products/style-445-lungi-top-set/02-d445-navy-silk-lungi-top-set.webp",

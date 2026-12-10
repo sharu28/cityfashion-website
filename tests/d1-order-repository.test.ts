@@ -131,6 +131,23 @@ describe("D1 order repository", () => {
     expect(results.every((row) => row.colors === null)).toBe(true);
   });
 
+  it("leaves the delivery charge empty until staff set it", async () => {
+    const order = await repository.create(input());
+    const row = await db.prepare("SELECT delivery_charge_lkr FROM orders WHERE id = ?").bind(order.id).first();
+    expect(row).toEqual({ delivery_charge_lkr: null });
+  });
+
+  it("saves free delivery as a charge of 0", async () => {
+    const order = await repository.create(input({ deliveryChargeLkr: 0 }));
+    const row = await db.prepare("SELECT delivery_charge_lkr FROM orders WHERE id = ?").bind(order.id).first();
+    expect(row).toEqual({ delivery_charge_lkr: 0 });
+  });
+
+  it("refuses a delivery charge that is not a whole number from 0 up", async () => {
+    await expect(repository.create(input({ deliveryChargeLkr: -1 }))).rejects.toThrow();
+    await expect(repository.create(input({ deliveryChargeLkr: 1.5 }))).rejects.toThrow();
+  });
+
   it("refuses sizes that do not add up to the style total", async () => {
     await expect(
       repository.create(
