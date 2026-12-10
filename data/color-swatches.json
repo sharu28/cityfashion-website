@@ -743,6 +743,20 @@
       "swatch": "/swatches/style-3505-printed-yoke-long-frock/olive.webp"
     }
   },
+  "style-3507-geometric-print-long-frock": {
+    "Plum": {
+      "hex": "#ac5271",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/plum.webp"
+    },
+    "Olive": {
+      "hex": "#6e7036",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/olive.webp"
+    },
+    "Grey": {
+      "hex": "#4b596a",
+      "swatch": "/swatches/style-3507-geometric-print-long-frock/grey.webp"
+    }
+  },
   "style-3144-sequin-mirror-long-frock": {
     "Mustard Orange": {
       "hex": "#b16a10",
