@@ -1369,6 +1369,34 @@
     "sourceFolder": "3505"
   },
   {
+    "id": "3507",
+    "slug": "style-3507-geometric-print-long-frock",
+    "title": "Style 3507 Geometric Print Long Frock",
+    "category": "frocks",
+    "startingPrice": "Rs. 3,000",
+    "unitPriceLkr": 3000,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Long frock in a textured geometric print of dotted triangles and circles, with an embroidered yoke, a pleated waist and three-quarter sleeves.",
+    "colors": [
+      "Plum",
+      "Olive",
+      "Grey"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3507-geometric-print-long-frock/01-d3507-plum.webp",
+      "/products/style-3507-geometric-print-long-frock/02-d3507-olive.webp",
+      "/products/style-3507-geometric-print-long-frock/03-d3507-grey.webp",
+      "/products/style-3507-geometric-print-long-frock/04-d3507-plum-neckline.webp",
+      "/products/style-3507-geometric-print-long-frock/05-d3507-plum-print-sleeve.webp",
+      "/products/style-3507-geometric-print-long-frock/06-d3507-plum-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3507"
+  },
+  {
     "id": "3144",
     "slug": "style-3144-sequin-mirror-long-frock",
     "title": "Style 3144 Sequin Mirror Long Frock",
