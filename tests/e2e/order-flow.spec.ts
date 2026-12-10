@@ -20,7 +20,8 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   // 1. Browse: home page, then a category.
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  // First visit: the cookie choice box sits over the bottom of the screen until answered.
+  // First visit: only a small cookie button shows; tapping it opens the choice box.
+  await page.getByRole("button", { name: "Cookie choices" }).click();
   const cookieChoice = page.getByRole("dialog", { name: "Cookie choices" });
   await expect(cookieChoice).toBeVisible();
   await shot("home");

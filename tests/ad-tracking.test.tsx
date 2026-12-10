@@ -197,6 +197,8 @@ describe("Meta Pixel and cookie consent", () => {
     await flush();
     expect(pixelScripts()).toHaveLength(0);
 
+    // Before a choice only the small cookie button shows; it opens the choice card.
+    await user.click(screen.getByRole("button", { name: "Cookie choices" }));
     await user.click(screen.getByRole("button", { name: "Allow" }));
     await flush();
     expect(pixelScripts()).toHaveLength(1);
