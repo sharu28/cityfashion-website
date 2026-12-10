@@ -363,13 +363,13 @@
       "3018-row-1-column-2.png"
     ],
     "colors": [],
-    "notes": "Review category, cover image order, and remove collage or duplicate images if needed.",
+    "notes": "Out of stock 10 Dec 2026, hidden from the site. Review category, cover image order, and remove collage or duplicate images if needed.",
     "odooProductId": 189,
     "odooDesignKey": "D3017",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "no",
-    "retailerDealApproval": "yes",
+    "retailerDealApproval": "no",
     "priceSource": "override",
     "excludeImages": [
       "1.png",
@@ -422,13 +422,13 @@
       "row-1-column-3.png"
     ],
     "colors": [],
-    "notes": "Review category, cover image order, and remove collage or duplicate images if needed.",
+    "notes": "Out of stock 10 Dec 2026, hidden from the site. Review category, cover image order, and remove collage or duplicate images if needed.",
     "odooProductId": 216,
     "odooDesignKey": "D3042",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "no",
-    "retailerDealApproval": "yes",
+    "retailerDealApproval": "no",
     "priceSource": "override"
   },
   "3063": {

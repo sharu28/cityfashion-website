@@ -13,6 +13,8 @@ type ProductTileProps = {
   invert?: boolean;
   /** For cards in the first row of a page: fetch the photo straight away. See ProductPhotoStrip. */
   firstPhotoLoading?: "eager" | "high";
+  /** Off for cards inside a sideways row, so a swipe moves the row. */
+  swipePhotos?: boolean;
 };
 
 export const tileImageSizes = "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw";
@@ -23,6 +25,7 @@ export function ProductTile({
   product,
   invert = false,
   firstPhotoLoading,
+  swipePhotos = true,
 }: ProductTileProps) {
   const href = `/products/${product.slug}`;
   const isDeal = isDealProduct(product);
@@ -40,6 +43,7 @@ export function ProductTile({
         title={product.title}
         imageSizes={imageSizes}
         firstPhotoLoading={firstPhotoLoading}
+        swipe={swipePhotos}
       >
         {isDeal ? (
           <span className="deal-label pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] px-2.5 py-1.5 text-[0.6875rem] leading-none sm:text-xs">

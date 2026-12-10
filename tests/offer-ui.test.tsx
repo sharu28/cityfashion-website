@@ -32,7 +32,9 @@ describe("offer strip", () => {
 
     const link = screen.getByRole("link");
     expect(link).toHaveAttribute("href", "/#retailer-deals");
-    expect(link).toHaveTextContent("Free delivery · Buy 12 of a style, get 1 free · ends Sun 20 Dec");
+    expect(link).toHaveTextContent("Free delivery · Buy 12 of a style, get 1 free");
+    expect(link).toHaveTextContent("3d 4h left");
+    expect(link).toHaveTextContent("ends Sun 20 Dec");
     expect(link.querySelector(".marquee-track")).toBeNull();
   });
 

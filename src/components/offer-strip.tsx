@@ -9,7 +9,7 @@ import { useOfferClock } from "@/lib/use-offer-clock";
 
 const stripId = "offer-strip";
 // True on any day before the end, so it never says "this week".
-const stripText = `Free delivery · Buy ${FREE_PIECE_EVERY} of a style, get 1 free · ends ${offerEndLabel}`;
+const offerText = `Free delivery · Buy ${FREE_PIECE_EVERY} of a style, get 1 free`;
 
 /**
  * Pages are built ahead of time, so the strip is always in the HTML.
@@ -17,10 +17,13 @@ const stripText = `Free delivery · Buy ${FREE_PIECE_EVERY} of a style, get 1 fr
  */
 const hideWhenOver = `(function(){var e=document.getElementById(${JSON.stringify(stripId)});if(e&&Date.now()>${Date.parse(offerEndsAt)})e.hidden=true})()`;
 
-/** The thin pale bar above the header, on every page except the owner's dashboard. */
+/**
+ * The deal-colour bar above the header, on every page except the owner's dashboard.
+ * Bold offer, the end date with a live countdown, and a clear way to the deals. Nothing moves.
+ */
 export function OfferStrip() {
   const pathname = usePathname();
-  const { active } = useOfferClock();
+  const { active, timeLeft } = useOfferClock();
 
   if (!active || pathname.startsWith("/admin")) return null;
 
@@ -31,9 +34,21 @@ export function OfferStrip() {
         href="/#retailer-deals"
         onClick={() => trackAnalyticsEvent("offer_click")}
         suppressHydrationWarning
-        className="block bg-[var(--deal-soft)] px-3 py-2 text-center text-xs font-medium leading-snug text-[var(--deal)]"
+        className="group flex min-h-11 flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-[var(--deal)] px-3 py-2 text-center text-white sm:min-h-12 sm:gap-x-5"
       >
-        {stripText}
+        <span className="text-[0.8125rem] font-bold leading-tight sm:text-[0.9375rem]">{offerText}</span>
+        <span className="inline-flex items-center gap-2 text-xs leading-none">
+          <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-1 font-bold tabular-nums text-[var(--deal)]">
+            {timeLeft ?? `Ends ${offerEndLabel}`}
+          </span>
+          <span className="hidden whitespace-nowrap text-white/85 sm:inline">ends {offerEndLabel}</span>
+          <span className="hidden items-center gap-1 whitespace-nowrap pl-2 font-semibold underline decoration-white/50 underline-offset-4 group-hover:decoration-white sm:inline-flex">
+            Shop deals
+            <svg aria-hidden width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </span>
+        </span>
       </Link>
       <script dangerouslySetInnerHTML={{ __html: hideWhenOver }} />
     </>
