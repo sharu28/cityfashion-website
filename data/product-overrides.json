@@ -1012,24 +1012,24 @@
     "retailerDealApproval": "no",
     "priceSource": "override"
   },
-  "1205": {
-    "title": "Style 1205 Printed Long Top",
+  "1215": {
+    "title": "Style 1215 Printed Long Top",
     "category": "printed-tops",
     "startingPrice": "Rs. 1,300",
     "unitPriceLkr": 1300,
     "moq": "6 pcs",
     "description": "Straight-cut long top with a mandarin collar and three-quarter sleeves in ten prints for ladies wear retailers.",
     "imageOrder": [
-      "01-D1205-red-blue-floral-long-top.png",
-      "02-D1205-white-navy-motif-long-top.png",
-      "03-D1205-pink-grey-motif-long-top.png",
-      "04-D1205-pastel-watercolour-long-top.png",
-      "05-D1205-teal-navy-leaf-long-top.png",
-      "06-D1205-yellow-orange-floral-long-top.png",
-      "07-D1205-grey-blue-floral-long-top.png",
-      "08-D1205-lilac-rose-long-top.png",
-      "09-D1205-blue-batik-long-top.png",
-      "10-D1205-rust-brown-floral-long-top.png"
+      "01-D1215-red-blue-floral-long-top.png",
+      "02-D1215-white-navy-motif-long-top.png",
+      "03-D1215-pink-grey-motif-long-top.png",
+      "04-D1215-pastel-watercolour-long-top.png",
+      "05-D1215-teal-navy-leaf-long-top.png",
+      "06-D1215-yellow-orange-floral-long-top.png",
+      "07-D1215-grey-blue-floral-long-top.png",
+      "08-D1215-lilac-rose-long-top.png",
+      "09-D1215-blue-batik-long-top.png",
+      "10-D1215-rust-brown-floral-long-top.png"
     ],
     "colors": [
       "Red Blue Floral",
@@ -1043,9 +1043,9 @@
       "Blue Batik",
       "Rust Brown Floral"
     ],
-    "notes": "D1205 set made 2026-11-12 from the dummy and folded phone photos: one model, one veranda location, a different pose and footwear in each picture. Models wear plain black trousers that are not part of the product. Price from the median wholesale invoice price.",
-    "odooProductId": 152,
-    "odooDesignKey": "D1205",
+    "notes": "D1205 set made 2026-11-12 from the dummy and folded phone photos: one model, one veranda location, a different pose and footwear in each picture. Models wear plain black trousers that are not part of the product. Price from the median wholesale invoice price. Renumbered from 1205 to 1215 on 2026-12-11 on the owner's instruction: this garment is D1215; D1205 is the slub printed linen top on the clearance page.",
+    "odooProductId": 154,
+    "odooDesignKey": "D1215",
     "odooSyncMode": "mapped",
     "publicationStatus": "published",
     "newArrivalApproval": "no",

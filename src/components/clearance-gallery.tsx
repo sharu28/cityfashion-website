@@ -16,6 +16,12 @@ export type ClearanceStyle = {
   /** Page anchor and photo file prefix, e.g. "checked-frock". */
   id: string;
   name: string;
+  /** Odoo design number, e.g. "D1205", when the style is known. */
+  styleNumber?: string;
+  fabric?: string;
+  sizeRange?: string;
+  /** Wholesale price per piece; without it the offer is given on WhatsApp. */
+  wholesalePriceLkr?: number;
   colours: string[];
   /** First photo is the cover. */
   photos: ClearancePhoto[];
@@ -36,7 +42,8 @@ function garmentTypeOf(name: string) {
 }
 
 function matchesSearch(style: ClearanceStyle, query: string) {
-  const text = [style.name, ...style.colours].join(" ").toLowerCase();
+  const number = style.styleNumber ?? "";
+  const text = [style.name, number, number.replace(/^D/i, ""), style.fabric ?? "", ...style.colours].join(" ").toLowerCase();
   return query
     .toLowerCase()
     .split(/\s+/)
@@ -47,6 +54,10 @@ function matchesSearch(style: ClearanceStyle, query: string) {
 const chipBase =
   "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--ink)] px-4 text-sm font-medium transition-colors";
 
+function formatLkr(amount: number) {
+  return `Rs. ${amount.toLocaleString("en-LK")}`;
+}
+
 function colourLine(colours: string[]) {
   if (colours.length === 1) return colours[0];
   return `${colours.length} colours: ${colours.join(", ")}`;
@@ -55,7 +66,11 @@ function colourLine(colours: string[]) {
 function ClearanceCard({ style, eager }: { style: ClearanceStyle; eager: boolean }) {
   const [shown, setShown] = useState(0);
   const photo = style.photos[shown] ?? style.photos[0];
-  const message = `Hello City Fashion, please send the clearance offer, available colours and sizes for ${style.name}: ${getAbsoluteUrl(photo.image)}`;
+  const label = style.styleNumber ? `${style.styleNumber} ${style.name}` : style.name;
+  const message = style.wholesalePriceLkr
+    ? `Hello City Fashion, I'd like to order ${label} (clearance, ${formatLkr(style.wholesalePriceLkr)} per piece). Please send available colours and sizes: ${getAbsoluteUrl(photo.image)}`
+    : `Hello City Fashion, please send the clearance offer, available colours and sizes for ${label}: ${getAbsoluteUrl(photo.image)}`;
+  const details = [style.fabric, style.sizeRange ? `Sizes ${style.sizeRange}` : undefined].filter(Boolean).join(" · ");
   const enquiry = `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -90,8 +105,17 @@ function ClearanceCard({ style, eager }: { style: ClearanceStyle; eager: boolean
         </div>
       ) : null}
       <div className="px-1 pt-3">
+        {style.styleNumber ? (
+          <p className="mb-0.5 text-xs font-semibold tracking-wide text-[var(--text-soft)]">{style.styleNumber}</p>
+        ) : null}
         <h2 className="text-sm font-medium">{style.name}</h2>
+        {details ? <p className="mt-1 text-xs text-[var(--text-soft)]">{details}</p> : null}
         <p className="mt-1 line-clamp-2 text-xs text-[var(--text-soft)]">{colourLine(style.colours)}</p>
+        {style.wholesalePriceLkr ? (
+          <p className="mt-2 text-sm font-semibold">
+            {formatLkr(style.wholesalePriceLkr)} <span className="text-xs font-normal text-[var(--text-soft)]">wholesale per piece</span>
+          </p>
+        ) : null}
         <a
           href={enquiry}
           target="_blank"

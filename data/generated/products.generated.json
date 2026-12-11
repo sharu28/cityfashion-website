@@ -1,8 +1,8 @@
 [
   {
-    "id": "1205",
-    "slug": "style-1205-printed-long-top",
-    "title": "Style 1205 Printed Long Top",
+    "id": "1215",
+    "slug": "style-1215-printed-long-top",
+    "title": "Style 1215 Printed Long Top",
     "category": "printed-tops",
     "startingPrice": "Rs. 1,300",
     "unitPriceLkr": 1300,
@@ -24,19 +24,19 @@
     ],
     "merchandisingLane": "deal",
     "images": [
-      "/products/style-1205-printed-long-top/01-d1205-red-blue-floral-long-top.webp",
-      "/products/style-1205-printed-long-top/02-d1205-white-navy-motif-long-top.webp",
-      "/products/style-1205-printed-long-top/03-d1205-pink-grey-motif-long-top.webp",
-      "/products/style-1205-printed-long-top/04-d1205-pastel-watercolour-long-top.webp",
-      "/products/style-1205-printed-long-top/05-d1205-teal-navy-leaf-long-top.webp",
-      "/products/style-1205-printed-long-top/06-d1205-yellow-orange-floral-long-top.webp",
-      "/products/style-1205-printed-long-top/07-d1205-grey-blue-floral-long-top.webp",
-      "/products/style-1205-printed-long-top/08-d1205-lilac-rose-long-top.webp",
-      "/products/style-1205-printed-long-top/09-d1205-blue-batik-long-top.webp",
-      "/products/style-1205-printed-long-top/10-d1205-rust-brown-floral-long-top.webp"
+      "/products/style-1215-printed-long-top/01-d1215-red-blue-floral-long-top.webp",
+      "/products/style-1215-printed-long-top/02-d1215-white-navy-motif-long-top.webp",
+      "/products/style-1215-printed-long-top/03-d1215-pink-grey-motif-long-top.webp",
+      "/products/style-1215-printed-long-top/04-d1215-pastel-watercolour-long-top.webp",
+      "/products/style-1215-printed-long-top/05-d1215-teal-navy-leaf-long-top.webp",
+      "/products/style-1215-printed-long-top/06-d1215-yellow-orange-floral-long-top.webp",
+      "/products/style-1215-printed-long-top/07-d1215-grey-blue-floral-long-top.webp",
+      "/products/style-1215-printed-long-top/08-d1215-lilac-rose-long-top.webp",
+      "/products/style-1215-printed-long-top/09-d1215-blue-batik-long-top.webp",
+      "/products/style-1215-printed-long-top/10-d1215-rust-brown-floral-long-top.webp"
     ],
     "cloudinaryImages": [],
-    "sourceFolder": "1205"
+    "sourceFolder": "1215"
   },
   {
     "id": "1390",

@@ -1,5 +1,35 @@
 [
   {
+    "id": "slub-linen-printed-long-top",
+    "styleNumber": "D1205",
+    "name": "Slub Linen Printed Long Top",
+    "fabric": "Slub printed linen",
+    "sizeRange": "M - 3XL",
+    "wholesalePriceLkr": 1400,
+    "colours": [
+      "Pink Paisley",
+      "Grey Blue Floral",
+      "Lilac Floral"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/slub-linen-printed-long-top-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/slub-linen-printed-long-top-2.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/slub-linen-printed-long-top-3.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
     "id": "cutwork-border-frock",
     "name": "Cutwork Embroidered Border Frock",
     "colours": [

@@ -95,6 +95,30 @@ describe("clearance gallery", () => {
     expect(screen.getByRole("searchbox")).toHaveValue("");
   });
 
+  it("shows style number, fabric, sizes and wholesale price when known, and finds it by number", () => {
+    const priced: ClearanceStyle = {
+      id: "slub-linen-printed-long-top",
+      styleNumber: "D1205",
+      name: "Slub Linen Printed Long Top",
+      fabric: "Slub printed linen",
+      sizeRange: "M - 3XL",
+      wholesalePriceLkr: 1400,
+      colours: ["Pink Paisley", "Lilac Floral"],
+      photos: [photo("/clearance/slub-1.webp"), photo("/clearance/slub-2.webp")],
+    };
+    render(<ClearanceGallery items={[...items, priced]} />);
+    const card = document.getElementById("slub-linen-printed-long-top")!;
+    expect(card).toHaveTextContent("D1205");
+    expect(card).toHaveTextContent("Slub printed linen · Sizes M - 3XL");
+    expect(card).toHaveTextContent("Rs. 1,400 wholesale per piece");
+    const ask = decodeURIComponent(within(card).getByRole("link", { name: "Ask for clearance offer" }).getAttribute("href") ?? "");
+    expect(ask).toContain("D1205 Slub Linen Printed Long Top");
+    expect(ask).toContain("Rs. 1,400 per piece");
+
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "1205" } });
+    expect(styleNames()).toEqual(["Slub Linen Printed Long Top"]);
+  });
+
   it("puts every real clearance style in exactly one garment type", () => {
     render(<ClearanceGallery />);
     const group = screen.getByRole("group", { name: "Garment type" });
@@ -122,9 +146,19 @@ describe("clearance data", () => {
     for (const image of images) expect(fs.existsSync(path.join(process.cwd(), "public", image)), image).toBe(true);
   });
 
+  it("lists D1205 on clearance and the printed long top as live style 1215", () => {
+    const slub = styles.find((style) => style.id === "slub-linen-printed-long-top");
+    expect(slub).toMatchObject({ styleNumber: "D1205", sizeRange: "M - 3XL", wholesalePriceLkr: 1400 });
+    expect(slub?.photos).toHaveLength(3);
+    expect(products.some((product) => product.id === "1205")).toBe(false);
+    expect(products.find((product) => product.id === "1215")?.slug).toBe("style-1215-printed-long-top");
+  });
+
   it("keeps styles already on the main site off clearance", () => {
     const liveNumbers = products.map((product) => product.id.match(/^\d+/)?.[0]).filter(Boolean);
     for (const style of styles) {
+      const number = (style as ClearanceStyle).styleNumber?.replace(/^D/i, "");
+      if (number) expect(liveNumbers).not.toContain(number);
       for (const number of liveNumbers) expect(style.name).not.toMatch(new RegExp(`\\b${number}\\b`));
       for (const { image } of style.photos) expect(image.startsWith("/products/clearance/")).toBe(true);
     }

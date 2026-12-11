@@ -128,7 +128,7 @@ export function freePieceMessage(productId: string, quantity: number, offerActiv
  * The price now is the style's real selling price in the catalog (data/product-overrides.json).
  */
 export const dealWasPricesLkr: Record<string, number> = {
-  "1205": 1850,
+  "1215": 1850,
   "1750": 2275,
   "1540": 1950,
   "1950": 1650,
