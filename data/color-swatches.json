@@ -1,4 +1,84 @@
 {
+  "style-4125-collared-peplum-top": {
+    "Navy Teal Dot": {
+      "hex": "#374575",
+      "swatch": "/swatches/style-4125-collared-peplum-top/navy-teal-dot.webp"
+    },
+    "Peach": {
+      "hex": "#f2a88a",
+      "swatch": "/swatches/style-4125-collared-peplum-top/peach.webp"
+    },
+    "Brown": {
+      "hex": "#523429",
+      "swatch": "/swatches/style-4125-collared-peplum-top/brown.webp"
+    },
+    "Maroon": {
+      "hex": "#722530",
+      "swatch": "/swatches/style-4125-collared-peplum-top/maroon.webp"
+    },
+    "Cerise Pink": {
+      "hex": "#f6366d",
+      "swatch": "/swatches/style-4125-collared-peplum-top/cerise-pink.webp"
+    },
+    "Navy Mustard Dot": {
+      "hex": "#27336d",
+      "swatch": "/swatches/style-4125-collared-peplum-top/navy-mustard-dot.webp"
+    }
+  },
+  "style-2000-lyra-churidar-leggings": {
+    "Maroon": {
+      "hex": "#c8c1bd",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/maroon.webp"
+    },
+    "Coral Pink": {
+      "hex": "#c7bbb6",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/coral-pink.webp"
+    },
+    "Grey": {
+      "hex": "#c7bcb6",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/grey.webp"
+    },
+    "Dark Brown": {
+      "hex": "#c5bbb6",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/dark-brown.webp"
+    },
+    "Leaf Green": {
+      "hex": "#d2cac6",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/leaf-green.webp"
+    },
+    "Red": {
+      "hex": "#ccc3bd",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/red.webp"
+    },
+    "Sky Blue": {
+      "hex": "#ccc3bd",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/sky-blue.webp"
+    },
+    "Mustard": {
+      "hex": "#d78309",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/mustard.webp"
+    },
+    "Baby Pink": {
+      "hex": "#d1c8c2",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/baby-pink.webp"
+    },
+    "Rust": {
+      "hex": "#cdc2bd",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/rust.webp"
+    },
+    "Teal": {
+      "hex": "#d0c8c4",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/teal.webp"
+    },
+    "Bottle Green": {
+      "hex": "#d4cbc7",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/bottle-green.webp"
+    },
+    "Salmon": {
+      "hex": "#cdc1ba",
+      "swatch": "/swatches/style-2000-lyra-churidar-leggings/salmon.webp"
+    }
+  },
   "style-1215-printed-long-top": {
     "Red Blue Floral": {
       "hex": "#b1b2af",
