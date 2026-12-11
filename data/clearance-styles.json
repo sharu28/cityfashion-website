@@ -1,0 +1,534 @@
+[
+  {
+    "id": "cutwork-border-frock",
+    "name": "Cutwork Embroidered Border Frock",
+    "colours": [
+      "Brown",
+      "Beige",
+      "Black"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/cutwork-border-frock-1.webp",
+        "width": 1200,
+        "height": 1489
+      },
+      {
+        "image": "/products/clearance/cutwork-border-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/cutwork-border-frock-3.webp",
+        "width": 1200,
+        "height": 1489
+      },
+      {
+        "image": "/products/clearance/cutwork-border-frock-4.webp",
+        "width": 1200,
+        "height": 1491
+      },
+      {
+        "image": "/products/clearance/cutwork-border-frock-5.webp",
+        "width": 1200,
+        "height": 1491
+      },
+      {
+        "image": "/products/clearance/cutwork-border-frock-6.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "belted-sweetheart-frock",
+    "name": "Sweetheart Neck Belted Frock",
+    "colours": [
+      "Maroon Stripe",
+      "Brown",
+      "Orange",
+      "Lime",
+      "Lilac",
+      "Purple",
+      "Beige",
+      "Olive",
+      "Green"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/belted-sweetheart-frock-1.webp",
+        "width": 1200,
+        "height": 1489
+      },
+      {
+        "image": "/products/clearance/belted-sweetheart-frock-2.webp",
+        "width": 1200,
+        "height": 1491
+      },
+      {
+        "image": "/products/clearance/belted-sweetheart-frock-3.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/belted-sweetheart-frock-4.webp",
+        "width": 1200,
+        "height": 1491
+      }
+    ]
+  },
+  {
+    "id": "leaf-print-frill-sleeve-frock",
+    "name": "Leaf Print Frill Sleeve Frock",
+    "colours": [
+      "Lime",
+      "Peach",
+      "Orange",
+      "Coral"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/leaf-print-frill-sleeve-frock-1.webp",
+        "width": 1200,
+        "height": 1489
+      },
+      {
+        "image": "/products/clearance/leaf-print-frill-sleeve-frock-2.webp",
+        "width": 1200,
+        "height": 1491
+      },
+      {
+        "image": "/products/clearance/leaf-print-frill-sleeve-frock-3.webp",
+        "width": 1200,
+        "height": 1489
+      },
+      {
+        "image": "/products/clearance/leaf-print-frill-sleeve-frock-4.webp",
+        "width": 1200,
+        "height": 1491
+      }
+    ]
+  },
+  {
+    "id": "embroidered-yoke-pleated-long-frock",
+    "name": "Embroidered Yoke Pleated Long Frock",
+    "colours": [
+      "Blue",
+      "Maroon",
+      "Black"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/embroidered-yoke-pleated-long-frock-1.webp",
+        "width": 1067,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-pleated-long-frock-2.webp",
+        "width": 1067,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-pleated-long-frock-3.webp",
+        "width": 1067,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-pleated-long-frock-4.webp",
+        "width": 1067,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "botanical-print-frock",
+    "name": "Botanical Print Frock",
+    "colours": [
+      "Grey",
+      "Cream",
+      "Sage"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/botanical-print-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/botanical-print-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "striped-button-belted-frock",
+    "name": "Striped Button Frock with Belt",
+    "colours": [
+      "Blue",
+      "Pink",
+      "Beige",
+      "Lilac",
+      "Navy"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/striped-button-belted-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/striped-button-belted-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "plain-button-long-top",
+    "name": "Plain Button Front Long Top",
+    "colours": [
+      "Red",
+      "Pink",
+      "Brown",
+      "Green",
+      "Orange",
+      "Olive",
+      "Black",
+      "Lilac"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/plain-button-long-top-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/plain-button-long-top-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "floral-tiered-long-frock",
+    "name": "Floral Tiered Long Frock",
+    "colours": [
+      "Pink",
+      "Lilac",
+      "Mint",
+      "Maroon"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/floral-tiered-long-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/floral-tiered-long-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "printed-short-sleeve-frock",
+    "name": "Printed Short Sleeve Frock",
+    "colours": [
+      "Cream Floral",
+      "Olive",
+      "Blue",
+      "Grey"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/printed-short-sleeve-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/printed-short-sleeve-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "printed-frill-sleeve-frock",
+    "name": "Printed Frill Sleeve Frock",
+    "colours": [
+      "Pink Floral",
+      "Olive",
+      "Yellow",
+      "Blue",
+      "Grey"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/printed-frill-sleeve-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/printed-frill-sleeve-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/printed-frill-sleeve-frock-3.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "diamond-print-frill-hem-frock",
+    "name": "Diamond Print Frill Hem Frock",
+    "colours": [
+      "Green",
+      "Rust",
+      "Pink"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/diamond-print-frill-hem-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/diamond-print-frill-hem-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "embroidered-frill-hem-frock",
+    "name": "Embroidered Frill Hem Frock",
+    "colours": [
+      "Yellow",
+      "Lime",
+      "Peach",
+      "Orange",
+      "Pink",
+      "Beige"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/embroidered-frill-hem-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/embroidered-frill-hem-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "plain-frill-hem-frock",
+    "name": "Plain Frill Hem Frock",
+    "colours": [
+      "Lilac",
+      "Red",
+      "Brown",
+      "Sage",
+      "Peach",
+      "Orange"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/plain-frill-hem-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "checked-frock",
+    "name": "Checked Frock",
+    "colours": [
+      "Sage",
+      "Grey",
+      "Brown"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/checked-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/checked-frock-2.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "printed-collar-long-frock",
+    "name": "Printed Collar Long Frock",
+    "colours": [
+      "Brown",
+      "Mustard",
+      "Cream",
+      "Olive"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/printed-collar-long-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "rose-print-pleated-frock",
+    "name": "Rose Print Pleated Frock",
+    "colours": [
+      "Black"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/rose-print-pleated-frock-1.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "embroidered-yoke-long-top",
+    "name": "Embroidered Yoke Long Top",
+    "colours": [
+      "Magenta",
+      "Navy",
+      "Peach",
+      "Dusty Rose"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/embroidered-yoke-long-top-1.webp",
+        "width": 860,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-long-top-2.webp",
+        "width": 859,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-long-top-3.webp",
+        "width": 859,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-yoke-long-top-4.webp",
+        "width": 860,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "embroidered-button-long-top",
+    "name": "Embroidered Button Long Top",
+    "colours": [
+      "Aqua",
+      "Mint"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/embroidered-button-long-top-1.webp",
+        "width": 859,
+        "height": 1600
+      },
+      {
+        "image": "/products/clearance/embroidered-button-long-top-2.webp",
+        "width": 859,
+        "height": 1600
+      }
+    ]
+  },
+  {
+    "id": "floral-short-sleeve-long-top",
+    "name": "Floral Short Sleeve Long Top",
+    "colours": [
+      "Grey"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/floral-short-sleeve-long-top-1.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "short-sleeve-button-shirt",
+    "name": "Short Sleeve Button Shirt",
+    "colours": [
+      "Pink",
+      "Yellow",
+      "Lilac",
+      "Blue",
+      "Peach"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/short-sleeve-button-shirt-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/short-sleeve-button-shirt-2.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/short-sleeve-button-shirt-3.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  },
+  {
+    "id": "heart-print-short-top",
+    "name": "Heart Print Short Top",
+    "colours": [
+      "White",
+      "Maroon",
+      "Blue",
+      "Red",
+      "Navy",
+      "Teal",
+      "Black"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/heart-print-short-top-1.webp",
+        "width": 1200,
+        "height": 1490
+      },
+      {
+        "image": "/products/clearance/heart-print-short-top-2.webp",
+        "width": 1024,
+        "height": 1024
+      }
+    ]
+  },
+  {
+    "id": "plain-short-top",
+    "name": "Plain Short Top",
+    "colours": [
+      "Lime"
+    ],
+    "photos": [
+      {
+        "image": "/products/clearance/plain-short-top-1.webp",
+        "width": 1200,
+        "height": 1490
+      }
+    ]
+  }
+]
