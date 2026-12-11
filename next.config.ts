@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Style 1215 was listed as 1205 until 11 Dec 2026; keep shared links working.
+      {
+        source: "/products/style-1205-printed-long-top",
+        destination: "/products/style-1215-printed-long-top",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.cityfashion.shop" }],

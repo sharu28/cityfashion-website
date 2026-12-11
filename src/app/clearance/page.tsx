@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 
 import { ClearanceGallery } from "@/components/clearance-gallery";
 import { CategoryTabs } from "@/components/category-tabs";
-import photos from "../../../data/clearance-photos.json";
+import styles from "../../../data/clearance-styles.json";
 import { getAbsoluteUrl } from "@/lib/site";
+
+const cover = styles[0]?.photos[0];
 
 export const metadata: Metadata = {
   title: "Clearance collection",
-  description: "Browse City Fashion clearance photos. Send us your picks for today's offer, colours and sizes.",
+  description: "Browse City Fashion clearance styles. Send us your picks for today's offer, colours and sizes.",
   alternates: { canonical: "/clearance" },
   openGraph: {
     title: "Clearance collection | City Fashion",
     description: "Choose your favourites and ask for today's clearance offers on WhatsApp.",
     url: getAbsoluteUrl("/clearance"),
-    images: photos.length ? [{ url: getAbsoluteUrl(photos[0].image) }] : [],
+    images: cover ? [{ url: getAbsoluteUrl(cover.image) }] : [],
   },
 };
 
