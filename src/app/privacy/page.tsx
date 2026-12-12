@@ -23,10 +23,10 @@ export default function PrivacyPage() {
             Google Analytics and Cloudflare Web Analytics help us understand visits, product views, campaign sources, and WhatsApp support clicks. This can include device, browser, approximate location, referring page, and the pages used on this website.
           </p>
           <p className="mt-3">
-            If you tap “Allow”, Meta Pixel (Facebook and Instagram) also gets the pages you open, the styles you view or add, and, when you place an order, the order number, pieces and product total. This helps us see which ads bring orders.
+            Meta Pixel (Facebook and Instagram) also gets the pages you open, the styles you view or add, and, when you place an order, the order number, pieces and product total. This helps us see which ads bring orders.
           </p>
           <p className="mt-3">
-            We never send your name or WhatsApp number to Google or Meta. The order number is sent only if you tapped “Allow”. Google Analytics event-level and user-level data is configured to be retained for 14 months.
+            We never send your name or WhatsApp number to Google or Meta. The order number is not sent if you turn cookies off. Google Analytics event-level and user-level data is configured to be retained for 14 months.
           </p>
           <p className="mt-3">
             We also keep simple counts on our own system, such as how many times a page was opened or a style was added to an order. These counts use no cookies and no visitor ID. They do not include your name, WhatsApp number, IP address, or device details.
@@ -36,10 +36,10 @@ export default function PrivacyPage() {
         <section className="border-t border-[var(--line)] pt-6">
           <h2 className="label text-[0.8125rem] text-[var(--ink)]">Your choices</h2>
           <p className="mt-3">
-            “Allow” permits Google analytics and advertising storage. “Only necessary” denies those storage permissions. Google tags receive these choices through Google Consent Mode and adjust their behaviour. You can reopen Cookie settings in the footer at any time.
+            We use cookies to measure visits and ads. They are on when you first visit. To turn them off, tap 🍪 (or Cookie settings in the footer) and choose “Turn off”. You can change this at any time. Google tags get your choice through Google Consent Mode.
           </p>
           <p className="mt-3">
-            When measurement is not allowed, Cloudflare Web Analytics and Meta Pixel are not loaded. Google may still receive limited cookieless consent and measurement signals when storage is denied.
+            When cookies are off, Cloudflare Web Analytics and Meta Pixel do not run, and Google analytics and advertising storage is denied. Google may still get limited signals without cookies.
           </p>
         </section>
 
