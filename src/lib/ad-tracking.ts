@@ -2,7 +2,8 @@
  * Meta Pixel and Google Analytics ecommerce events.
  *
  * Rules:
- * - The Meta Pixel is loaded, and called, only after the visitor taps "Allow" on the cookie card.
+ * - Measurement is on by default. The Meta Pixel loads on the first page view, unless the visitor
+ *   turned it off on the cookie card ("declined"). The owner's dashboard is never measured.
  * - No advanced matching: nothing here ever sends a name, a phone number or any other personal data.
  * - Only style numbers, style names, pieces, prices in LKR and the public order number are sent.
  */
@@ -149,13 +150,33 @@ export function toGa4EcommerceEvent(name: string, properties: Properties = {}) {
   };
 }
 
-/** True only when the visitor tapped "Allow". Blocked storage counts as no. */
-export function hasTrackingConsent() {
+export type ConsentChoice = "accepted" | "declined";
+
+// Used only when the browser blocks storage, so a choice still holds for this page.
+let choiceThisPage: ConsentChoice | null = null;
+
+/** The visitor's saved cookie choice, or null when they have not chosen. */
+export function savedTrackingChoice(): ConsentChoice | null {
   try {
-    return window.localStorage.getItem(consentStorageKey) === "accepted";
+    const value = window.localStorage.getItem(consentStorageKey);
+    return value === "accepted" || value === "declined" ? value : null;
   } catch {
-    return false;
+    return choiceThisPage;
   }
+}
+
+export function saveTrackingChoice(choice: ConsentChoice) {
+  choiceThisPage = choice;
+  try {
+    window.localStorage.setItem(consentStorageKey, choice);
+  } catch {
+    // The choice still applies for this page when storage is unavailable.
+  }
+}
+
+/** On by default: true unless the visitor turned measurement off. */
+export function hasTrackingConsent() {
+  return savedTrackingChoice() !== "declined";
 }
 
 function onOwnerPages() {
@@ -163,11 +184,11 @@ function onOwnerPages() {
 }
 
 /**
- * Loads the Meta Pixel. Call only after consent. Safe to call again: the script is added once.
+ * Loads the Meta Pixel, unless the visitor turned it off. Safe to call again: the script is added once.
  * `init` gets the pixel id and nothing else, so no advanced matching data is ever passed.
  */
 export function startMetaPixel() {
-  if (typeof window === "undefined" || !metaPixelId || !hasTrackingConsent()) return false;
+  if (typeof window === "undefined" || !metaPixelId || !hasTrackingConsent() || onOwnerPages()) return false;
 
   if (!window.fbq) {
     const fbq: FbqFunction = (...args: unknown[]) => {
@@ -201,17 +222,22 @@ export function stopMetaPixel() {
   window.fbq?.("consent", "revoke");
 }
 
+/**
+ * True when an event may go to Meta. Starts the pixel if it is not loaded yet, so an event sent
+ * before the layout starts it (for example ViewContent on the first page) is queued, not lost.
+ */
 function canSendToMeta() {
-  return typeof window !== "undefined" && Boolean(metaPixelId) && Boolean(window.fbq) && hasTrackingConsent() && !onOwnerPages();
+  if (typeof window === "undefined" || !metaPixelId || !hasTrackingConsent() || onOwnerPages()) return false;
+  return Boolean(window.fbq) || startMetaPixel();
 }
 
-/** One Meta PageView. Does nothing before consent or before the pixel is started. */
+/** One Meta PageView. Does nothing when the visitor turned measurement off. */
 export function trackMetaPageView() {
   if (!canSendToMeta()) return;
   window.fbq?.("track", "PageView");
 }
 
-/** Sends the Meta event for a site event, if there is one. Does nothing before consent. */
+/** Sends the Meta event for a site event, if there is one. Does nothing when measurement is off. */
 export function trackMetaEvent(name: string, properties: Properties = {}) {
   try {
     if (!canSendToMeta()) return;

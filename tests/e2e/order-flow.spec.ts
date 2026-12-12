@@ -17,15 +17,24 @@ test("a retailer places an order and the owner receives it", async ({ page, brow
   // The single quantity box (unsized styles); size rows are labelled "Quantity, size M" and so on.
   const quantity = page.getByLabel("Quantity", { exact: true });
 
+  // Meta Pixel requests are answered here, so a test run never reaches Meta.
+  const pixelRequests: string[] = [];
+  await page.context().route(/^https:\/\/(connect\.facebook\.net|www\.facebook\.com)\//, (route) => {
+    pixelRequests.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
+  });
+
   // 1. Browse: home page, then a category.
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  // Measurement is on by default: the pixel loads on the first page with no tap.
+  await expect.poll(() => pixelRequests.some((url) => url.includes("/fbevents.js"))).toBe(true);
   // First visit: only a small cookie button shows; tapping it opens the choice box.
   await page.getByRole("button", { name: "Cookie choices" }).click();
   const cookieChoice = page.getByRole("dialog", { name: "Cookie choices" });
   await expect(cookieChoice).toBeVisible();
   await shot("home");
-  await cookieChoice.getByRole("button", { name: "Only necessary" }).click();
+  await cookieChoice.getByRole("button", { name: "Turn off" }).click();
   await expect(cookieChoice).toBeHidden();
 
   await page.goto(`/category/${firstStyle.category}`);

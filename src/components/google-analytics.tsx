@@ -22,7 +22,8 @@ export function GoogleAnalytics() {
             try {
               consentChoice = window.localStorage.getItem('cityfashion_cookie_consent');
             } catch (error) {}
-            var consentGranted = consentChoice === 'accepted';
+            // On by default, unless the visitor turned measurement off.
+            var consentGranted = consentChoice !== 'declined';
             gtag('consent', 'default', {
               ad_storage: consentGranted ? 'granted' : 'denied',
               analytics_storage: consentGranted ? 'granted' : 'denied',

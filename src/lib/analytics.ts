@@ -133,7 +133,7 @@ export function trackFunnelEvent(event: FunnelEventName, options: { productId?: 
   }
 }
 
-/** The order number goes to Google only after the visitor tapped "Allow". */
+/** The order number goes to Google unless the visitor turned measurement off. */
 function forGoogle(properties: AnalyticsProperties) {
   if (!("transaction_id" in properties) || hasTrackingConsent()) return properties;
   const { transaction_id: _orderNumber, ...rest } = properties;
@@ -144,7 +144,7 @@ function forGoogle(properties: AnalyticsProperties) {
  * Sends one site event to every place that counts it:
  * - Google Analytics, under its consent mode. Site events named differently from GA4's ecommerce
  *   events are sent a second time under the standard name (add_to_cart, purchase).
- * - Meta Pixel, only after cookie consent.
+ * - Meta Pixel, unless the visitor turned measurement off.
  * - Our own funnel counts, always (no cookies, no personal data).
  */
 export function trackAnalyticsEvent(name: string, properties: AnalyticsProperties = {}) {

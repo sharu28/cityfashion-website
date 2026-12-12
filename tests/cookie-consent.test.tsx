@@ -38,8 +38,8 @@ describe("CookieConsent", () => {
   it("offers two short choices", async () => {
     await openBanner();
 
-    expect(screen.getByRole("button", { name: "Allow" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Only necessary" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "OK" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Turn off" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
   });
 
@@ -56,11 +56,21 @@ describe("CookieConsent", () => {
     expect(banner.className).not.toMatch(/\btop-/);
   });
 
+  it("saves Turn off and closes", async () => {
+    const user = userEvent.setup();
+    await openBanner();
+
+    await user.click(screen.getByRole("button", { name: "Turn off" }));
+
+    expect(window.localStorage.getItem("cityfashion_cookie_consent")).toBe("declined");
+    expect(screen.queryByRole("dialog", { name: "Cookie choices" })).not.toBeInTheDocument();
+  });
+
   it("saves the choice and closes", async () => {
     const user = userEvent.setup();
     await openBanner();
 
-    await user.click(screen.getByRole("button", { name: "Allow" }));
+    await user.click(screen.getByRole("button", { name: "OK" }));
 
     expect(window.localStorage.getItem("cityfashion_cookie_consent")).toBe("accepted");
     expect(screen.queryByRole("dialog", { name: "Cookie choices" })).not.toBeInTheDocument();

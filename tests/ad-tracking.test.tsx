@@ -141,30 +141,47 @@ describe("event mapping", () => {
 });
 
 describe("Meta Pixel and cookie consent", () => {
-  it("makes no pixel call and loads no script before consent", async () => {
-    const fbq = fakePixel();
-
-    expect(startMetaPixel()).toBe(false);
-    trackMetaPageView();
-    trackMetaEvent("view_item", { item_id: "1390" });
-    trackAnalyticsEvent("order_placed", { transaction_id: "1001", ...order });
+  it("loads the pixel on the first page view with no choice saved, and sends PageView", async () => {
     render(<ConsentAwareMetaPixel />);
     await flush();
 
-    expect(fbq).not.toHaveBeenCalled();
-    expect(pixelScripts()).toHaveLength(0);
+    expect(pixelScripts()).toHaveLength(1);
+    const calls = window.fbq!.queue!.map((call) => [...call]);
+    expect(calls).toContainEqual(["init", metaPixelId]);
+    expect(calls).toContainEqual(["consent", "grant"]);
+    expect(calls.filter((call) => call[1] === "PageView")).toHaveLength(1);
   });
 
-  it("makes no pixel call after the visitor chose only necessary", async () => {
-    window.localStorage.setItem(consentStorageKey, "declined");
-    const fbq = fakePixel();
-
+  it("keeps an event sent before the layout starts the pixel, instead of dropping it", async () => {
+    // A product page can send ViewContent before the layout's pixel effect runs.
+    trackAnalyticsEvent("view_item", { item_id: "1390" });
     render(<ConsentAwareMetaPixel />);
     await flush();
-    trackAnalyticsEvent("add_to_order", { item_id: "1390" });
 
-    expect(fbq).not.toHaveBeenCalled();
+    expect(pixelScripts()).toHaveLength(1);
+    const calls = window.fbq!.queue!.map((call) => [...call]);
+    expect(calls.filter((call) => call[0] === "init")).toHaveLength(1);
+    expect(calls).toContainEqual(["track", "ViewContent", expect.objectContaining({ content_ids: ["1390"] })]);
+    expect(calls.filter((call) => call[1] === "PageView")).toHaveLength(1);
+  });
+
+  it("loads nothing and makes no pixel call after the visitor turned it off", async () => {
+    window.localStorage.setItem(consentStorageKey, "declined");
+
+    expect(startMetaPixel()).toBe(false);
+    render(<ConsentAwareMetaPixel />);
+    await flush();
+    trackMetaPageView();
+    trackAnalyticsEvent("add_to_order", { item_id: "1390" });
+    trackAnalyticsEvent("order_placed", { transaction_id: "1001", ...order });
+
+    expect(window.fbq).toBeUndefined();
     expect(pixelScripts()).toHaveLength(0);
+
+    // Even a pixel already on the page gets no calls.
+    const fbq = fakePixel();
+    trackMetaEvent("view_item", { item_id: "1390" });
+    expect(fbq).not.toHaveBeenCalled();
   });
 
   it("loads the pixel with the id only, then sends one PageView per page", async () => {
@@ -186,7 +203,7 @@ describe("Meta Pixel and cookie consent", () => {
     expect(pixelScripts()).toHaveLength(1);
   });
 
-  it("starts when the visitor allows mid-visit, and stops when they change their mind", async () => {
+  it("stops when the visitor taps Turn off, and starts again with OK", async () => {
     const user = userEvent.setup();
     render(
       <>
@@ -195,12 +212,7 @@ describe("Meta Pixel and cookie consent", () => {
       </>,
     );
     await flush();
-    expect(pixelScripts()).toHaveLength(0);
-
-    // Before a choice only the small cookie button shows; it opens the choice card.
-    await user.click(screen.getByRole("button", { name: "Cookie choices" }));
-    await user.click(screen.getByRole("button", { name: "Allow" }));
-    await flush();
+    // On by default: loaded with no tap.
     expect(pixelScripts()).toHaveLength(1);
     const calls = () => window.fbq!.queue!.map((call) => [...call]);
     expect(calls().filter((call) => call[1] === "PageView")).toHaveLength(1);
@@ -208,14 +220,24 @@ describe("Meta Pixel and cookie consent", () => {
     trackAnalyticsEvent("order_placed", { transaction_id: "1001", ...order });
     expect(calls()).toContainEqual(["track", "Purchase", expect.objectContaining({ value: 32400, currency: "LKR" }), { eventID: "1001" }]);
 
-    await act(async () => void window.dispatchEvent(new Event("cityfashion:open-cookie-settings")));
-    await user.click(screen.getByRole("button", { name: "Only necessary" }));
-    const before = calls().length;
+    // The small cookie button opens the choice card.
+    await user.click(screen.getByRole("button", { name: "Cookie choices" }));
+    await user.click(screen.getByRole("button", { name: "Turn off" }));
+    await flush();
+    expect(window.localStorage.getItem(consentStorageKey)).toBe("declined");
     expect(calls()).toContainEqual(["consent", "revoke"]);
+    const before = calls().length;
 
     trackAnalyticsEvent("add_to_order", { item_id: "1390" });
     trackMetaPageView();
     expect(calls()).toHaveLength(before);
+
+    await act(async () => void window.dispatchEvent(new Event("cityfashion:open-cookie-settings")));
+    await user.click(screen.getByRole("button", { name: "OK" }));
+    await flush();
+    expect(calls().slice(before)).toContainEqual(["consent", "grant"]);
+    expect(calls().filter((call) => call[1] === "PageView")).toHaveLength(2);
+    expect(pixelScripts()).toHaveLength(1);
   });
 
   it("never measures the owner dashboard", async () => {
@@ -238,7 +260,6 @@ describe("Google Analytics ecommerce events", () => {
     window.gtag = gtag;
     const beacon = vi.fn((_url: string, _body: string) => true);
     Object.defineProperty(navigator, "sendBeacon", { configurable: true, writable: true, value: beacon });
-    window.localStorage.setItem(consentStorageKey, "accepted");
 
     trackAnalyticsEvent("order_placed", { transaction_id: "1001", ...order });
 
@@ -251,7 +272,8 @@ describe("Google Analytics ecommerce events", () => {
     expect(JSON.parse(String(beacon.mock.calls[0][1]))).toMatchObject({ event: "order_placed" });
   });
 
-  it("keeps the order number from Google until the visitor allows, and still counts the order ourselves", () => {
+  it("keeps the order number from Google when the visitor turned measurement off, and still counts the order ourselves", () => {
+    window.localStorage.setItem(consentStorageKey, "declined");
     const gtag = vi.fn();
     window.gtag = gtag;
     const beacon = vi.fn((_url: string, _body: string) => true);

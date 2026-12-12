@@ -5,13 +5,18 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { consentStorageKey, startMetaPixel, stopMetaPixel, trackMetaPageView } from "@/lib/ad-tracking";
+import {
+  type ConsentChoice,
+  hasTrackingConsent,
+  savedTrackingChoice,
+  saveTrackingChoice,
+  startMetaPixel,
+  stopMetaPixel,
+  trackMetaPageView,
+} from "@/lib/ad-tracking";
 
-const consentKey = consentStorageKey;
 const consentChangedEvent = "cityfashion:consent-changed";
 const openConsentEvent = "cityfashion:open-cookie-settings";
-
-type ConsentChoice = "accepted" | "declined";
 
 function applyGoogleConsent(choice: ConsentChoice) {
   const state = choice === "accepted" ? "granted" : "denied";
@@ -31,13 +36,7 @@ export function CookieConsent() {
   const [state, setState] = useState<BannerState>("hidden");
 
   useEffect(() => {
-    let preference: string | null = null;
-
-    try {
-      preference = window.localStorage.getItem(consentKey);
-    } catch {
-      preference = null;
-    }
+    const preference = savedTrackingChoice();
 
     const showInitialChoice = window.setTimeout(() => {
       setState(preference !== "accepted" && preference !== "declined" ? "pending" : "hidden");
@@ -53,12 +52,7 @@ export function CookieConsent() {
   }, []);
 
   function saveChoice(choice: ConsentChoice) {
-    try {
-      window.localStorage.setItem(consentKey, choice);
-    } catch {
-      // The consent update still applies for this page when storage is unavailable.
-    }
-
+    saveTrackingChoice(choice);
     applyGoogleConsent(choice);
     window.dispatchEvent(new CustomEvent<ConsentChoice>(consentChangedEvent, { detail: choice }));
     setState("hidden");
@@ -92,7 +86,7 @@ export function CookieConsent() {
       aria-live="polite"
     >
       <p className="min-w-0 flex-1 text-[0.6875rem] leading-4 text-[var(--text-soft)]">
-        We use cookies.{" "}
+        Cookies help us measure ads.{" "}
         <Link href="/privacy" className="underline underline-offset-2">
           Privacy
         </Link>
@@ -103,14 +97,14 @@ export function CookieConsent() {
           onClick={() => saveChoice("accepted")}
           className="min-h-9 rounded-full bg-[var(--ink)] px-4 text-xs font-semibold text-white"
         >
-          Allow
+          OK
         </button>
         <button
           type="button"
           onClick={() => saveChoice("declined")}
           className="min-h-9 px-2 text-[0.6875rem] text-[var(--text-soft)] underline underline-offset-2"
         >
-          Only necessary
+          Turn off
         </button>
       </div>
     </div>
@@ -123,15 +117,8 @@ export function ConsentAwareCloudflareAnalytics() {
   const [isEnabled, setIsEnabled] = useState(false);
 
   useEffect(() => {
-    let preference: string | null = null;
-
-    try {
-      preference = window.localStorage.getItem(consentKey);
-    } catch {
-      preference = null;
-    }
-
-    const enableFromSavedChoice = window.setTimeout(() => setIsEnabled(preference === "accepted"), 0);
+    // On by default, unless the visitor turned measurement off.
+    const enableFromSavedChoice = window.setTimeout(() => setIsEnabled(hasTrackingConsent()), 0);
     const updateFromChoice = (event: Event) => {
       setIsEnabled((event as CustomEvent<ConsentChoice>).detail === "accepted");
     };
@@ -158,24 +145,16 @@ export function ConsentAwareCloudflareAnalytics() {
 }
 
 /**
- * Meta Pixel, with the same rule as the Cloudflare beacon above: nothing is loaded or sent until the
- * visitor taps "Allow". It starts at once when they allow mid-visit, and stops when they change to
- * "Only necessary". One PageView is sent per page, also when the page changes without a reload.
+ * Meta Pixel, with the same rule as the Cloudflare beacon above: on by default, so it loads on the
+ * first page view with no tap needed. It stops when the visitor taps 🍪 and chooses "Turn off", and
+ * starts again if they choose "OK". One PageView is sent per page, also when the page changes without a reload.
  */
 export function ConsentAwareMetaPixel() {
   const pathname = usePathname();
   const [isEnabled, setIsEnabled] = useState(false);
 
   useEffect(() => {
-    let preference: string | null = null;
-
-    try {
-      preference = window.localStorage.getItem(consentKey);
-    } catch {
-      preference = null;
-    }
-
-    const enableFromSavedChoice = window.setTimeout(() => setIsEnabled(preference === "accepted"), 0);
+    const enableFromSavedChoice = window.setTimeout(() => setIsEnabled(hasTrackingConsent()), 0);
     const updateFromChoice = (event: Event) => {
       const accepted = (event as CustomEvent<ConsentChoice>).detail === "accepted";
       if (!accepted) stopMetaPixel();
