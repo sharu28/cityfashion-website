@@ -63,4 +63,18 @@ describe("OrderCartProvider", () => {
     expect(screen.getByTestId("quantity")).toHaveTextContent("0");
     expect(localStorage.getItem("city-fashion-order-cart-v1")).toBe("[]");
   });
+
+  it("fills the cart from an order link and takes the link off the address", async () => {
+    window.history.replaceState(null, "", "/order?styles=3505:12&utm_source=zgjp");
+    render(
+      <OrderCartProvider>
+        <Harness />
+      </OrderCartProvider>,
+    );
+
+    await waitFor(() => expect(screen.getByTestId("quantity")).toHaveTextContent("12"));
+    expect(localStorage.getItem("city-fashion-order-cart-v1")).toContain('"quantity":12');
+    expect(window.location.search).toBe("?utm_source=zgjp");
+    window.history.replaceState(null, "", "/");
+  });
 });
