@@ -66,8 +66,9 @@ function SheetBody({
   const canSave = total >= MIN_ORDER_QUANTITY;
 
   // The body is only on screen while the sheet is open, so this counts each opening once.
+  // Not "open_order": that funnel step means the buyer opened the /order page itself.
   useEffect(() => {
-    trackAnalyticsEvent("open_order", { item_id: product.id });
+    trackAnalyticsEvent("open_order_sheet", { item_id: product.id });
   }, [product.id]);
 
   function save() {

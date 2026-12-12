@@ -311,8 +311,10 @@ export function OrderPage() {
   );
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:px-10">
-      <section>
+    // Phone order: styles, then straight to the two boxes and Place order, then "Continue shopping".
+    // Big screens: styles on the left, the checkout box on the right.
+    <div className="mx-auto grid max-w-[1200px] gap-x-10 gap-y-5 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-start lg:px-10">
+      <section className="lg:col-start-1 lg:row-start-1">
         <p className="label text-[var(--text-soft)]">Your order</p>
         <h1 className="mt-1 text-3xl font-semibold tracking-[-0.01em]">Check your styles</h1>
 
@@ -330,49 +332,17 @@ export function OrderPage() {
             );
           })}
         </div>
-
-        <Link href="/#all-styles" className="mt-5 inline-block text-sm underline underline-offset-4">
-          Continue shopping
-        </Link>
       </section>
 
-      <section className="border border-[var(--line)] p-5 sm:p-6 lg:sticky lg:top-20">
-        <dl className="space-y-2 text-sm">
-          <div className="flex justify-between">
-            <dt className="text-[var(--text-soft)]">Styles</dt>
-            <dd>{summary.styleCount}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-[var(--text-soft)]">Pieces</dt>
-            <dd>{summary.itemCount}</dd>
-          </div>
-          {offer.active ? (
-            <div className="flex justify-between gap-3">
-              <dt className="text-[var(--text-soft)]">Delivery</dt>
-              <dd className="text-right font-semibold text-[var(--deal)]">Free · ends {offerEndLabel}</dd>
-            </div>
-          ) : null}
-          {offer.active || freePieceTotal > 0 ? (
-            <div className="flex justify-between">
-              <dt className="text-[var(--text-soft)]">Free pieces</dt>
-              <dd className={freePieceTotal > 0 ? "font-semibold text-[var(--deal)]" : ""}>{freePieceTotal}</dd>
-            </div>
-          ) : null}
-          <div className="flex items-baseline justify-between border-t border-[var(--line)] pt-3">
-            <dt className="font-semibold">Product total</dt>
-            <dd className="text-2xl font-semibold">{formatLkr(summary.productTotalLkr)}</dd>
-          </div>
-        </dl>
-        <p className="mt-3 text-xs leading-5 text-[var(--text-soft)]">
-          {offer.active
-            ? "No payment now. Our staff call you on WhatsApp to confirm."
-            : "Delivery and payment are confirmed by our staff on WhatsApp."}
-        </p>
-
+      <section
+        aria-label="Place your order"
+        className="border border-[var(--line)] p-5 sm:p-6 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+      >
+        {/* The two boxes come first, so a phone reaches them right under the styles. */}
         <form
           ref={setForm}
           noValidate
-          className="mt-6 scroll-mt-20 space-y-4"
+          className="scroll-mt-20 space-y-4"
           onSubmit={(event) => {
             event.preventDefault();
             void placeOrder();
@@ -436,6 +406,31 @@ export function OrderPage() {
             ) : null}
           </label>
 
+          <dl className="space-y-1.5 border-t border-[var(--line)] pt-4 text-sm">
+            <div className="flex justify-between">
+              <dt className="text-[var(--text-soft)]">Pieces</dt>
+              <dd>
+                {summary.itemCount} ({summary.styleCount} {summary.styleCount === 1 ? "style" : "styles"})
+              </dd>
+            </div>
+            {offer.active ? (
+              <div className="flex justify-between gap-3">
+                <dt className="text-[var(--text-soft)]">Delivery</dt>
+                <dd className="text-right font-semibold text-[var(--deal)]">Free · ends {offerEndLabel}</dd>
+              </div>
+            ) : null}
+            {offer.active || freePieceTotal > 0 ? (
+              <div className="flex justify-between">
+                <dt className="text-[var(--text-soft)]">Free pieces</dt>
+                <dd className={freePieceTotal > 0 ? "font-semibold text-[var(--deal)]" : ""}>{freePieceTotal}</dd>
+              </div>
+            ) : null}
+            <div className="flex items-baseline justify-between pt-1">
+              <dt className="font-semibold">Product total</dt>
+              <dd className="text-2xl font-semibold">{formatLkr(summary.productTotalLkr)}</dd>
+            </div>
+          </dl>
+
           {errorMessage ? (
             <p role="alert" className="border border-[var(--danger)] p-3 text-sm leading-6 text-[var(--danger)]">
               {errorMessage}
@@ -455,13 +450,16 @@ export function OrderPage() {
           >
             {isSubmitting ? "Placing order..." : "Place order"}
           </button>
-          <p className="text-center text-xs leading-5 text-[var(--text-soft)]">
-            No payment now. Our staff call you to confirm.
-            <br />
-            We only ask for your name and WhatsApp number.
-          </p>
+          <p className="text-center text-sm font-semibold">No payment now. We call you.</p>
         </form>
       </section>
+
+      <Link
+        href="/#all-styles"
+        className="justify-self-start text-sm underline underline-offset-4 lg:col-start-1 lg:row-start-2"
+      >
+        Continue shopping
+      </Link>
 
       {!formInView ? (
         <div

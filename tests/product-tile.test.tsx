@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { OrderCartProvider, useOrderCart } from "@/components/order-cart-provider";
 import { OrderSizesProvider } from "@/components/order-sizes-provider";
@@ -128,6 +128,20 @@ describe("ProductTile", () => {
     await user.click(within(sheet).getByRole("button", { name: "Done" }));
 
     expect(screen.getByRole("button", { name: /7 in order/ })).toBeInTheDocument();
+  });
+
+  it("does not count opening the sheet as opening the order page", async () => {
+    const beacon = vi.fn((_url: string, _body: string) => true);
+    Object.defineProperty(navigator, "sendBeacon", { configurable: true, writable: true, value: beacon });
+    const user = userEvent.setup();
+    await renderTile("1390");
+    await user.click(screen.getByRole("button", { name: "Add to order" }));
+    await user.click(screen.getByRole("button", { name: /6 in order/ }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+
+    const events = beacon.mock.calls.map((call) => (JSON.parse(String(call[1])) as { event: string }).event);
+    expect(events).toContain("add_to_order");
+    expect(events).not.toContain("open_order");
   });
 
   it("sets its own dark text so the sheet stays readable inside the black deals band", async () => {
