@@ -64,7 +64,48 @@ describe("OrderPage during the offer", () => {
     expect(screen.queryByText(/^Free · ends/)).not.toBeInTheDocument();
     expect(screen.queryByText("Free pieces")).not.toBeInTheDocument();
     expect(screen.queryByText(/free piece/)).not.toBeInTheDocument();
-    expect(screen.getByText("Delivery and payment are confirmed by our staff on WhatsApp.")).toBeInTheDocument();
+    expect(screen.getByText("No payment now. We call you.")).toBeInTheDocument();
+  });
+
+  it("puts the two boxes right under the styles and the no-payment line under Place order", async () => {
+    renderOrder([{ productSlug: sizedSlug, quantity: 6 }]);
+    await screen.findByRole("heading", { name: "Check your styles" });
+
+    const lastStyle = screen.getAllByRole("article").at(-1)!;
+    const name = screen.getByLabelText("Name");
+    const phone = screen.getByLabelText("WhatsApp number");
+    const total = screen.getByText("Product total");
+    const button = screen.getByRole("button", { name: "Place order" });
+    const note = screen.getByText("No payment now. We call you.");
+    const moreStyles = screen.getByRole("link", { name: "Continue shopping" });
+    const follows = (first: Element, second: Element) =>
+      Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+    // Phone order of the page: styles, name, number, total, button, note, then the way back.
+    for (const [first, second] of [
+      [lastStyle, name],
+      [name, phone],
+      [phone, total],
+      [total, button],
+      [button, note],
+      [note, moreStyles],
+    ] as const) {
+      expect(follows(first, second)).toBe(true);
+    }
+    expect(button.nextElementSibling).toBe(note);
+    // Still only the two fields.
+    expect(screen.getAllByRole("textbox").filter((box) => box.closest("form"))).toHaveLength(2);
+  });
+
+  it("counts begin_checkout when the buyer taps the WhatsApp number box first", async () => {
+    const user = userEvent.setup();
+    renderOrder([{ productSlug: sizedSlug, quantity: 6 }]);
+    await screen.findByRole("heading", { name: "Check your styles" });
+
+    await user.click(screen.getByLabelText("WhatsApp number"));
+    await user.click(screen.getByLabelText("Name"));
+
+    expect(eventNames().filter((name) => name === "begin_checkout")).toHaveLength(1);
   });
 
   it("keeps the checkout to two fields with phone-friendly settings", async () => {
