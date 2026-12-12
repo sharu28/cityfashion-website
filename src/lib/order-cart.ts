@@ -112,6 +112,51 @@ export function toOrderItem(entry: CartEntry): { productSlug: string; quantity: 
   return { ...item, sizes: Object.entries(entry.sizes).map(([size, quantity]) => ({ size, quantity })) };
 }
 
+/** Query name for an order link: `/order?styles=3505:12,4100` fills the cart with those styles. */
+export const orderLinkParam = "styles";
+const maxLinkQuantity = 999;
+
+function linkKey(value: string) {
+  return value.trim().toLowerCase().replace(/\s+/g, "-");
+}
+
+/**
+ * Reads an order link that staff send on WhatsApp: style numbers, each with optional pieces after ":".
+ * Pieces below 6 become 6. Unknown styles, bad pieces and repeats are dropped.
+ */
+export function parseOrderLink(
+  value: string | null | undefined,
+  products: ReadonlyArray<{ id: string; slug: string }>,
+): CartEntry[] {
+  if (!value) return [];
+  const slugById = new Map(products.map((product) => [linkKey(product.id), product.slug]));
+  const seen = new Set<string>();
+
+  return value.split(",").flatMap((part): CartEntry[] => {
+    const [rawId, rawQuantity, ...rest] = part.split(":");
+    if (rest.length > 0) return [];
+    const productSlug = slugById.get(linkKey(rawId ?? ""));
+    if (!productSlug || seen.has(productSlug)) return [];
+
+    let quantity = MIN_ORDER_QUANTITY;
+    if (rawQuantity !== undefined && rawQuantity.trim() !== "") {
+      if (!/^\d{1,3}$/.test(rawQuantity.trim())) return [];
+      quantity = Math.min(maxLinkQuantity, Math.max(MIN_ORDER_QUANTITY, Number(rawQuantity)));
+    }
+
+    seen.add(productSlug);
+    return [{ productSlug, quantity }];
+  });
+}
+
+/** Adds order-link styles to the cart. A style already there takes the link's pieces. */
+export function mergeCartEntries(current: CartEntry[], incoming: CartEntry[]): CartEntry[] {
+  const incomingBySlug = new Map(incoming.map((entry) => [entry.productSlug, entry]));
+  const kept = current.map((entry) => incomingBySlug.get(entry.productSlug) ?? entry);
+  const added = incoming.filter((entry) => !current.some((existing) => existing.productSlug === entry.productSlug));
+  return [...kept, ...added];
+}
+
 export function removeCartItem(entries: CartEntry[], productSlug: string): CartEntry[] {
   return entries.filter((entry) => entry.productSlug !== productSlug);
 }

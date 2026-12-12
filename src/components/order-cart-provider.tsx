@@ -8,10 +8,14 @@ import {
   useState,
 } from "react";
 
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import { allProducts } from "@/lib/catalog";
 import {
   addCartItem,
   type CartEntry,
+  mergeCartEntries,
+  orderLinkParam,
+  parseOrderLink,
   removeCartItem,
   sanitizeCart,
   setCartQuantity,
@@ -42,13 +46,44 @@ function readStoredCart() {
   }
 }
 
+/**
+ * Styles from an order link (`?styles=3505:12,4100`). The part is then taken off the address,
+ * so a reload or a shared screenshot does not add them again. The campaign code stays.
+ */
+function readOrderLink() {
+  try {
+    const url = new URL(window.location.href);
+    const value = url.searchParams.get(orderLinkParam);
+    if (value === null) return [];
+    url.searchParams.delete(orderLinkParam);
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    return parseOrderLink(value, allProducts);
+  } catch {
+    return [];
+  }
+}
+
 export function OrderCartProvider({ children }: { children: React.ReactNode }) {
   const [entries, setEntries] = useState<CartEntry[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     let isActive = true;
-    const storedEntries = readStoredCart();
+    let storedEntries = readStoredCart();
+    const linked = readOrderLink();
+
+    if (linked.length > 0) {
+      storedEntries = mergeCartEntries(storedEntries, linked);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(storedEntries));
+      } catch {
+        // The cart still shows; it just will not survive a reload.
+      }
+      for (const entry of linked) {
+        const product = allProducts.find((item) => item.slug === entry.productSlug);
+        trackAnalyticsEvent("add_to_order", { item_id: product?.id, via: "order_link" });
+      }
+    }
 
     queueMicrotask(() => {
       if (!isActive) return;

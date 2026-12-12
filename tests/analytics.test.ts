@@ -21,6 +21,7 @@ beforeEach(() => {
   Object.defineProperty(navigator, "sendBeacon", { configurable: true, writable: true, value: beacon });
   clearSourceCookie();
   window.sessionStorage.clear();
+  window.localStorage.clear();
   window.history.replaceState(null, "", "/");
   delete window.gtag;
 });
@@ -28,6 +29,7 @@ beforeEach(() => {
 afterEach(() => {
   clearSourceCookie();
   window.sessionStorage.clear();
+  window.localStorage.clear();
   window.history.replaceState(null, "", "/");
 });
 
@@ -70,6 +72,43 @@ describe("funnel tracking in the browser", () => {
     expect(beacon.mock.calls.map((_, index) => sent(index).source)).toEqual([
       "tdvz", "tdvz", "tdvz", "tdvz",
     ]);
+  });
+
+  it("keeps the campaign for 7 days in a new tab, and a newer code replaces it", async () => {
+    window.history.replaceState(null, "", "/?utm_source=w3my");
+    (await loadAnalytics()).trackFunnelEvent("page_view");
+
+    window.sessionStorage.clear();
+    window.history.replaceState(null, "", "/order");
+    (await loadAnalytics()).trackFunnelEvent("order_placed");
+
+    window.history.replaceState(null, "", "/?utm_source=gh7h");
+    (await loadAnalytics()).trackFunnelEvent("page_view");
+
+    expect(beacon.mock.calls.map((_, index) => sent(index).source)).toEqual(["w3my", "w3my", "gh7h"]);
+  });
+
+  it("forgets a campaign older than 7 days", async () => {
+    window.localStorage.setItem(
+      "city-fashion:funnel-campaign",
+      JSON.stringify({ code: "w3my", at: Date.now() - 8 * 24 * 60 * 60 * 1000 }),
+    );
+    (await loadAnalytics()).trackFunnelEvent("page_view");
+
+    expect(sent().source).toBe("direct");
+  });
+
+  it("marks a staff phone as staff until it is turned off", async () => {
+    window.history.replaceState(null, "", "/?staff=1");
+    (await loadAnalytics()).trackFunnelEvent("page_view");
+
+    window.history.replaceState(null, "", "/order?utm_source=tdvz");
+    (await loadAnalytics()).trackFunnelEvent("order_placed");
+
+    window.history.replaceState(null, "", "/?staff=0");
+    (await loadAnalytics()).trackFunnelEvent("page_view");
+
+    expect(beacon.mock.calls.map((_, index) => sent(index).source)).toEqual(["staff", "staff", "direct"]);
   });
 
   it("falls back to the channel the attribution tracker saved", async () => {

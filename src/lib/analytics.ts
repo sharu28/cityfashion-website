@@ -13,6 +13,11 @@ declare global {
 
 const funnelEndpoint = "/api/events";
 const campaignSourceKey = "city-fashion:funnel-campaign";
+const staffKey = "city-fashion:staff";
+/** A buyer who taps a WhatsApp link on Friday and orders on Saturday still counts for that link. */
+const campaignDays = 7;
+const campaignMaxAgeMs = campaignDays * 24 * 60 * 60 * 1000;
+export const staffSource = "staff";
 
 let campaignSource = "";
 let cachedFallbackSource: string | null = null;
@@ -26,15 +31,26 @@ function readCookie(name: string) {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
 }
 
-/** Keep only the first coarse campaign code for this tab, with no visitor ID. */
-function firstCampaignSource() {
+/**
+ * The latest coarse campaign code from the last 7 days, with no visitor ID.
+ * A link with a new code replaces the old one; a page without a code keeps it.
+ */
+function latestCampaignSource() {
   if (campaignSource) return campaignSource;
 
   const taggedSource = cleanSource(new URLSearchParams(window.location.search).get("utm_source") ?? "");
   try {
-    campaignSource = cleanSource(window.sessionStorage.getItem(campaignSourceKey) ?? "");
-    if (campaignSource) return campaignSource;
-    if (taggedSource) window.sessionStorage.setItem(campaignSourceKey, taggedSource);
+    if (taggedSource) {
+      window.localStorage.setItem(campaignSourceKey, JSON.stringify({ code: taggedSource, at: Date.now() }));
+    } else {
+      const saved = JSON.parse(window.localStorage.getItem(campaignSourceKey) ?? "null") as unknown;
+      const code = saved && typeof saved === "object" ? Reflect.get(saved, "code") : null;
+      const at = saved && typeof saved === "object" ? Reflect.get(saved, "at") : null;
+      if (typeof code === "string" && typeof at === "number" && Date.now() - at < campaignMaxAgeMs) {
+        campaignSource = cleanSource(code);
+        return campaignSource;
+      }
+    }
   } catch {
     // If storage is unavailable, keep the campaign while this page remains loaded.
   }
@@ -43,9 +59,25 @@ function firstCampaignSource() {
   return campaignSource;
 }
 
-/** Use the campaign, then a saved channel, external referrer, or direct. */
+/**
+ * Shop phones open the site once with `?staff=1`; their visits then count as "staff", so the
+ * buyer numbers stay clean. `?staff=0` turns it off. Orders placed there still count as orders.
+ */
+function isStaffDevice() {
+  try {
+    const flag = new URLSearchParams(window.location.search).get("staff");
+    if (flag === "1") window.localStorage.setItem(staffKey, "1");
+    if (flag === "0") window.localStorage.removeItem(staffKey);
+    return window.localStorage.getItem(staffKey) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** Staff, then the campaign, then a saved channel, external referrer, or direct. */
 function trafficSource() {
-  const campaign = firstCampaignSource();
+  if (isStaffDevice()) return staffSource;
+  const campaign = latestCampaignSource();
   if (campaign) return campaign;
   if (cachedFallbackSource) return cachedFallbackSource;
 
