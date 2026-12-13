@@ -47,8 +47,10 @@ describe("ProductOrderPanel", () => {
 
     expect(screen.getByTestId("cart")).toHaveTextContent('[{"productSlug":"style-1390-printed-long-frock","quantity":6}]');
     expect(localStorage.getItem("city-fashion-order-sizes-v1")).toContain('{"M":1,"L":2,"XL":2,"2XL":1}');
-    expect(screen.getByRole("button", { name: "In your order" })).toBeDisabled();
-    expect(screen.getByRole("link", { name: /^View order/ })).toHaveAttribute("href", "/order");
+    // The main button now leads to the order instead of greying out.
+    expect(screen.queryByRole("button", { name: /^Add to order/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Place order · 1 style · Rs. 9,000" })).toHaveAttribute("href", "/order");
+    expect(screen.getByText("This style: 6 pcs in your order")).toBeInTheDocument();
   });
 
   it("says nothing about colours, before or after adding", async () => {

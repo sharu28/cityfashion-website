@@ -1058,6 +1058,7 @@
     "startingPrice": "Rs. 1,950",
     "unitPriceLkr": 1950,
     "moq": "6 pcs",
+    "fabric": "Pure silk",
     "description": "Silk top and lungi set with gold embroidery in ten colors for ladies wear retailers.",
     "imageOrder": [
       "01-D445-teal-silk-lungi-top-set.png",
@@ -1098,6 +1099,7 @@
     "startingPrice": "Rs. 1,350",
     "unitPriceLkr": 1350,
     "moq": "6 pcs",
+    "fabric": "Satin cotton",
     "description": "Long pleated frock with a band collar and cream buttons in seven colors for ladies wear retailers.",
     "imageOrder": [
       "01-D1630-mustard-yellow-pleated-frock.png",
@@ -1160,6 +1162,7 @@
     "startingPrice": "Rs. 1,750",
     "unitPriceLkr": 1750,
     "moq": "6 pcs",
+    "fabric": "Raw silk",
     "description": "Striped raw silk top and lungi set with a chevron V neck in five colors for ladies wear retailers.",
     "imageOrder": [
       "01-D266-teal-blue-stripe-lungi-set.png",
@@ -1190,6 +1193,7 @@
     "startingPrice": "Rs. 1,500",
     "unitPriceLkr": 1500,
     "moq": "6 pcs",
+    "fabric": "Rayon",
     "description": "Calf-length rayon frock with a round neck, button placket and tiered skirt in eight prints for ladies wear retailers.",
     "imageOrder": [
       "01-D4015-pink-leaf-printed-frock.png",
@@ -1298,6 +1302,7 @@
     "startingPrice": "Rs. 1,600",
     "unitPriceLkr": 1600,
     "moq": "6 pcs",
+    "fabric": "Rayon",
     "description": "Printed long shirt and straight pant set in four prints for ladies wear retailers.",
     "imageOrder": [
       "01-D1750-navy-floral-shirt-pant-set.png",
@@ -1326,6 +1331,7 @@
     "startingPrice": "Rs. 1,300",
     "unitPriceLkr": 1300,
     "moq": "6 pcs",
+    "fabric": "Crepe stretch",
     "description": "Knee-length button-front tunic with embroidered cuffs and a ruffle hem in seven colors for ladies wear retailers.",
     "imageOrder": [
       "01-D4070-coral-red-embroidered-tunic.png",
@@ -2728,6 +2734,7 @@
     "startingPrice": "Rs. 1,250",
     "unitPriceLkr": 1250,
     "moq": "6 pcs",
+    "fabric": "Raw silk",
     "description": "Deal price. Stripe long top with a stand collar, a horizontal-stripe yoke and dark cuff bands. Three-quarter sleeves. 6 colours.",
     "imageOrder": [
       "01-d250-green-mustard.webp",

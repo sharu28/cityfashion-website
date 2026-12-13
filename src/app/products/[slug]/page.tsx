@@ -68,8 +68,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const isDeal = isDealProduct(product);
   const saving = isDeal ? dealSaving(product) : null;
   const bundle = isDeal ? bundleDealFor(product.id) : null;
-  // Unknown fabric and sizes share one line instead of two "Ask us" rows.
-  const unknown = [!product.fabric && "fabric", !product.sizeRange && "sizes"].filter(Boolean).join(" and ");
+  // Sizes are already covered ("any sizes" and the size rows below), so only a missing fabric sends buyers to WhatsApp.
+  const unknown = product.fabric ? "" : "fabric";
   const facts = [
     { label: "Minimum order", value: `${product.moq || "6 pcs"} (any sizes)` },
     ...(product.fabric ? [{ label: "Fabric", value: product.fabric }] : []),

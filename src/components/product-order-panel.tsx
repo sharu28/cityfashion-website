@@ -121,6 +121,20 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
       </Link>
     ) : null;
 
+  // Once this style is saved and unchanged, the main button takes the buyer to the order instead of greying out.
+  const goToOrder = line.inOrder && !isEdited;
+  const buttonClass =
+    "flex min-h-12 w-full items-center justify-center bg-[var(--ink)] px-5 text-sm font-semibold text-white disabled:opacity-40";
+  const mainButton = goToOrder ? (
+    <Link href="/order" className={buttonClass}>
+      Place order · {summary.styleCount} {summary.styleCount === 1 ? "style" : "styles"} · {formatLkr(summary.productTotalLkr)}
+    </Link>
+  ) : (
+    <button type="button" onClick={save} disabled={disabled} className={buttonClass}>
+      {label}
+    </button>
+  );
+
   return (
     <div className="space-y-4">
       <div>
@@ -138,14 +152,7 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
       </div>
 
       <div ref={inlineRef}>
-        <button
-          type="button"
-          onClick={save}
-          disabled={disabled}
-          className="flex min-h-12 w-full items-center justify-center bg-[var(--ink)] px-5 text-sm font-semibold text-white disabled:opacity-40"
-        >
-          {label}
-        </button>
+        {mainButton}
         <p className="mt-2 text-center text-xs text-[var(--text-soft)]">No payment now. Our staff call you to confirm.</p>
         {line.inOrder || others.length > 0 ? (
           <p className="mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-[var(--text-soft)]">
@@ -162,15 +169,8 @@ export function ProductOrderPanel({ product }: ProductOrderPanelProps) {
           ref={setBar}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-white px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 sm:hidden"
         >
-          <button
-            type="button"
-            onClick={save}
-            disabled={disabled}
-            className="flex min-h-12 w-full items-center justify-center bg-[var(--ink)] px-5 text-sm font-semibold text-white disabled:opacity-40"
-          >
-            {label}
-          </button>
-          {orderSummary ? <p className="mt-1.5 text-right text-[0.6875rem] text-[var(--text-soft)]">{orderSummary}</p> : null}
+          {mainButton}
+          {orderSummary && !goToOrder ? <p className="mt-1.5 text-right text-[0.6875rem] text-[var(--text-soft)]">{orderSummary}</p> : null}
         </div>
       ) : null}
     </div>
