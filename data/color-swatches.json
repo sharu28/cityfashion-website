@@ -1373,6 +1373,52 @@
       "swatch": "/swatches/style-3520-premium-collar-coord-set/black-medallion.webp"
     }
   },
+  "style-3534-bead-work-button-coord-set": {
+    "Teal Blue": {
+      "hex": "#0e598b",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/teal-blue.webp"
+    },
+    "Pink": {
+      "hex": "#e86d96",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/pink.webp"
+    },
+    "Stone Beige": {
+      "hex": "#b5a698",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/stone-beige.webp"
+    },
+    "Sage": {
+      "hex": "#6e928d",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/sage.webp"
+    },
+    "White": {
+      "hex": "#cacbcf",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/white.webp"
+    },
+    "Chartreuse": {
+      "hex": "#e6d833",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/chartreuse.webp"
+    },
+    "Cream": {
+      "hex": "#d7ccb3",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/cream.webp"
+    },
+    "Coral": {
+      "hex": "#cf5452",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/coral.webp"
+    },
+    "Grey": {
+      "hex": "#8a8c74",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/grey.webp"
+    },
+    "Tan": {
+      "hex": "#b58d67",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/tan.webp"
+    },
+    "Lilac": {
+      "hex": "#b68aad",
+      "swatch": "/swatches/style-3534-bead-work-button-coord-set/lilac.webp"
+    }
+  },
   "style-3519-printed-collar-coord-set": {
     "Brown Leaf": {
       "hex": "#b9aaab",

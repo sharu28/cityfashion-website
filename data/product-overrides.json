@@ -3075,5 +3075,51 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3534": {
+    "slug": "style-3534-bead-work-button-coord-set",
+    "title": "Style 3534 Bead Work Button Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,050",
+    "unitPriceLkr": 3050,
+    "moq": "6 pcs",
+    "description": "Button-front kurta with a band collar, tonal beaded flower appliqué and lace-bead side panels, with matching straight pants. Three-quarter sleeves. 11 colours.",
+    "imageOrder": [
+      "01-d3534-teal-blue.webp",
+      "02-d3534-pink.webp",
+      "03-d3534-stone-beige.webp",
+      "04-d3534-sage.webp",
+      "05-d3534-white.webp",
+      "06-d3534-chartreuse.webp",
+      "07-d3534-cream.webp",
+      "08-d3534-coral.webp",
+      "09-d3534-grey.webp",
+      "10-d3534-tan.webp",
+      "11-d3534-lilac.webp",
+      "12-d3534-teal-blue-neckline.webp",
+      "13-d3534-teal-blue-applique-sleeve.webp",
+      "14-d3534-teal-blue-side.webp",
+      "15-d3534-teal-blue-back.webp"
+    ],
+    "colors": [
+      "Teal Blue",
+      "Pink",
+      "Stone Beige",
+      "Sage",
+      "White",
+      "Chartreuse",
+      "Cream",
+      "Coral",
+      "Grey",
+      "Tan",
+      "Lilac"
+    ],
+    "notes": "Saga WhatsApp group 14 Dec 2026 (msgs 125528-125532). Look #2 W49 white arches approved 15 Dec 2026, then owner asked for a more natural background: switched to look #14 W49 palm garden lawn. Retail is the tag MRP; wholesale price, fabric and MOQ not confirmed. Collar on some folded pieces looks notched; dummy shows band collar. First picture (garden lawn, teal blue) approved by owner 15 Dec 2026; colours and details run automatically. Odoo product.template 646 'D 3534 Indian Beat Work Coord Set' (B-220-A1-3534): cost 1,910, list 4,850, 51 on hand. Wholesale Rs 3,050 = cost x1.6 rounded down to 50 (owner rule); MOQ 6. Owner said ship 16 Dec 2026.",
+    "odooDesignKey": "D3534",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
