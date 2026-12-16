@@ -54,9 +54,13 @@ async function mainColor(file, region) {
  * Writes the swatch image and returns its main colour. An arm, hand or background can sit in one crop, but the
  * garment fills most of them, so the crop closest to the median colour of all crops is kept.
  */
-async function makeSwatch(file, out, category) {
+async function makeSwatch(file, out, category, crop) {
   const { width, height } = await sharp(file).metadata();
-  const regions = fabricRegions(width, height, category);
+  // data/swatch-crops.json can pin one crop (centre x, y and size as fractions of the photo) for a photo where the
+  // model is off-centre or far away and the default chest crops would hit the background.
+  const regions = crop
+    ? [{ left: Math.round(width * crop.x - (width * crop.size) / 2), top: Math.round(height * crop.y - (width * crop.size) / 2), width: Math.round(width * crop.size), height: Math.round(width * crop.size) }]
+    : fabricRegions(width, height, category);
   const means = await Promise.all(regions.map((region) => meanColor(file, region)));
   const median = [0, 1, 2].map((c) => means.map((m) => m[c]).sort((a, b) => a - b)[Math.floor(means.length / 2)]);
   const distance = (m) => m.reduce((total, value, c) => total + (value - median[c]) ** 2, 0);
@@ -66,6 +70,7 @@ async function makeSwatch(file, out, category) {
   return mainColor(file, region);
 }
 
+const crops = JSON.parse(await readFile(path.join(root, "data/swatch-crops.json"), "utf8").catch(() => "{}"));
 const swatchRoot = path.join(root, "public/swatches");
 await rm(swatchRoot, { recursive: true, force: true });
 const out = {};
@@ -82,7 +87,7 @@ for (const product of products) {
     if (!image || image.startsWith("http")) continue;
     try {
       const swatch = `/swatches/${product.slug}/${key}.webp`;
-      const hex = await makeSwatch(path.join(root, "public", image), path.join(root, "public", swatch), product.category);
+      const hex = await makeSwatch(path.join(root, "public", image), path.join(root, "public", swatch), product.category, crops[product.slug]?.[color]);
       entries[color] = { hex, swatch };
     } catch (error) {
       console.warn(`skip ${product.slug} ${color}: ${error.message}`);
