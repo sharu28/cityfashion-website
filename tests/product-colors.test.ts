@@ -34,6 +34,12 @@ describe("product colours", () => {
     expect(options[0].hex).toMatch(/^#/);
   });
 
+  it("reads stone and chartreuse as colours, not prints", () => {
+    const colors = ["Teal Blue", "Pink", "Stone Beige", "Sage", "White", "Chartreuse", "Cream", "Grey"];
+    const options = colorOptions({ slug: "plain-11", colors, images: [] });
+    expect(groupColorOptions(options)).toHaveLength(1);
+  });
+
   it("captions photos with the close-up type and colour", () => {
     expect(photoCaption(images[6], colors)).toBe("Neckline · Green Lotus");
     expect(photoCaption(images[7], colors)).toBe("Back · Green Tropical");
