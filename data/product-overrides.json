@@ -3121,5 +3121,37 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3535": {
+    "slug": "style-3535-embroidered-shirt-collar-coord-set",
+    "title": "Style 3535 Embroidered Shirt Collar Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 3,150",
+    "unitPriceLkr": 3150,
+    "moq": "6 pcs",
+    "description": "Button-front shirt-collar kurta with contrast chain-stitch embroidery on the yoke and cuffs, with matching straight pants embroidered at the hem. Three-quarter sleeves. Black or white.",
+    "imageOrder": [
+      "01-d3535-black.webp",
+      "02-d3535-white.webp",
+      "03-d3535-black-neckline.webp",
+      "04-d3535-black-cuff-sleeve.webp",
+      "05-d3535-black-pant-hem.webp",
+      "06-d3535-black-back.webp",
+      "07-d3535-white-neckline.webp",
+      "08-d3535-white-cuff-sleeve.webp",
+      "09-d3535-white-pant-hem.webp",
+      "10-d3535-white-back.webp"
+    ],
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "notes": "Saga WhatsApp 14 Dec 2026 (msgs 125544, 125545). Look #08 W49 blue verandah chosen by owner 17 Dec 2026, with the flowers removed. Odoo product.template 647 'D 3535 Indian Embroidery Coord Set': cost 1,990, list 5,050, 46 on hand. Wholesale Rs 3,150 = cost x1.6 rounded down to 50 (owner rule); MOQ 6. Only black and white seen; full colour range unconfirmed. Fabric unconfirmed. Owner 17 Dec: blue verandah base rejected (not a fan of the background); moved to plain studio backdrop (the warm-grey seamless reference approved for D2000). Retry also fixes the button count (4 square buttons) and the denser yoke embroidery. Owner 17 Dec (second note): the flat studio picture was rejected; asked for a new model and a real studio effect. Third try uses a studio-lighting brief (softbox key, reflector fill, rim light, 85 mm) and a new face. Owner approved the fifth first picture (W49 #33 pose, studio, no rail) 17 Dec 2026 and said do colours. photo_treatment keeps colours and close-ups in the studio; the back view is an AI reconstruction.",
+    "odooDesignKey": "D3535",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
