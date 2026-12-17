@@ -1419,6 +1419,16 @@
       "swatch": "/swatches/style-3534-bead-work-button-coord-set/lilac.webp"
     }
   },
+  "style-3535-embroidered-shirt-collar-coord-set": {
+    "Black": {
+      "hex": "#161518",
+      "swatch": "/swatches/style-3535-embroidered-shirt-collar-coord-set/black.webp"
+    },
+    "White": {
+      "hex": "#dbd0cd",
+      "swatch": "/swatches/style-3535-embroidered-shirt-collar-coord-set/white.webp"
+    }
+  },
   "style-3519-printed-collar-coord-set": {
     "Brown Leaf": {
       "hex": "#b9aaab",
