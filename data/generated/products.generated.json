@@ -2111,6 +2111,39 @@
     "sourceFolder": "3535"
   },
   {
+    "id": "3540",
+    "slug": "style-3540-big-flower-print-viscose-coord-set",
+    "title": "Style 3540 Big Flower Print Viscose Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 2,850",
+    "unitPriceLkr": 2850,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Relaxed shirt-collar kurta in soft printed viscose with a big white flower print, button front and three-quarter sleeves, with matching tapered pants. 5 colours.",
+    "colors": [
+      "Mustard",
+      "Magenta",
+      "Teal",
+      "Royal Blue",
+      "Grey Blue"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3540-big-flower-print-viscose-coord-set/01-d3540-mustard.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/02-d3540-magenta.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/03-d3540-teal.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/04-d3540-royal-blue.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/05-d3540-grey-blue.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/06-d3540-mustard-neckline.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/07-d3540-mustard-print-sleeve.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/08-d3540-mustard-pant.webp",
+      "/products/style-3540-big-flower-print-viscose-coord-set/09-d3540-mustard-back.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3540"
+  },
+  {
     "id": "3519",
     "slug": "style-3519-printed-collar-coord-set",
     "title": "Style 3519 Printed Collar Coord Set",
