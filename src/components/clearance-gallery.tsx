@@ -52,7 +52,7 @@ function matchesSearch(style: ClearanceStyle, query: string) {
 }
 
 const chipBase =
-  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--ink)] px-4 text-sm font-medium transition-colors";
+  "inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border px-4 text-sm font-medium transition-colors";
 
 function formatLkr(amount: number) {
   return `Rs. ${amount.toLocaleString("en-LK")}`;
@@ -153,18 +153,27 @@ export function ClearanceGallery({ items = styles }: { items?: ClearanceStyle[] 
 
   return (
     <>
-      <section aria-label="Find clearance styles" className="mx-auto max-w-[1440px] px-4 pb-6 sm:px-6 lg:px-10">
-        <label className="block max-w-md">
-          <span className="mb-2 block text-sm font-medium">Search by name or colour</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try floral, long top or maroon"
-            className="min-h-12 w-full border border-[var(--ink)] bg-white px-4 text-base text-[var(--ink)] placeholder:text-[var(--text-soft)]"
-          />
-        </label>
-        <div role="group" aria-label="Garment type" className="no-scrollbar -mx-4 mt-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
+      <section aria-label="Find clearance styles" className="mb-6 px-4 sm:px-6 lg:px-10">
+        <div className="flex items-center gap-4">
+          <label className="flex min-h-12 flex-1 items-center gap-3 border border-[var(--line)] bg-white px-4 focus-within:border-[var(--ink)] sm:max-w-sm">
+            <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="shrink-0 text-[var(--text-soft)]">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Search name or colour"
+              aria-label="Search clearance styles by name or colour"
+              className="min-w-0 flex-1 bg-transparent text-base text-[var(--ink)] outline-none placeholder:text-[var(--text-soft)]"
+            />
+          </label>
+          <p role="status" className="shrink-0 text-xs text-[var(--text-soft)]">
+            {visible.length} {visible.length === 1 ? "style" : "styles"}
+          </p>
+        </div>
+        <div role="group" aria-label="Garment type" className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
           {filters.map((filter) => {
             const isActive = active === filter.name;
             return (
@@ -174,7 +183,7 @@ export function ClearanceGallery({ items = styles }: { items?: ClearanceStyle[] 
                 aria-pressed={isActive}
                 onClick={() => setActive(filter.name)}
                 className={`${chipBase} ${
-                  isActive ? "bg-[var(--ink)] text-white" : "bg-white text-[var(--ink)] hover:bg-[var(--fill)]"
+                  isActive ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white text-[var(--ink)] hover:border-[var(--ink)]"
                 }`}
               >
                 {filter.name} ({filter.count})
@@ -182,13 +191,10 @@ export function ClearanceGallery({ items = styles }: { items?: ClearanceStyle[] 
             );
           })}
         </div>
-        <p role="status" className="mt-4 text-xs text-[var(--text-soft)]">
-          Showing {visible.length} of {items.length} styles
-        </p>
       </section>
 
       {visible.length > 0 ? (
-        <section aria-label="Clearance styles" className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-3 gap-y-8 px-3 sm:grid-cols-3 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:px-10">
+        <section aria-label="Clearance styles" className="grid grid-cols-2 gap-x-3 gap-y-8 px-3 sm:grid-cols-3 sm:gap-x-5 sm:px-6 lg:grid-cols-4 lg:px-10">
           {visible.map((style, index) => (
             <ClearanceCard key={style.id} style={style} eager={index < 4} />
           ))}
