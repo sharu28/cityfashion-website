@@ -38,8 +38,13 @@ export function OfferStrip() {
       >
         <span className="text-[0.8125rem] font-bold leading-tight sm:text-[0.9375rem]">{offerText}</span>
         <span className="inline-flex items-center gap-2 text-xs leading-none">
-          <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-1 font-bold tabular-nums text-[var(--deal)]">
-            {timeLeft ?? `Ends ${offerEndLabel}`}
+          {/* Both labels share one cell, so the pill keeps the width of the longer one and the strip
+              does not change from two lines to one when the countdown replaces the end date. */}
+          <span className="inline-grid whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-center font-bold tabular-nums text-[var(--deal)]">
+            <span aria-hidden className="invisible col-start-1 row-start-1">
+              Ends {offerEndLabel}
+            </span>
+            <span className="col-start-1 row-start-1">{timeLeft ?? `Ends ${offerEndLabel}`}</span>
           </span>
           <span className="hidden whitespace-nowrap text-white/85 sm:inline">ends {offerEndLabel}</span>
           <span className="hidden items-center gap-1 whitespace-nowrap pl-2 font-semibold underline decoration-white/50 underline-offset-4 group-hover:decoration-white sm:inline-flex">

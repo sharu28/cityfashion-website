@@ -8,9 +8,15 @@ import path from "node:path";
 import sharp from "sharp";
 
 export const variantWidths = [320, 480, 640, 828, 1200];
-const quality = 72;
+// 64 keeps prints and embroidery clear on a phone and is about 12% smaller than 72.
+const quality = 64;
 const sourceRoot = path.join("public", "products");
 const outputRoot = path.join("public", "_img");
+
+// Make every variant again when the encoder settings change, not only when a source photo does.
+const settingsFile = path.join(outputRoot, ".settings.json");
+const settings = JSON.stringify({ quality, effort: 4 });
+const settingsChanged = !fs.existsSync(settingsFile) || fs.readFileSync(settingsFile, "utf8") !== settings;
 
 function listWebp(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -31,7 +37,7 @@ for (const source of sources) {
   for (const width of variantWidths) {
     const target = path.join(outputRoot, `w${width}`, relative);
     wanted.add(path.resolve(target));
-    if (fs.existsSync(target) && fs.statSync(target).mtimeMs >= sourceTime) continue;
+    if (!settingsChanged && fs.existsSync(target) && fs.statSync(target).mtimeMs >= sourceTime) continue;
     jobs.push({ source, target, width });
   }
 }
@@ -48,6 +54,8 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: Math.max(2, os.cpus().length) }, worker));
+fs.mkdirSync(outputRoot, { recursive: true });
+fs.writeFileSync(settingsFile, settings);
 
 // Drop variants whose source picture was removed.
 let removed = 0;
