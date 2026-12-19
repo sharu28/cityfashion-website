@@ -7,8 +7,9 @@ import {
   normalizeSriLankaMobile,
   OrderValidationError,
 } from "@/lib/order-domain";
-import { getOrderEmailSender, getOrdersDb } from "@/lib/cloudflare-bindings";
+import { getOrderEmailSender, getOrdersDb, runAfterResponse } from "@/lib/cloudflare-bindings";
 import { createD1OrderRepository } from "@/lib/d1-order-repository";
+import { createMetaConversionsSender, type MetaConversionsSender, readCookie } from "@/lib/meta-conversions";
 import { createCloudflareOrderNotifier } from "@/lib/order-email";
 import { OrderRateLimitError, submitOrder } from "@/lib/order-service";
 
@@ -22,6 +23,33 @@ function response(message: string, status: number) {
 
 function clientIp(request: Request) {
   return request.headers.get("cf-connecting-ip")?.trim() || "unknown";
+}
+
+/** The order page sends the buyer's cookie choice. Only "granted" turns the Conversions API on. */
+const trackingConsentHeader = "x-tracking-consent";
+
+function metaConversions(request: Request): MetaConversionsSender | undefined {
+  if (request.headers.get(trackingConsentHeader) !== "granted") return undefined;
+
+  const cookies = request.headers.get("cookie");
+  const ipAddress = request.headers.get("cf-connecting-ip")?.trim();
+  const sender = createMetaConversionsSender({
+    ...(ipAddress ? { ipAddress } : {}),
+    userAgent: request.headers.get("user-agent")?.slice(0, 512) || undefined,
+    fbp: readCookie(cookies, "_fbp"),
+    fbc: readCookie(cookies, "_fbc"),
+    sourceUrl: request.headers.get("referer") || undefined,
+  });
+  if (!sender) return undefined;
+
+  // Sent after the response, so the buyer never waits on Meta.
+  return {
+    async sendPurchase(order) {
+      runAfterResponse(
+        sender.sendPurchase(order).catch((error) => console.error("Meta Conversions API purchase failed.", error)),
+      );
+    },
+  };
 }
 
 function validationMessage(code: OrderValidationError["code"]) {
@@ -71,6 +99,7 @@ export async function POST(request: Request) {
       identityHash,
       notifier: createCloudflareOrderNotifier(getOrderEmailSender()),
       repository: createD1OrderRepository(getOrdersDb()),
+      conversions: metaConversions(request),
     });
 
     return NextResponse.json(receipt, { status: 201 });

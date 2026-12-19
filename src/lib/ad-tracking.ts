@@ -4,7 +4,8 @@
  * Rules:
  * - Measurement is on by default. The Meta Pixel loads on the first page view, unless the visitor
  *   turned it off on the cookie card ("declined"). The owner's dashboard is never measured.
- * - No advanced matching: nothing here ever sends a name, a phone number or any other personal data.
+ * - No advanced matching in the browser: nothing here ever sends a name, a phone number or any other
+ *   personal data. (The server's Conversions API sends a hashed WhatsApp number: see meta-conversions.ts.)
  * - Only style numbers, style names, pieces, prices in LKR and the public order number are sent.
  */
 
