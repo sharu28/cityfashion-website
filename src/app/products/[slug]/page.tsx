@@ -13,8 +13,8 @@ import { SectionTitle } from "@/components/section-title";
 import { allProducts, buildWhatsAppLink, formatLkr, getProduct, getRelatedProducts, isDealProduct } from "@/lib/catalog";
 import { bundleDealFor, bundleDealLabel, dealSaving } from "@/lib/offer";
 import { colorOptions } from "@/lib/product-colors";
-import { shareMetadata } from "@/lib/share-metadata";
-import { getAbsoluteUrl, siteName } from "@/lib/site";
+import { productShareImage, shareMetadata } from "@/lib/share-metadata";
+import { siteName } from "@/lib/site";
 
 type ProductPageProps = {
   params: Promise<{
@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
       `/products/${product.slug}`,
       `${product.title} | ${siteName}`,
       description,
-      product.coverImage ? { url: getAbsoluteUrl(product.coverImage), alt: product.title } : undefined,
+      productShareImage(product),
     ),
   };
 }

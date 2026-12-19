@@ -171,7 +171,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="how-ordering-works" className="border-t border-[var(--line)] bg-white py-14 sm:py-20">
+      <section id="how-to-order" aria-labelledby="how-ordering-works" className="scroll-mt-16 border-t border-[var(--line)] bg-white py-14 sm:py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <h2
             id="how-ordering-works"

@@ -47,26 +47,34 @@ export function DealClaims({ bundleDeal, maxPercentOff }: { bundleDeal: BundleDe
 }
 
 /**
- * Beside the deals heading: when the offer ends, with the time left in large type.
- * A block on computers, one bold line on phones. Shows nothing once the offer has ended.
+ * Beside the deals heading: a soft rounded pill with a live dot, the time left in bold
+ * and the end date. The same pill on phones and computers. Shows nothing once the offer has ended.
  */
 export function DealCountdown() {
   const { active, timeLeft } = useOfferClock();
   if (!active) return null;
 
   return (
-    <>
-      <p className="mt-4 text-sm font-bold text-[var(--deal)] lg:hidden">
-        Ends {offerEndLabel}
-        {timeLeft ? <span className="font-semibold text-[var(--ink)]"> · {timeLeft}</span> : null}
-      </p>
-      <div className="hidden min-w-64 shrink-0 bg-[var(--deal)] px-6 py-5 text-white lg:block">
-        <p className="text-sm font-medium text-white/85">Offer ends {offerEndLabel}</p>
-        <p className="mt-1 min-h-[2.75rem] text-[2.5rem] font-bold leading-none tabular-nums tracking-[-0.03em]">
+    <div
+      data-deal-countdown
+      className="mt-5 inline-flex max-w-full items-center gap-3 self-start rounded-full bg-white py-2 pl-3 pr-5 shadow-[0_1px_2px_rgba(0,0,0,0.06),0_6px_20px_-8px_rgba(200,64,42,0.35)] ring-1 ring-[var(--deal)]/15 lg:mt-0 lg:shrink-0 lg:self-end lg:py-3 lg:pl-4 lg:pr-6"
+    >
+      <span aria-hidden className="relative grid size-8 shrink-0 place-items-center rounded-full bg-[var(--deal)] text-white lg:size-10">
+        <span className="absolute inset-0 animate-ping rounded-full bg-[var(--deal)] opacity-25 motion-reduce:hidden" />
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="relative">
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2.5 2M9.5 2.5h5" />
+        </svg>
+      </span>
+      <span className="flex min-w-0 flex-col leading-tight">
+        <span className="min-h-[1.25em] whitespace-nowrap text-lg font-bold tabular-nums tracking-[-0.02em] text-[var(--deal)] lg:text-2xl">
           {timeLeft ?? "\u00a0"}
-        </p>
-      </div>
-    </>
+        </span>
+        <span className="whitespace-nowrap text-xs font-medium text-[var(--text-soft)] lg:text-[0.8125rem]">
+          Offer ends {offerEndLabel}
+        </span>
+      </span>
+    </div>
   );
 }
 

@@ -18,7 +18,7 @@ export function shareMetadata(
   path: string,
   title: string,
   description: string,
-  productImage?: { url: string; alt: string },
+  productImage?: { url: string; alt: string; width?: number; height?: number; type?: string },
 ): Pick<Metadata, "openGraph" | "twitter"> {
   return {
     openGraph: {
@@ -28,7 +28,8 @@ export function shareMetadata(
       url: getAbsoluteUrl(path),
       title,
       description,
-      images: productImage ? [productImage, catalogShareImage] : [catalogShareImage],
+      // Only one picture, so WhatsApp and Facebook never pick the catalog cover over the style.
+      images: [productImage ?? catalogShareImage],
     },
     twitter: {
       card: "summary_large_image",
@@ -36,5 +37,22 @@ export function shareMetadata(
       description,
       images: [productImage ?? catalogShareImage],
     },
+  };
+}
+
+/**
+ * The 1200x630 JPEG made for each style by scripts/make-share-images.mjs.
+ * WhatsApp often shows no picture for the WebP gallery photos, so link previews use this.
+ */
+export function productShareImage(product: { slug: string; title: string; coverImage: string | null }) {
+  if (!product.coverImage) return undefined;
+  if (!product.coverImage.startsWith("/products/")) {
+    return { url: product.coverImage, alt: product.title };
+  }
+  return {
+    url: getAbsoluteUrl(`/products/${product.slug}/share.jpg`),
+    ...catalogShareSize,
+    type: "image/jpeg",
+    alt: product.title,
   };
 }
