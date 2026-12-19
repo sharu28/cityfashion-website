@@ -1,6 +1,6 @@
 import products from "../../data/generated/products.generated.json";
 import { compareDeals } from "@/lib/offer";
-import { company, whatsappUrl } from "@/lib/site";
+import { company, siteUrl, whatsappUrl } from "@/lib/site";
 
 export const categories = [
   {
@@ -223,9 +223,23 @@ export const getProduct = (slug: string) => allProducts.find((product) => produc
 export const getRelatedProducts = (product: CatalogProductView, limit = 4) =>
   allProducts.filter((item) => item.category === product.category && item.slug !== product.slug).slice(0, limit);
 
+/** Campaign code for order links that ride inside the site's own WhatsApp message (experiment E7). */
+export const whatsappOrderLinkSource = "wq8t";
+
+/**
+ * An order link that fills the cart with 6 pieces of one style, e.g.
+ * `https://cityfashion.shop/order?styles=3505:6&utm_source=wq8t`. Spaces in a style number become dashes.
+ */
+export const buildOrderLink = (productId: string, source = whatsappOrderLinkSource) => {
+  const style = productId.trim().replace(/\s+/g, "-");
+  return `${siteUrl}/order?styles=${encodeURIComponent(style)}:6&utm_source=${source}`;
+};
+
 export const buildWhatsAppLink = (product?: CatalogProductView | CatalogProduct) => {
+  // A style message carries its own order link, so the shop can answer "tap the link in your message"
+  // and the buyer only types a name and number.
   const message = product
-    ? `Hello City Fashion, I want ${product.title} (${product.id}). Please send price, colors, and order details.`
+    ? `Hello City Fashion, I want ${product.title} (${product.id}). Please send price, colors, and order details.\n\nOrder link (6 pieces): ${buildOrderLink(product.id)}`
     : "Hello City Fashion, please send your latest wholesale styles and prices.";
 
   return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
