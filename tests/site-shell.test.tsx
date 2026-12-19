@@ -25,7 +25,7 @@ describe("site shell", () => {
     render(<CategoryTabs activeSlug="frocks" />);
 
     expect(screen.getByRole("link", { name: "Frocks" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "All" })).toHaveAttribute("href", "/#all-styles");
+    expect(screen.getByRole("link", { name: "All styles" })).toHaveAttribute("href", "/#all-styles");
   });
 
   it("whatsapp float links to the shop number", () => {
