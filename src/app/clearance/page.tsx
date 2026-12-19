@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ClearanceGallery } from "@/components/clearance-gallery";
 import { CategoryTabs } from "@/components/category-tabs";
@@ -22,16 +23,28 @@ export const metadata: Metadata = {
 export default function ClearancePage() {
   return (
     <main className="pb-16">
-      <CategoryTabs activeSlug="clearance" className="mt-6" />
-      <section className="mx-auto max-w-[1440px] px-4 pb-8 pt-10 sm:px-6 sm:pt-14 lg:px-10">
-        <h1 className="text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">Clearance collection</h1>
-        <p className="mt-4 max-w-xl text-sm leading-6 text-[var(--text-soft)] sm:text-base">
-          Pick a look for your shop. Send us the photo to check today&apos;s offer, colours and sizes.
-        </p>
-        <p className="mt-3 text-xs text-[var(--text-soft)]">Prices and order quantities are confirmed on WhatsApp.</p>
-      </section>
+      <nav aria-label="Breadcrumb" className="px-4 pt-4 text-xs text-[var(--text-soft)] sm:px-6 lg:px-10">
+        <Link href="/" className="hover:text-[var(--ink)]">
+          Home
+        </Link>
+        <span aria-hidden> / </span>
+        <span className="text-[var(--ink)]">Clearance</span>
+      </nav>
 
-      <ClearanceGallery />
+      <header className="px-4 pt-5 sm:px-6 sm:pt-8 lg:px-10">
+        <h1 className="text-[2.25rem] font-bold leading-[0.95] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[4rem]">
+          Clearance
+        </h1>
+        <p className="mt-2.5 text-sm text-[var(--text-soft)] sm:text-base">
+          {styles.length} {styles.length === 1 ? "style" : "styles"} · Ask for today&apos;s offer on WhatsApp
+        </p>
+      </header>
+
+      <CategoryTabs activeSlug="clearance" className="mt-5" />
+
+      <div className="mt-6">
+        <ClearanceGallery />
+      </div>
     </main>
   );
 }
