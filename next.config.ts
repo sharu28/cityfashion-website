@@ -58,6 +58,11 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  experimental: {
+    // Put the stylesheet (~12 KB compressed) inside the page instead of a separate file, so a
+    // phone on a slow connection can draw the page without waiting for one more download.
+    inlineCss: true,
+  },
 };
 
 export default nextConfig;
