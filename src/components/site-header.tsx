@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { useOrderCart } from "@/components/order-cart-provider";
 import { allProducts, buildWhatsAppLink, populatedCategories } from "@/lib/catalog";
@@ -244,9 +245,27 @@ export function SiteHeader() {
         </div>
       ) : null}
 
-      {menuOpen ? (
-        <div id={menuId} className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-white xl:hidden">
-          <nav aria-label="Menu" className="mx-auto max-w-xl px-4 pb-10 pt-4 sm:px-6">
+      {/* Rendered on the body: the header's blur would otherwise trap a fixed panel inside it. */}
+      {menuOpen ? createPortal(
+        <div
+          id={menuId}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="fixed inset-0 z-[70] overflow-y-auto bg-white xl:hidden"
+        >
+          <div className="sticky top-0 flex h-14 items-center justify-between border-b border-[var(--line)] bg-white px-2 sm:px-4">
+            <span className="px-3 text-[0.95rem] font-bold uppercase tracking-[0.22em]">{company.name}</span>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full hover:bg-[var(--fill)]"
+            >
+              <CloseIcon />
+            </button>
+          </div>
+          <nav aria-label="Menu links" className="mx-auto max-w-xl px-4 pb-10 pt-4 sm:px-6">
             <ul className="grid grid-cols-2 gap-2">
               {sectionLinks.map((link) => (
                 <li key={link.href}>
@@ -305,7 +324,8 @@ export function SiteHeader() {
               Ask on WhatsApp
             </a>
           </nav>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </header>
   );

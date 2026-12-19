@@ -21,6 +21,25 @@ describe("site shell", () => {
     expect(orderLink).toHaveAttribute("href", "/order");
   });
 
+  it("the menu button opens a full menu, and search opens in the header", async () => {
+    const { fireEvent, within } = await import("@testing-library/react");
+    render(
+      <OrderCartProvider>
+        <SiteHeader />
+      </OrderCartProvider>,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const menu = screen.getByRole("dialog", { name: "Menu" });
+    expect(menu.parentElement).toBe(document.body);
+    expect(within(menu).getByRole("link", { name: /Frocks/ })).toHaveAttribute("href", "/category/frocks");
+
+    fireEvent.click(screen.getAllByRole("button", { name: "Close menu" })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Search styles" }));
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search styles" }), { target: { value: "4125" } });
+    expect(await screen.findByRole("link", { name: /Style 4125/ })).toHaveAttribute("href", expect.stringContaining("/products/"));
+  });
+
   it("category tabs mark the active category", () => {
     render(<CategoryTabs activeSlug="frocks" />);
 
