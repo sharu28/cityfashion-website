@@ -10,7 +10,7 @@ import { useOrderLine, useOrderSplits } from "@/components/order-sizes-provider"
 import { ProductGrid } from "@/components/product-grid";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
-import { ecommerceProperties } from "@/lib/ad-tracking";
+import { ecommerceProperties, hasTrackingConsent } from "@/lib/ad-tracking";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 import { allProducts, type CatalogProductView, formatLkr, newArrivals } from "@/lib/catalog";
 import { freePieceLabel, freePiecesFor, offerEndLabel } from "@/lib/offer";
@@ -275,7 +275,11 @@ export function OrderPage() {
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          // The server sends the order to Meta only when the buyer did not turn measurement off.
+          "X-Tracking-Consent": hasTrackingConsent() ? "granted" : "declined",
+        },
         body: JSON.stringify(payload),
       });
       const result = (await response.json()) as OrderReceipt & { message?: string };

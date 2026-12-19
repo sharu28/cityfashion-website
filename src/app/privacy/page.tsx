@@ -26,7 +26,7 @@ export default function PrivacyPage() {
             Meta Pixel (Facebook and Instagram) also gets the pages you open, the styles you view or add, and, when you place an order, the order number, pieces and product total. This helps us see which ads bring orders.
           </p>
           <p className="mt-3">
-            We never send your name or WhatsApp number to Google or Meta. The order number is not sent if you turn cookies off. Google Analytics event-level and user-level data is configured to be retained for 14 months.
+            When you place an order, our server also sends Meta the same order details with your WhatsApp number in a scrambled (hashed) form, your IP address and browser type, so Meta can match the order to an ad you saw. We never send your name to Google or Meta, and never send your WhatsApp number to Google. None of this is sent if you turn cookies off. Google Analytics event-level and user-level data is configured to be retained for 14 months.
           </p>
           <p className="mt-3">
             We also keep simple counts on our own system, such as how many times a page was opened or a style was added to an order. These counts use no cookies and no visitor ID. They do not include your name, WhatsApp number, IP address, or device details.

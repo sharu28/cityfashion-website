@@ -4,6 +4,7 @@ import {
   OrderValidationError,
   validatePlaceOrderPayload,
 } from "@/lib/order-domain";
+import type { MetaConversionsSender } from "@/lib/meta-conversions";
 import { freePiecesFor, isOfferActive } from "@/lib/offer";
 import { orderedSizes, parseSizeRange, type SizeQuantity } from "@/lib/sizes";
 
@@ -70,6 +71,8 @@ export async function submitOrder(
     identityHash: string;
     notifier: OrderNotifier;
     repository: OrderRepository;
+    /** Meta Conversions API. Left out when off, or when the buyer turned measurement off. */
+    conversions?: MetaConversionsSender;
     /** The server clock. Only tests pass their own. */
     now?: () => Date;
   },
@@ -133,6 +136,20 @@ export async function submitOrder(
       });
     } catch (error) {
       console.error("Order email notification failed.", error);
+    }
+
+    if (dependencies.conversions) {
+      try {
+        await dependencies.conversions.sendPurchase({
+          publicNumber: receipt.publicNumber,
+          productTotalLkr: receipt.productTotalLkr,
+          createdAt: receipt.createdAt,
+          whatsappPhone,
+          items: items.map(({ productId, unitPriceLkr, quantity }) => ({ productId, unitPriceLkr, quantity })),
+        });
+      } catch (error) {
+        console.error("Meta Conversions API purchase failed.", error);
+      }
     }
   }
 

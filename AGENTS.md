@@ -196,7 +196,7 @@ Important:
 - Always run `npm run import-products` before pushing
 - Commit generated assets in `public/products`
 - Commit generated data in `data/generated/products.generated.json`
-- Worker vars live in `wrangler.jsonc`; the one secret (`ORDER_RATE_LIMIT_SALT`) only via `npx wrangler secret put`; order email uses the `ORDER_EMAIL` send_email binding (no key)
+- Worker vars live in `wrangler.jsonc`; secrets (`ORDER_RATE_LIMIT_SALT`, `META_CAPI_ACCESS_TOKEN`) only via `npx wrangler secret put`; order email uses the `ORDER_EMAIL` send_email binding (no key)
 - Schema changes: add a new file in `migrations/`, then `npm run db:migrate:remote`
 - Before pushing order or admin changes, run `npm test` and `npm run test:e2e` (the E2E run builds the Worker and uses only fake local values)
 - GitHub: push as `sharu28` (`gh auth switch --hostname github.com --user sharu28`); `ceylonmobility` cannot see this repo

@@ -39,8 +39,9 @@
       "name": "ORDER_EMAIL"
     }
   ],
-  // Public, non-secret settings. The one secret (ORDER_RATE_LIMIT_SALT) is added
-  // with `npx wrangler secret put ORDER_RATE_LIMIT_SALT` and never stored in this file.
+  // Public, non-secret settings. Secrets are added with `npx wrangler secret put <NAME>` and never
+  // stored in this file: ORDER_RATE_LIMIT_SALT, and META_CAPI_ACCESS_TOKEN (Meta Conversions API;
+  // orders are not sent to Meta server-side until it is set).
   "vars": {
     "ADMIN_EMAIL": "sharukesh.seker@gmail.com",
     "ORDER_NOTIFICATION_EMAIL": "sharukesh.seker@gmail.com",

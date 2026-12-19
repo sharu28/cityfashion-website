@@ -15,3 +15,12 @@ export function getOrderEmailSender(): OrderEmailSender | undefined {
   const binding = getCloudflareContext().env.ORDER_EMAIL;
   return binding ? { send: (message) => binding.send(message) } : undefined;
 }
+
+/** Lets work finish after the response is sent, so the buyer does not wait for it. */
+export function runAfterResponse(work: Promise<unknown>) {
+  try {
+    getCloudflareContext().ctx.waitUntil(work);
+  } catch {
+    // No Worker context (local tools): the promise still runs on its own.
+  }
+}
