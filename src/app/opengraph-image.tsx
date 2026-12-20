@@ -12,7 +12,8 @@ export const contentType = "image/png";
 export default async function OpenGraphImage() {
   const [photo, icon] = await Promise.all([
     readFile(join(process.cwd(), "public/share-catalog-cover.png"), "base64"),
-    readFile(join(process.cwd(), "src/app/apple-icon.png"), "base64"),
+    // The mannequin brand mark (src/app/icon.png), shown beside the shop name.
+    readFile(join(process.cwd(), "src/app/icon.png"), "base64"),
   ]);
 
   return new ImageResponse(
@@ -30,7 +31,7 @@ export default async function OpenGraphImage() {
         >
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders directly to PNG. */}
-            <img src={`data:image/png;base64,${icon}`} width={64} height={64} alt="" style={{ borderRadius: 12 }} />
+            <img src={`data:image/png;base64,${icon}`} width={72} height={72} alt="" style={{ borderRadius: 16 }} />
             <div style={{ fontSize: 32, fontWeight: 700 }}>{company.name}</div>
           </div>
 

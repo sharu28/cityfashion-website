@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,6 +14,7 @@ import {
   placedItemFreePieces,
 } from "@/lib/placed-order";
 import { freePieceLabel } from "@/lib/offer";
+import { trackGenerateLead } from "@/lib/analytics";
 
 const steps = ["Order placed", "Staff call you", "Order sent"];
 
@@ -210,6 +213,15 @@ function SendOrderButton({ order }: { order: PlacedOrder }) {
         href={buildPlacedOrderWhatsAppLink(order)}
         target="_blank"
         rel="noreferrer"
+        onClick={() =>
+          trackGenerateLead(
+            {
+              style: order.items.map((item) => item.productId).join(","),
+              pieces: order.items.reduce((total, item) => total + item.quantity, 0),
+            },
+            order.reference,
+          )
+        }
         className="flex min-h-13 w-full items-center justify-center gap-2.5 bg-[var(--whatsapp)] px-6 text-sm font-semibold text-white transition hover:brightness-110"
       >
         <svg
