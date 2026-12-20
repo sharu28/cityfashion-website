@@ -31,7 +31,7 @@ const mono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Wholesale ladies wear`,
+    default: `${siteName} | Wholesale Ladies Wear, Pettah, Colombo 11`,
     template: `%s | ${siteName}`,
   },
   description: siteDescription,

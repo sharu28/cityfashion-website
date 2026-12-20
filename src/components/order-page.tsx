@@ -11,7 +11,7 @@ import { ProductGrid } from "@/components/product-grid";
 import { QuantityInput } from "@/components/quantity-input";
 import { SizeQuantityRows } from "@/components/size-quantity-rows";
 import { ecommerceProperties } from "@/lib/ad-tracking";
-import { trackAnalyticsEvent } from "@/lib/analytics";
+import { trackAnalyticsEvent, trackGenerateLead } from "@/lib/analytics";
 import { allProducts, type CatalogProductView, formatLkr, newArrivals } from "@/lib/catalog";
 import { freePieceLabel, freePiecesFor, offerEndLabel } from "@/lib/offer";
 import { MIN_ORDER_QUANTITY } from "@/lib/order-cart";
@@ -292,6 +292,15 @@ export function OrderPage() {
 
       idempotency.current = null;
       const order = toPlacedOrder(result, payload.items);
+      // GA4 lead for this order (owner marks it as a key event). Counted once per order;
+      // the confirmation WhatsApp button uses the same guard, so a tap there cannot double-count.
+      trackGenerateLead(
+        {
+          style: summary.lines.map((line) => productBySlug.get(line.productSlug)?.id ?? line.productSlug).join(","),
+          pieces: summary.itemCount,
+        },
+        order.reference,
+      );
       savePlacedOrder(order);
       window.history.replaceState(null, "", `/order?${placedOrderParam}=${encodeURIComponent(order.reference)}`);
       setPlacedOrder(order);
