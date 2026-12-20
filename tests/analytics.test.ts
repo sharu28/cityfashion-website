@@ -162,4 +162,19 @@ describe("funnel tracking in the browser", () => {
     expect(fetchMock).toHaveBeenCalledWith("/api/events", expect.objectContaining({ method: "POST", keepalive: true }));
     vi.unstubAllGlobals();
   });
+
+  it("sends generate_lead once per order, with style and pieces and no funnel call", async () => {
+    const gtag = vi.fn();
+    window.gtag = gtag;
+    const { trackGenerateLead } = await loadAnalytics();
+
+    trackGenerateLead({ style: "4125", pieces: 12 }, "CF-1001");
+    trackGenerateLead({ style: "4125", pieces: 12 }, "CF-1001");
+    trackGenerateLead({ style: "4130", pieces: 6 }, "CF-1002");
+
+    const leadCalls = gtag.mock.calls.filter(([kind, name]) => kind === "event" && name === "generate_lead");
+    expect(leadCalls).toHaveLength(2);
+    expect(leadCalls[0][2]).toEqual(expect.objectContaining({ style: "4125", pieces: 12 }));
+    expect(beacon).not.toHaveBeenCalled();
+  });
 });

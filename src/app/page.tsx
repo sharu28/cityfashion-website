@@ -20,9 +20,19 @@ import {
 } from "@/lib/catalog";
 import { bundleDealFor, maxDealPercentOff, maxDealSaving } from "@/lib/offer";
 import { catalogShareDescription, catalogShareTitle, shareMetadata } from "@/lib/share-metadata";
-import { company, formattedWhatsAppNumber, getAbsoluteUrl, phoneNumber, siteDescription, whatsappUrl } from "@/lib/site";
+import {
+  company,
+  formattedWhatsAppNumber,
+  getAbsoluteUrl,
+  phoneNumber,
+  shopLandlineNumber,
+  shopMobileNumber,
+  siteDescription,
+  whatsappUrl,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
+  title: { absolute: catalogShareTitle },
   alternates: {
     canonical: "/",
   },
@@ -35,21 +45,38 @@ const businessStructuredData = {
   "@type": "ClothingStore",
   "@id": getAbsoluteUrl("/#business"),
   name: company.name,
-  description: siteDescription,
+  description: `${siteDescription} Wholesale ladies wear shop in Pettah, Colombo 11.`,
   url: getAbsoluteUrl(),
-  telephone: phoneNumber,
+  logo: getAbsoluteUrl("/icon.png"),
+  image: getAbsoluteUrl("/icon.png"),
+  telephone: shopMobileNumber,
+  priceRange: "LKR",
   address: {
     "@type": "PostalAddress",
     streetAddress: company.streetAddress,
     addressLocality: company.addressLocality,
+    postalCode: company.postalCode,
     addressCountry: "LK",
   },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    telephone: phoneNumber,
-    url: whatsappUrl,
-  },
+  openingHours: "Mo-Sa 09:00-19:00",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: shopMobileNumber,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: shopLandlineNumber,
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: phoneNumber,
+      url: whatsappUrl,
+    },
+  ],
 };
 
 const orderingSteps = [

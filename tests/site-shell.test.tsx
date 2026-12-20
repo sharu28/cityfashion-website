@@ -17,6 +17,9 @@ describe("site shell", () => {
     );
 
     expect(screen.getByRole("link", { name: /City Fashion home/ })).toHaveAttribute("href", "/");
+    expect(decodeURIComponent(screen.getByAltText("City Fashion").getAttribute("src") ?? "")).toContain(
+      "/brand/mannequin-icon.png",
+    );
     const orderLink = screen.getByRole("link", { name: /Order, 0 styles/ });
     expect(orderLink).toHaveAttribute("href", "/order");
   });

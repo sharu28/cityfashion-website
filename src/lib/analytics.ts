@@ -169,6 +169,29 @@ export function trackAnalyticsEvent(name: string, properties: AnalyticsPropertie
   }
 }
 
+const generateLeadSentThisTab = new Set<string>();
+
+/**
+ * GA4 `generate_lead` for a placed order: fired when the order is submitted and again
+ * allowed on the confirmation WhatsApp button, so it is counted once per order reference.
+ * Params carry only style numbers and the piece count, never the buyer's details.
+ */
+export function trackGenerateLead(properties: AnalyticsProperties = {}, orderReference?: string) {
+  if (typeof window === "undefined") return;
+  const key = orderReference ? `generate_lead:${orderReference}` : null;
+  if (key) {
+    if (generateLeadSentThisTab.has(key)) return;
+    try {
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      // Storage blocked: the in-memory set below still stops a second send on this page.
+    }
+    generateLeadSentThisTab.add(key);
+  }
+  trackAnalyticsEvent("generate_lead", properties);
+}
+
 export function trackAnalyticsEventBeforeNavigation(
   name: string,
   properties: AnalyticsProperties,

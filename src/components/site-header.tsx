@@ -130,9 +130,15 @@ export function SiteHeader() {
             href="/"
             aria-label={`${company.name} home`}
             onClick={closeAll}
-            className="truncate px-1 text-[0.95rem] font-bold uppercase tracking-[0.22em] sm:px-2 xl:px-0"
+            className="flex min-w-0 items-center gap-2 px-1 sm:px-2 xl:px-0"
           >
-            {company.name}
+            <Image src="/brand/mannequin-icon.png" alt="City Fashion" width={32} height={32} className="size-8 shrink-0 rounded-md object-cover" priority />
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[0.95rem] font-bold uppercase tracking-[0.22em]">{company.name}</span>
+              <span className="hidden text-[0.625rem] font-medium normal-case tracking-normal text-[var(--text-soft)] lg:block">
+                Wholesale ladies wear · Pettah, Colombo 11
+              </span>
+            </span>
           </Link>
         </div>
 
@@ -255,7 +261,10 @@ export function SiteHeader() {
           className="fixed inset-0 z-[70] overflow-y-auto bg-white xl:hidden"
         >
           <div className="sticky top-0 flex h-14 items-center justify-between border-b border-[var(--line)] bg-white px-2 sm:px-4">
-            <span className="px-3 text-[0.95rem] font-bold uppercase tracking-[0.22em]">{company.name}</span>
+            <span className="flex items-center gap-2 px-3">
+              <Image src="/brand/mannequin-icon.png" alt="City Fashion" width={32} height={32} className="size-8 rounded-md object-cover" />
+              <span className="text-[0.95rem] font-bold uppercase tracking-[0.22em]">{company.name}</span>
+            </span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}

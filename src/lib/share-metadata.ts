@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 
 import { formattedWhatsAppNumber, getAbsoluteUrl, siteDescription, siteName } from "@/lib/site";
 
-export const catalogShareAlt = "City Fashion wholesale ladies wear catalog";
+export const catalogShareAlt = "City Fashion wholesale ladies wear, Pettah, Colombo 11";
 export const catalogShareSize = { width: 1200, height: 630 };
-export const catalogShareTitle = `${siteName} | Wholesale ladies wear`;
+export const catalogShareTitle = `${siteName} | Wholesale Ladies Wear, Pettah, Colombo 11`;
 export const catalogShareDescription = `${siteDescription} WhatsApp ${formattedWhatsAppNumber}.`;
 
 const catalogShareImage = {
-  url: getAbsoluteUrl("/opengraph-image?v=2"),
+  url: getAbsoluteUrl("/opengraph-image?v=3"),
   ...catalogShareSize,
   type: "image/png",
   alt: catalogShareAlt,

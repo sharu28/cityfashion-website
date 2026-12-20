@@ -3153,5 +3153,39 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3540": {
+    "slug": "style-3540-big-flower-print-viscose-coord-set",
+    "title": "Style 3540 Big Flower Print Viscose Coord Set",
+    "category": "top-and-pant-sets",
+    "startingPrice": "Rs. 2,850",
+    "unitPriceLkr": 2850,
+    "moq": "6 pcs",
+    "description": "Relaxed shirt-collar kurta in soft printed viscose with a big white flower print, button front and three-quarter sleeves, with matching tapered pants. 5 colours.",
+    "imageOrder": [
+      "01-d3540-mustard.webp",
+      "02-d3540-magenta.webp",
+      "03-d3540-teal.webp",
+      "04-d3540-royal-blue.webp",
+      "05-d3540-grey-blue.webp",
+      "06-d3540-mustard-neckline.webp",
+      "07-d3540-mustard-print-sleeve.webp",
+      "08-d3540-mustard-pant.webp",
+      "09-d3540-mustard-back.webp"
+    ],
+    "colors": [
+      "Mustard",
+      "Magenta",
+      "Teal",
+      "Royal Blue",
+      "Grey Blue"
+    ],
+    "notes": "Saga, City Fashion WhatsApp group, 17 Dec 2026 (msgs 126884-126889). Odoo product.template 652 'D 3540 Indian Printed Viscose Coord Set' (B-220-B5-3540): cost 1,790, list 4,550, 28 on hand. Wholesale Rs 2,850 = cost x1.6 rounded down to 50 (owner rule); MOQ 6. Fabric viscose per Odoo name. Owner 17 Dec: same studio setup as D3535 (warm-grey seamless, studio lighting, W49 #33 pose style); this design gets its own model face. Folded photo layout: top row magenta, teal, royal blue; bottom row mustard (= dummy), grey blue. Owner revision: studio first picture rejected as looking off; user requested a natural background from saved Pinterest inspiration. Selected W49 #14 palm-garden setting, existing generated model identity preserved. One outdoor first-picture revision made with built-in imagegen; first-picture approval pending before colours/details. Studio version archived in99-rejected. Owner rejected the garden edit as artificial and asked for a different model and a fresh start using the usual approved-image workflow prompts. Studio/custom photo_treatment override removed. New first picture uses the unmodified pipeline BASE_TEMPLATE with original garment fronts, fresh identity and W50 #24 natural setting; no previous generated model is supplied as an input. First-picture approval remains pending. Owner rejected v3asuncanny, citing flawless skin and centred subject. V4is a newly generated iPhone-style UGC first picture with explicitly left-third composition, normal visible skin texture, irregular daylight and candid stance. Real garment fronts and environment inspiration only; prior generated model/image not an input. Await owner approval. Owner 19 Dec: rejected the #33 studio pose; picked W50 #29 (real photo, faceless crop on a lawn); generated on Nano Banana 3 via Kie (pipeline/kie_base.py); asked for the natural background; approved base-06-nb3-natural ('Approve, colours on NB3'). Earlier codex iPhone-UGC spec kept in 99-rejected/spec-04-iphone-ugc.json. Owner 19 Dec: discarded the NB3 lawn set before publishing; asked for more natural inspo emulated in NB3; picked W48 #09 (real photo, balcony railing lean).",
+    "odooDesignKey": "D3540",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }

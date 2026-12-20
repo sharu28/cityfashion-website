@@ -146,6 +146,7 @@ export const featuredProducts = [...allProducts].sort((a, b) => badgeScore(b) - 
 
 // Newest launches first: shown at the top of New arrivals and of their category.
 export const spotlightSlugs = [
+  "style-3540-big-flower-print-viscose-coord-set",
   "style-3535-embroidered-shirt-collar-coord-set",
   "style-3534-bead-work-button-coord-set",
   "style-4125-collared-peplum-top",
