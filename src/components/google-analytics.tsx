@@ -38,9 +38,10 @@ export function GoogleAnalytics() {
           `,
         }}
       />
+      {/* The tag file (~180 KB) loads once the page and its photos are in; calls made before then wait in dataLayer. */}
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}
-        strategy="afterInteractive"
+        strategy="lazyOnload"
       />
     </>
   );

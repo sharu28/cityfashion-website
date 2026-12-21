@@ -183,6 +183,16 @@ function onOwnerPages() {
   return window.location.pathname.startsWith("/admin");
 }
 
+/** Runs `run` once the page has fully loaded and the browser is idle. */
+function afterPageLoad(run: () => void) {
+  const whenIdle = () => {
+    if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(run, { timeout: 3000 });
+    else window.setTimeout(run, 1);
+  };
+  if (document.readyState === "complete") whenIdle();
+  else window.addEventListener("load", whenIdle, { once: true });
+}
+
 /**
  * Loads the Meta Pixel, unless the visitor turned it off. Safe to call again: the script is added once.
  * `init` gets the pixel id and nothing else, so no advanced matching data is ever passed.
@@ -202,10 +212,14 @@ export function startMetaPixel() {
     window.fbq = fbq;
     window._fbq ??= fbq;
 
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://connect.facebook.net/en_US/fbevents.js";
-    document.head.appendChild(script);
+    // The pixel file (~100 KB) waits until the page and its photos have loaded, so it does not
+    // compete with them on a slow phone connection. Events sent before then wait in fbq.queue.
+    afterPageLoad(() => {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    });
 
     // No automatic button-click or page-metadata events: only the events named in this file.
     fbq("set", "autoConfig", false, metaPixelId);

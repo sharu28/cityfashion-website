@@ -19,7 +19,12 @@ let pathname = "/";
 vi.mock("next/navigation", () => ({ usePathname: () => pathname }));
 
 const pixelScripts = () => document.querySelectorAll("script[src*='connect.facebook.net']");
-const flush = () => act(async () => void (await new Promise((resolve) => setTimeout(resolve, 0))));
+// The pixel file is added once the page has loaded and the browser is idle, a moment after start-up.
+const tick = () => act(async () => void (await new Promise((resolve) => setTimeout(resolve, 5))));
+const flush = async () => {
+  await tick();
+  await tick();
+};
 
 /** Stands in for the loaded pixel, so calls can be read. */
 function fakePixel() {
