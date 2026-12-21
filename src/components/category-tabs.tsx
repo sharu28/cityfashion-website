@@ -11,6 +11,8 @@ type CategoryTabsProps = {
 type Tab = {
   slug: string;
   name: string;
+  /** Used on smaller desktops, where the full names do not fit on one row. */
+  shortName?: string;
   href: string;
   /** A small round photo, so each pill shows what is inside. */
   image?: string | null;
@@ -39,7 +41,7 @@ function TabIcon({ icon }: { icon: "grid" | "tag" }) {
 
 /**
  * Category pills: a round photo and a short name, so buyers can see they are buttons.
- * One swipeable row on phones; wraps onto two rows on wide screens.
+ * One swipeable row on phones and tablets; on desktop one row that fills the page width edge to edge.
  */
 export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) {
   const tabs: Tab[] = [
@@ -48,6 +50,7 @@ export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) 
     ...populatedCategories.map((category) => ({
       slug: category.slug,
       name: category.name,
+      shortName: category.shortName,
       href: `/category/${category.slug}`,
       image: productsByCategory(category.slug).find((product) => product.coverImage)?.coverImage ?? null,
     })),
@@ -55,7 +58,7 @@ export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) 
 
   return (
     <nav aria-label="Categories" className={`relative ${className}`.trim()}>
-      <ul className="no-scrollbar flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 py-1 sm:scroll-px-6 sm:px-6 lg:flex-wrap lg:overflow-visible lg:px-10">
+      <ul className="no-scrollbar flex snap-x gap-2 overflow-x-auto scroll-px-4 px-4 py-1 sm:scroll-px-6 sm:px-6 lg:scroll-px-10 lg:px-10">
         {tabs.map((tab) => {
           const isActive = tab.slug === activeSlug;
           const isDeal = tab.slug === "clearance";
@@ -65,11 +68,11 @@ export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) 
               ? "border-[var(--deal)]/25 bg-[var(--deal-soft)] text-[var(--deal)] hover:border-[var(--deal)]"
               : "border-[var(--line)] bg-white text-[var(--ink)] hover:border-[var(--ink)]";
           return (
-            <li key={tab.slug} className="snap-start">
+            <li key={tab.slug} className="snap-start xl:flex-auto">
               <Link
                 href={tab.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`group inline-flex h-12 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] ${tone}`}
+                className={`group inline-flex h-12 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full border py-1.5 pl-1.5 pr-4 text-sm font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-[border-color,background-color,transform] duration-150 active:scale-[0.97] xl:w-full xl:justify-center xl:gap-2 xl:pr-3 xl:text-[0.8125rem] min-[1460px]:text-sm ${tone}`}
               >
                 <span
                   className={`relative grid size-9 shrink-0 place-items-center overflow-hidden rounded-full ${
@@ -82,7 +85,14 @@ export function CategoryTabs({ activeSlug, className = "" }: CategoryTabsProps) 
                     <TabIcon icon={tab.icon} />
                   ) : null}
                 </span>
-                {tab.name}
+                {tab.shortName && tab.shortName !== tab.name ? (
+                  <>
+                    <span className="xl:max-[1459px]:hidden">{tab.name}</span>
+                    <span className="hidden xl:max-[1459px]:inline">{tab.shortName}</span>
+                  </>
+                ) : (
+                  tab.name
+                )}
               </Link>
             </li>
           );

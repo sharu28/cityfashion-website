@@ -13,7 +13,7 @@ type ProductTileProps = {
   invert?: boolean;
   /** For cards in the first row of a page: fetch the photo straight away. See ProductPhotoStrip. */
   firstPhotoLoading?: "eager" | "high";
-  /** Off for cards inside a sideways row, so a swipe moves the row. */
+  /** Off for cards inside a sideways row, so a swipe moves the row. Also hides the photo markers, so the names line up. */
   swipePhotos?: boolean;
 };
 
@@ -44,6 +44,7 @@ export function ProductTile({
         imageSizes={imageSizes}
         firstPhotoLoading={firstPhotoLoading}
         swipe={swipePhotos}
+        showMarkers={swipePhotos}
       >
         {isDeal ? (
           <span className="deal-label pointer-events-none absolute left-2 top-2 max-w-[calc(100%-1rem)] px-2.5 py-1.5 text-[0.6875rem] leading-none sm:text-xs">

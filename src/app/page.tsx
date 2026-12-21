@@ -124,7 +124,7 @@ export default function Home() {
             <div className="min-w-0">
               <h2
                 id="retailer-deals-title"
-                className="text-[2.5rem] font-bold leading-[0.92] tracking-[-0.04em] text-[var(--deal)] sm:text-[3.75rem] lg:text-[4.5rem]"
+                className="text-[2.5rem] font-bold leading-[0.92] tracking-[-0.04em] text-[var(--deal)] sm:text-[3.75rem] lg:-ml-[0.06em] lg:text-[4.5rem]"
               >
                 Deals for shops
               </h2>
@@ -137,13 +137,16 @@ export default function Home() {
                   "Special wholesale prices on these styles."
                 )}
               </p>
-              <DealClaims bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
             </div>
-            <DealCountdown />
+            {/* On computers these sit at the right edge, on the same line as the text under the heading. */}
+            <div className="flex flex-col lg:shrink-0 lg:items-end lg:gap-4">
+              <DealClaims bundleDeal={bandBundleDeal} maxPercentOff={maxDealPercentOff(retailerDeals)} />
+              <DealCountdown />
+            </div>
           </div>
 
           <div className="mt-7 sm:mt-9">
-            <ProductRail label="Deal styles" tone="deal" listClassName="reveal-stagger">
+            <ProductRail label="Deal styles" tone="deal" listClassName="reveal-stagger" autoScroll>
               {retailerDeals.map((product) => (
                 <ProductTile
                   key={product.slug}

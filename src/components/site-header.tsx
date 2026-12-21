@@ -217,24 +217,30 @@ export function SiteHeader() {
             </form>
 
             {deferredQuery ? (
-              <div className="mx-auto mt-2 max-w-2xl" aria-live="polite">
+              <div className="mt-4" aria-live="polite">
                 {results.length > 0 ? (
-                  <ul className="max-h-[60vh] divide-y divide-[var(--line)] overflow-y-auto">
+                  <ul className="grid max-h-[calc(100dvh-9.5rem)] grid-cols-2 gap-x-3 gap-y-5 overflow-y-auto pb-2 sm:grid-cols-3 sm:gap-x-4 lg:grid-cols-6">
                     {results.map((product) => (
                       <li key={product.slug}>
                         <Link
                           href={`/products/${product.slug}`}
                           onClick={closeAll}
-                          className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-[var(--fill)]"
+                          className="group block rounded-xl focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--ink)]"
                         >
-                          <span className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-[var(--fill)]">
+                          <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-[var(--fill)]">
                             {product.coverImage ? (
-                              <Image src={product.coverImage} alt="" fill sizes="56px" className="object-cover object-top" />
+                              <Image
+                                src={product.coverImage}
+                                alt=""
+                                fill
+                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 17vw"
+                                className="object-cover object-top"
+                              />
                             ) : null}
                           </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-semibold">{product.title}</span>
-                            <span className="block text-xs text-[var(--text-soft)]">
+                          <span className="mt-2 block px-1">
+                            <span className="line-clamp-2 text-sm font-semibold leading-snug group-hover:underline group-hover:underline-offset-4">{product.title}</span>
+                            <span className="mt-0.5 block text-xs text-[var(--text-soft)]">
                               {product.categoryMeta.name} · from {product.startingPrice}
                             </span>
                           </span>
@@ -243,7 +249,7 @@ export function SiteHeader() {
                     ))}
                   </ul>
                 ) : (
-                  <p className="px-2 py-3 text-sm text-[var(--text-soft)]">No styles found. Try a style code, like 4125.</p>
+                  <p className="mx-auto max-w-2xl px-2 py-3 text-sm text-[var(--text-soft)]">No styles found. Try a style code, like 4125.</p>
                 )}
               </div>
             ) : null}
