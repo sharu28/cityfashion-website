@@ -3187,5 +3187,65 @@
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"
+  },
+  "3005": {
+    "slug": "style-3005-sequin-work-chiffon-long-top",
+    "title": "Style 3005 Sequin Work Chiffon Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 2,650",
+    "unitPriceLkr": 2650,
+    "moq": "6 pcs",
+    "description": "Gathered long top in sheer embroidered fabric with small sequins, a notched neckline and sheer three-quarter sleeves. 4 colours.",
+    "imageOrder": [
+      "01-d3005-black.webp",
+      "02-d3005-red.webp",
+      "03-d3005-slate-blue.webp",
+      "04-d3005-ivory.webp"
+    ],
+    "colors": [
+      "Black",
+      "Red",
+      "Slate Blue",
+      "Ivory"
+    ],
+    "notes": "Saga WhatsApp 7-8 Dec 2026. D#3005 Odoo D 3005 Indian GGT Siffon Work Frock (list 4000). Pictures made 8 Dec (campaign TEMP-BLACK-LACE, tops per owner correction). Wholesale Rs 2,650 = Odoo cost 1,660 x1.6 rounded down to 50 (owner rule); MOQ 6. Owner said publish 21 Dec 2026.",
+    "odooDesignKey": "D3005",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
+  },
+  "3004": {
+    "slug": "style-3004-embroidered-panel-long-top",
+    "title": "Style 3004 Embroidered Panel Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "description": "Straight long top with a floral thread-embroidered panel down the front and small embroidered sprigs. Three-quarter sleeves. 6 colours.",
+    "imageOrder": [
+      "01-d3004-maroon.webp",
+      "02-d3004-black.webp",
+      "03-d3004-bottle-green.webp",
+      "04-d3004-navy.webp",
+      "05-d3004-ivory.webp",
+      "06-d3004-fuchsia.webp"
+    ],
+    "colors": [
+      "Maroon",
+      "Black",
+      "Bottle Green",
+      "Navy",
+      "Ivory",
+      "Fuchsia"
+    ],
+    "notes": "Saga WhatsApp 7-8 Dec 2026. D#3004 Odoo D 3004 Indian Naira Cotton Top (list 3750). Pictures made 8 Dec (campaign TEMP-MAROON-EMB, tops per owner correction). Wholesale Rs 1,950 = Odoo cost 1,220 x1.6 rounded down to 50 (owner rule); MOQ 6. Owner said publish 21 Dec 2026.",
+    "odooDesignKey": "D3004",
+    "odooSyncMode": "website-only",
+    "publicationStatus": "published",
+    "newArrivalApproval": "yes",
+    "retailerDealApproval": "no",
+    "priceSource": "override"
   }
 }
