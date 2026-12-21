@@ -36,7 +36,7 @@ export function DealClaims({ bundleDeal, maxPercentOff }: { bundleDeal: BundleDe
   if (claims.length === 0) return null;
 
   return (
-    <ul data-deal-claims className="mt-5 flex flex-wrap gap-2 text-[0.8125rem] font-semibold sm:text-sm">
+    <ul data-deal-claims className="mt-5 flex flex-wrap gap-2 text-[0.8125rem] font-semibold sm:text-sm lg:mt-0 lg:justify-end">
       {claims.map((claim) => (
         <li key={claim} className="rounded-full border border-[var(--deal)]/30 bg-white px-3.5 py-2 leading-none text-[var(--deal)]">
           {claim}
