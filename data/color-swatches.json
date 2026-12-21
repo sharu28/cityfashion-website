@@ -193,6 +193,50 @@
       "swatch": "/swatches/style-1400-embroidered-viscose-long-top/coral-pink.webp"
     }
   },
+  "style-3004-embroidered-panel-long-top": {
+    "Maroon": {
+      "hex": "#8d1532",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/maroon.webp"
+    },
+    "Black": {
+      "hex": "#16151a",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/black.webp"
+    },
+    "Bottle Green": {
+      "hex": "#1d443d",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/bottle-green.webp"
+    },
+    "Navy": {
+      "hex": "#141632",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/navy.webp"
+    },
+    "Ivory": {
+      "hex": "#eeeae6",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/ivory.webp"
+    },
+    "Fuchsia": {
+      "hex": "#e4025a",
+      "swatch": "/swatches/style-3004-embroidered-panel-long-top/fuchsia.webp"
+    }
+  },
+  "style-3005-sequin-work-chiffon-long-top": {
+    "Black": {
+      "hex": "#171618",
+      "swatch": "/swatches/style-3005-sequin-work-chiffon-long-top/black.webp"
+    },
+    "Red": {
+      "hex": "#8d0b1a",
+      "swatch": "/swatches/style-3005-sequin-work-chiffon-long-top/red.webp"
+    },
+    "Slate Blue": {
+      "hex": "#46576e",
+      "swatch": "/swatches/style-3005-sequin-work-chiffon-long-top/slate-blue.webp"
+    },
+    "Ivory": {
+      "hex": "#dbd4cc",
+      "swatch": "/swatches/style-3005-sequin-work-chiffon-long-top/ivory.webp"
+    }
+  },
   "style-3310-sequin-yoke-short-kurti": {
     "Navy Palm": {
       "hex": "#4e4b38",

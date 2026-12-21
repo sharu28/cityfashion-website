@@ -194,6 +194,64 @@
     "sourceFolder": "1400"
   },
   {
+    "id": "3004",
+    "slug": "style-3004-embroidered-panel-long-top",
+    "title": "Style 3004 Embroidered Panel Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 1,950",
+    "unitPriceLkr": 1950,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Straight long top with a floral thread-embroidered panel down the front and small embroidered sprigs. Three-quarter sleeves. 6 colours.",
+    "colors": [
+      "Maroon",
+      "Black",
+      "Bottle Green",
+      "Navy",
+      "Ivory",
+      "Fuchsia"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3004-embroidered-panel-long-top/01-d3004-maroon.webp",
+      "/products/style-3004-embroidered-panel-long-top/02-d3004-black.webp",
+      "/products/style-3004-embroidered-panel-long-top/03-d3004-bottle-green.webp",
+      "/products/style-3004-embroidered-panel-long-top/04-d3004-navy.webp",
+      "/products/style-3004-embroidered-panel-long-top/05-d3004-ivory.webp",
+      "/products/style-3004-embroidered-panel-long-top/06-d3004-fuchsia.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3004"
+  },
+  {
+    "id": "3005",
+    "slug": "style-3005-sequin-work-chiffon-long-top",
+    "title": "Style 3005 Sequin Work Chiffon Long Top",
+    "category": "embroidered-tops",
+    "startingPrice": "Rs. 2,650",
+    "unitPriceLkr": 2650,
+    "moq": "6 pcs",
+    "fabric": "",
+    "sizeRange": "",
+    "description": "Gathered long top in sheer embroidered fabric with small sequins, a notched neckline and sheer three-quarter sleeves. 4 colours.",
+    "colors": [
+      "Black",
+      "Red",
+      "Slate Blue",
+      "Ivory"
+    ],
+    "merchandisingLane": "new",
+    "images": [
+      "/products/style-3005-sequin-work-chiffon-long-top/01-d3005-black.webp",
+      "/products/style-3005-sequin-work-chiffon-long-top/02-d3005-red.webp",
+      "/products/style-3005-sequin-work-chiffon-long-top/03-d3005-slate-blue.webp",
+      "/products/style-3005-sequin-work-chiffon-long-top/04-d3005-ivory.webp"
+    ],
+    "cloudinaryImages": [],
+    "sourceFolder": "3005"
+  },
+  {
     "id": "3310",
     "slug": "style-3310-sequin-yoke-short-kurti",
     "title": "Style 3310 Sequin Yoke Short Kurti",
