@@ -1257,7 +1257,7 @@
     "odooProductId": 547,
     "odooDesignKey": "D4090",
     "odooSyncMode": "mapped",
-    "publicationStatus": "published",
+    "publicationStatus": "draft",
     "newArrivalApproval": "yes",
     "retailerDealApproval": "no",
     "priceSource": "override"

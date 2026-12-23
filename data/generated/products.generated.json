@@ -2511,43 +2511,6 @@
     "sourceFolder": "4070"
   },
   {
-    "id": "4090",
-    "slug": "style-4090-embroidered-tunic",
-    "title": "Style 4090 Embroidered Tunic",
-    "category": "embroidered-tops",
-    "startingPrice": "Rs. 1,800",
-    "unitPriceLkr": 1800,
-    "moq": "6 pcs",
-    "fabric": "",
-    "sizeRange": "",
-    "description": "Knee-length tiered tunic with a band collar, pearl buttons and gold sleeve embroidery in nine colors for ladies wear retailers.",
-    "colors": [
-      "Magenta Purple",
-      "Royal Blue",
-      "Mustard",
-      "Camel Brown",
-      "Maroon",
-      "White Grey",
-      "Teal",
-      "Cobalt Blue",
-      "Black"
-    ],
-    "merchandisingLane": "new",
-    "images": [
-      "/products/style-4090-embroidered-tunic/01-d4090-magenta-purple-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/02-d4090-royal-blue-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/03-d4090-mustard-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/04-d4090-camel-brown-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/05-d4090-maroon-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/06-d4090-white-grey-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/07-d4090-teal-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/08-d4090-cobalt-blue-embroidered-tunic.webp",
-      "/products/style-4090-embroidered-tunic/09-d4090-black-embroidered-tunic.webp"
-    ],
-    "cloudinaryImages": [],
-    "sourceFolder": "4090"
-  },
-  {
     "id": "4096",
     "slug": "style-4096-embroidered-top-and-pant-set",
     "title": "Style 4096 Embroidered Top and Pant Set",
