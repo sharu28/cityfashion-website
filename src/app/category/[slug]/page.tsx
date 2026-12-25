@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 
 import { CategoryTabs } from "@/components/category-tabs";
 import { ProductBrowser } from "@/components/product-browser";
-import { getCategory, populatedCategories, productsByCategory } from "@/lib/catalog";
+import { categoryHeading, categoryIntroParagraph, categoryMetaDescription, categorySeoTitle, getCategory, populatedCategories, productsByCategory } from "@/lib/catalog";
+import { categoryItemListJsonLd, jsonLdString } from "@/lib/structured-data";
 import { shareMetadata } from "@/lib/share-metadata";
-import { formattedWhatsAppNumber, siteName, whatsappUrl } from "@/lib/site";
+import { formattedWhatsAppNumber, whatsappUrl } from "@/lib/site";
 
 type CategoryPageProps = {
   params: Promise<{
@@ -30,17 +31,18 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return {};
   }
 
-  const description = `${category.intro} Browse ${category.name.toLowerCase()} and build your wholesale order online.`;
+  const description = categoryMetaDescription(category);
+  const seoTitle = categorySeoTitle(category);
 
   return {
-    title: `${category.name}`,
+    title: { absolute: seoTitle },
     description,
     alternates: {
       canonical: `/category/${category.slug}`,
     },
     ...shareMetadata(
       `/category/${category.slug}`,
-      `${category.name} | ${siteName}`,
+      seoTitle,
       `${description} WhatsApp ${formattedWhatsAppNumber}.`,
     ),
   };
@@ -58,6 +60,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
   return (
     <main className="pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(categoryItemListJsonLd(products)) }}
+      />
       <nav aria-label="Breadcrumb" className="px-4 pt-4 text-xs text-[var(--text-soft)] sm:px-6 lg:px-10">
         <Link href="/" className="hover:text-[var(--ink)]">
           Home
@@ -68,8 +74,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
 
       <header className="px-4 pt-5 sm:px-6 sm:pt-8 lg:px-10">
         <h1 className="text-[2.25rem] font-bold leading-[0.95] tracking-[-0.035em] sm:text-[3.25rem] lg:text-[4rem]">
-          {category.name}
+          {categoryHeading(category)}
         </h1>
+        <p className="mt-3 max-w-2xl text-pretty text-sm leading-6 text-[var(--text-soft)] sm:text-base">
+          {categoryIntroParagraph(category)}
+        </p>
         <p className="mt-2.5 text-sm text-[var(--text-soft)] sm:text-base">
           {products.length} {products.length === 1 ? "style" : "styles"}
         </p>
