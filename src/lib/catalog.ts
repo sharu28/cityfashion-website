@@ -117,6 +117,25 @@ export function getCategory(slug: string) {
   return categories.find((category) => category.slug === slug);
 }
 
+/** Search title for a category page, e.g. "Wholesale Frocks in Sri Lanka | City Fashion, Pettah". */
+export function categorySeoTitle(category: Category) {
+  return `Wholesale ${category.name} in Sri Lanka | City Fashion, Pettah`;
+}
+
+/** Visible H1 for a category page, e.g. "Wholesale Frocks". */
+export function categoryHeading(category: Category) {
+  return `Wholesale ${category.name}`;
+}
+
+export function categoryMetaDescription(category: Category) {
+  return `${category.description} Wholesale ${category.name.toLowerCase()} from City Fashion, Pettah, Colombo 11, from 6 pieces a style, mixed sizes, island-wide delivery.`;
+}
+
+/** Short factual paragraph shown above the category grid. */
+export function categoryIntroParagraph(category: Category) {
+  return `${category.description} Minimum order is 6 pieces a style, in mixed sizes, with island-wide delivery. Visit us at 131 Keyzer Street, Pettah, Colombo 11, or order on WhatsApp.`;
+}
+
 export function formatLkr(amount: number) {
   return `Rs. ${amount.toLocaleString("en-LK")}`;
 }

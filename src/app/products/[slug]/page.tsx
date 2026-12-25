@@ -13,6 +13,7 @@ import { SectionTitle } from "@/components/section-title";
 import { allProducts, buildWhatsAppLink, formatLkr, getProduct, getRelatedProducts, isDealProduct } from "@/lib/catalog";
 import { bundleDealFor, bundleDealLabel, dealSaving } from "@/lib/offer";
 import { colorOptions } from "@/lib/product-colors";
+import { productBreadcrumbJsonLd, productJsonLd, jsonLdString } from "@/lib/structured-data";
 import { productShareImage, shareMetadata } from "@/lib/share-metadata";
 import { siteName } from "@/lib/site";
 
@@ -85,6 +86,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <ProductPageStateProvider>
     <main className={relatedProducts.length > 0 ? undefined : "pb-10"}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(productJsonLd(product)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(productBreadcrumbJsonLd(product)) }}
+      />
       <ProductViewTracker
         category={product.categoryMeta.name}
         merchandisingLane={product.merchandisingLane}
